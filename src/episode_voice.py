@@ -51,16 +51,16 @@ def segments(e):
     return segs
 
 
-def gen(ep, pace=1.25):
-    import sarvam_tts
+def gen(ep, pace=None):
+    import tts
     d = ROOT / "audio" / f"ep{ep:03d}"; d.mkdir(parents=True, exist_ok=True)
     for k, t in segments(EPS[ep - 1]).items():
-        sarvam_tts.tts(t, d / f"{k}.wav", "bulbul:v3", "ritu", pace)
+        tts.tts(t, d / f"{k}.wav", pace)
     return d
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("ep", type=int); ap.add_argument("--pace", type=float, default=1.25); ap.add_argument("--text", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("ep", type=int); ap.add_argument("--pace", type=float, default=None); ap.add_argument("--text", action="store_true")
     a = ap.parse_args()
     if a.text:
         for k, t in segments(EPS[a.ep - 1]).items(): print(k, len(t), t)

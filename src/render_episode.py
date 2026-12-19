@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from reel_lib import *  # noqa
+import winner_photos as WP
 
 REGION_HI = {"Western UP": "पश्चिमी यूपी", "Braj and the upper Doab": "ब्रज और ऊपरी दोआब",
              "Rohilkhand and Moradabad": "रुहेलखंड और मुरादाबाद", "Kanpur and the central Doab": "कानपुर और मध्य दोआब",
@@ -194,6 +195,10 @@ class Episode:
         a = out_cubic((x - 2.8) / 0.4)
         wl = f"विजेता 2022: {title_case(w22.winner)} ({w22.winner_party})"
         text(d, 75, PYs + 238, wl, fit_size(d, wl, 32, 930, 22), INK, bold=False, alpha=a)
+        if a > 0.05:
+            av = WP.avatar(2022, n, 160, wcol, 30); d._image.paste(av, (860, int(PYs + 226)), av)
+            d.rounded_rectangle([860, PYs + 226, 1020, PYs + 386], 30, outline=wcol, width=4)
+            text(d, 940, PYs + 388, "विजेता 2022", 20, MUTED, "m", bold=False)
         text(d, 75, PYs + 282, "2022 में जीत का अंतर", 28, MUTED, bold=False, alpha=a)
         m = self.margin(2022, n)
         k = in_out((x - 3.1) / 1.4)
@@ -203,7 +208,7 @@ class Episode:
         share = m / float(w22.total_votes_including_nota) * 100
         d.rounded_rectangle([75, PYs + 428, 955, PYs + 442], 7, fill=(46, 52, 96))
         d.rounded_rectangle([75, PYs + 428, 75 + 880 * min(1, share / 30) * k, PYs + 442], 7, fill=GOLD)
-        text(d, 955, PYs + 400, f"कुल वोट का {share:.1f}%", 24, MUTED, "r", bold=False, alpha=a)
+        text(d, 830, PYs + 396, f"कुल वोट का {share:.1f}%", 24, MUTED, "r", bold=False, alpha=a)
         # badges over map
         if x > 4.8:
             for j, (lab, col) in enumerate(self.badges(n)):
@@ -360,7 +365,7 @@ def main():
     ap.add_argument("--still", type=float)
     ap.add_argument("--no-audio", action="store_true")
     ap.add_argument("--no-voice", action="store_true", help="music/SFX only, no Sarvam call")
-    ap.add_argument("--pace", type=float, default=1.25)
+    ap.add_argument("--pace", type=float, default=None)
     ap.add_argument("--out", help="output directory (default ./out)")
     a = ap.parse_args()
     e = EPS[a.ep - 1]

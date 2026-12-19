@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from reel_lib import *  # noqa
 
 PEOPLE = ROOT / "assets" / "people"
-T = 11.2
+T = 13.8
 R = pd.read_csv(ROOT / "data" / "official" / "seat_results.csv", encoding="utf-8-sig")
 SEATS = {y: R[R.year == y].winner_party.value_counts() for y in (2012, 2017, 2022)}
 TERMS = [(2012, "अखिलेश यादव", "सपा", "SP", "akhilesh_crop.jpg"),
@@ -51,36 +51,127 @@ def glow(frame, cx, cy, r, col, a):
     return Image.fromarray(np.clip(np.asarray(frame, dtype=np.int16) + np.asarray(g, dtype=np.int16), 0, 255).astype(np.uint8))
 
 
+LEADERS = [("akhilesh", "अखिलेश यादव", "सपा", PARTY_COL["SP"]), ("yogi", "योगी आदित्यनाथ", "भाजपा", PARTY_COL["BJP"]),
+           ("mayawati", "मायावती", "बसपा", PARTY_COL["BSP"]), ("rahul", "राहुल गांधी", "कांग्रेस", PARTY_COL["INC"]),
+           ("jayant", "जयंत चौधरी", "रालोद", PARTY_COL["RLD"]), ("anupriya", "अनुप्रिया पटेल", "अपना दल (एस)", PARTY_COL["ADS"]),
+           ("rajbhar", "ओम प्रकाश राजभर", "सुभासपा", PARTY_COL["SBSP"]), ("azad", "चंद्रशेखर आज़ाद", "आज़ाद समाज पार्टी", (0, 170, 190))]
+SC1, SC2, SC3 = 3.7, 8.4, 11.4   # scene boundaries: sangram | orbit | terms | today
+_rng = np.random.default_rng(11)
+_sw = {}
+
+
+def bolt(seed, x0, y0, x1, y1, depth=6, jag=0.16):
+    r = np.random.default_rng(seed); pts = [(x0, y0), (x1, y1)]
+    for _ in range(depth):
+        n = []
+        for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
+            mx, my = (ax + bx) / 2, (ay + by) / 2; L = math.hypot(bx - ax, by - ay)
+            n += [(ax, ay), (mx + r.normal(0, jag * L * 0.5), my + r.normal(0, jag * L * 0.25))]
+        n.append(pts[-1]); pts = n
+    return pts
+
+
+def lightning_layer(strikes, t):
+    """strikes: list of (t0, seed, x0, x1, y1, [branches]). returns (RGB array to add, flash 0..1)."""
+    lay = Image.new("RGB", (W, H), (0, 0, 0)); d = ImageDraw.Draw(lay); flash = 0.0; any_ = False
+    for (t0, seed, x0, x1, y1) in strikes:
+        u = t - t0
+        if u < 0 or u > 0.55: continue
+        a = (1 - u / 0.55) ** 1.5 * (0.75 + 0.25 * math.sin(u * 70))
+        if a <= 0.02: continue
+        any_ = True; flash = max(flash, a * (0.55 if u < 0.12 else 0.2))
+        pts = bolt(seed, x0, -20, x1, y1)
+        col = lambda k: tuple(int(c * a * k) for c in (170, 200, 255))
+        d.line(pts, fill=col(0.55), width=26); d.line(pts, fill=col(0.8), width=12); d.line(pts, fill=(int(255 * a),) * 3, width=4)
+        for b in range(3):   # side branches
+            k = int(len(pts) * (0.25 + 0.2 * b)); bx, by = pts[k]; ex = bx + (-1) ** b * (160 + 60 * b); ey = by + 260
+            bp = bolt(seed + 7 + b, bx, by, ex, ey, 5, 0.22)
+            d.line(bp, fill=col(0.7), width=8); d.line(bp, fill=(int(230 * a),) * 3, width=3)
+    if not any_: return None, 0.0
+    g = lay.filter(ImageFilter.GaussianBlur(22))
+    arr = np.clip(np.asarray(lay, dtype=np.int16) + np.asarray(g, dtype=np.int16) * 2, 0, 255)
+    return arr, flash
+
+
+def sword(length=980, width=120):
+    im = Image.new("RGBA", (width * 2, length), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cx = width
+    bl = int(length * 0.68)
+    d.polygon([(cx - 34, bl), (cx - 20, 30), (cx, 0), (cx + 20, 30), (cx + 34, bl)], fill=(205, 215, 235), outline=(255, 255, 255))
+    d.polygon([(cx, 0), (cx + 20, 30), (cx + 34, bl), (cx + 6, bl)], fill=(150, 165, 200))
+    d.line([(cx, 24), (cx, bl - 10)], fill=(255, 255, 255), width=3)
+    d.rounded_rectangle([cx - 96, bl, cx + 96, bl + 30], 12, fill=(255, 190, 60), outline=(255, 235, 150), width=3)
+    d.rounded_rectangle([cx - 15, bl + 30, cx + 15, length - 40], 8, fill=(120, 60, 30), outline=(70, 35, 20), width=2)
+    for yy in range(bl + 44, length - 50, 26): d.line([(cx - 15, yy), (cx + 15, yy + 10)], fill=(70, 35, 20), width=3)
+    d.ellipse([cx - 28, length - 52, cx + 28, length - 8], fill=(255, 190, 60), outline=(255, 235, 150), width=3)
+    return im
+
+
+def rot_paste(frame, im, cx, cy, ang, a=1.0):
+    r = im.rotate(ang, resample=Image.BICUBIC, expand=True)
+    if a < 1: r.putalpha(r.getchannel("A").point(lambda v: int(v * a)))
+    frame.paste(r, (int(cx - r.width / 2), int(cy - r.height / 2)), r)
+
+
+def glass(frame, box, r, fill_a=0.16, rim=0.55, blur=14):
+    """Frosted-glass rounded rectangle/circle: blurred backdrop + white tint + bright rim + top highlight."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+    if x1 - x0 < 4 or y1 - y0 < 4: return frame
+    reg = frame.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(blur))
+    m = Image.new("L", (x1 - x0, y1 - y0), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, x1 - x0 - 1, y1 - y0 - 1], min(r, (x1 - x0) // 2, (y1 - y0) // 2), fill=255)
+    tint = Image.new("RGB", reg.size, (255, 255, 255)); reg = Image.blend(reg, tint, fill_a)
+    frame.paste(reg, (x0, y0), m)
+    d = ImageDraw.Draw(frame)
+    rr = min(r, (x1 - x0) // 2, (y1 - y0) // 2)
+    d.rounded_rectangle([x0, y0, x1 - 1, y1 - 1], rr, outline=tuple(int(255 * rim) for _ in range(3)), width=2)
+    d.arc([x0 + 6, y0 + 6, x0 + 6 + rr * 2, y0 + 6 + rr * 2], 190, 280, fill=(255, 255, 255), width=3)
+    return frame
+
+
 class Intro:
     def __init__(self, day, topic, total_days=None):
         self.day, self.topic = day, topic
-        self.events = [(0.3, "whoosh"), (1.2, "pop", 520), (2.5, "whoosh"), (3.2, "pop", 640), (3.7, "pop", 760),
-                       (6.1, "whoosh"), (6.7, "pop", 600), (7.2, "pop", 700), (7.7, "pop", 820), (9.0, "whoosh"), (9.8, "ding")]
+        self.strikes = [(0.15, 3, 300, 420, 900), (0.55, 8, 820, 700, 1000), (1.25, 21, 540, 540, 1050), (2.2, 33, 160, 330, 820), (2.55, 41, 930, 800, 880)]
+        self.events = [(SC1 - 0.05, "whoosh"), (SC1 + 0.5, "pop", 600), (SC1 + 1.0, "pop", 720), (SC1 + 1.5, "pop", 840), (SC2 - 0.05, "whoosh"),
+                       (SC2 + 0.4, "pop", 600), (SC2 + 0.9, "pop", 720), (SC2 + 1.4, "pop", 840), (SC3 - 0.05, "whoosh"), (SC3 + 1.6, "ding")]
         self.total = T
+        self.sparks = [(_rng.uniform(0, 6.28), _rng.uniform(250, 900), _rng.uniform(0.5, 1.1)) for _ in range(70)]
+
+    def extra_sfx(self):
+        """thunder rolls + sword clash, added on top of the normal music/SFX bed."""
+        n = int(SR * (self.total + 0.5)); out = np.zeros(n); r = np.random.default_rng(5)
+        def thunder(t0, amp):
+            m = int(SR * 1.6); noise = r.normal(0, 1, m); env = np.exp(-np.arange(m) / (SR * 0.35))
+            lp = np.convolve(noise, np.ones(60) / 60, mode="same") * env
+            tt = np.arange(m) / SR; lp += 0.9 * np.sin(2 * np.pi * 52 * tt) * env
+            i = int(t0 * SR); out[i:i + m] += amp * lp[: n - i] if i + m <= n else amp * lp[: n - i]
+        for t0, a in ((0.15, 0.5), (0.55, 0.4), (1.25, 0.8), (2.2, 0.35), (2.55, 0.4)): thunder(t0, a)
+        m = int(SR * 1.4); tt = np.arange(m) / SR   # clash at 1.25
+        ring = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * k) for f, k in ((1830, 5), (2740, 7), (4210, 9), (5630, 11), (7300, 14)))
+        ring += r.normal(0, 1, m) * np.exp(-tt * 45) * 2.5; i = int(1.25 * SR); out[i:i + m] += 0.16 * ring
+        return out
 
     def tricolor(self, d, y, a=1.0):
         for i, c in enumerate((SAFFRON, (240, 240, 245), GREEN)):
             d.rectangle([60 + i * 320, y, 60 + (i + 1) * 320 - 8, y + 8], fill=mix(c, BG1, a))
 
     def frame(self, t):
-        im = background().copy()
-        im = glow(im, 540, 360 + 40 * math.sin(t * 0.8), 520, (70, 40, 10), 0.9 if t < 2.6 else 0.45)
-        d = ImageDraw.Draw(im)
-        # persistent header strip
-        a_h = out_cubic(t / 0.6)
-        text(d, 60, 70, "VOTENAMA", 34, GOLD, alpha=a_h)
-        d.rounded_rectangle([760, 66, 1020, 116], 25, fill=(40, 46, 90)); text(d, 890, 72, f"दिन {self.day}", 32, INK, "m")
-        self.tricolor(d, 132, a_h)
-        if t < 2.8:
-            self.s_logo(im, d, t)
-        elif t < 6.4:
-            self.s_faces(im, d, t - 2.8)
-        elif t < 9.1:
-            self.s_terms(im, d, t - 6.4)
+        if t < SC1:
+            im = self.s_sangram(t)
+        elif t < SC2:
+            im = self.s_orbit(background().copy(), t - SC1)
+        elif t < SC3:
+            im = background().copy(); self.s_terms(im, ImageDraw.Draw(im), t - SC2)
         else:
-            self.s_today(im, d, t - 9.1)
-        self.ticker(d, t)
-        if t > T - 0.35:  # fade to dark for a clean cut
+            im = background().copy(); self.s_today(im, ImageDraw.Draw(im), t - SC3)
+        d = ImageDraw.Draw(im)
+        if t >= 1.0:
+            a_h = out_cubic((t - 1.0) / 0.6)
+            text(d, 60, 70, "VOTENAMA", 34, GOLD, alpha=a_h)
+            d.rounded_rectangle([760, 66, 1020, 116], 25, fill=(40, 46, 90)); text(d, 890, 72, f"दिन {self.day}", 32, INK, "m", alpha=a_h)
+            self.tricolor(d, 132, a_h)
+            self.ticker(d, t)
+        if t > T - 0.35:
             f = (t - (T - 0.35)) / 0.35
             im = Image.blend(im, Image.new("RGB", (W, H), BG1), clamp01(f) * 0.9)
         return im
@@ -90,46 +181,94 @@ class Intro:
         msg = "रोज़ 2 वीडियो  •  सभी 403 सीटें  •  2012 • 2017 • 2022  •  सिर्फ़ आधिकारिक आँकड़े"
         text(d, 540, 1772, msg, fit_size(d, msg, 28, 930), MUTED, "m", bold=False)
 
-    # --- scene 1: logo ---
-    def s_logo(self, im, d, t):
-        a = out_cubic(t / 0.7)
-        k = out_back(clamp01(t / 0.9))
-        s = int(210 * (0.6 + 0.4 * k))
-        text(d, 540, 430 - (s - 210) // 2, "वोटनामा", s, GOLD, "m", stroke=3, alpha=a)
-        text(d, 540, 700, "यूपी की 403 सीटें", 76, INK, "m", alpha=out_cubic((t - 0.7) / 0.5))
-        text(d, 540, 805, "पिछले तीन चुनावों का पूरा हिसाब", 44, MUTED, "m", bold=False, alpha=out_cubic((t - 1.0) / 0.5))
-        # day medallion
-        kk = out_back(clamp01((t - 1.2) / 0.7))
-        r = int(150 * kk)
-        if r > 4:
-            cx, cy = 540, 1130
-            d.ellipse([cx - r - 12, cy - r - 12, cx + r + 12, cy + r + 12], outline=SAFFRON, width=5)
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(28, 34, 68), outline=GOLD, width=6)
-            text(d, cx, cy - 98 * kk, "दिन", 54, MUTED, "m", bold=False, alpha=kk)
-            text(d, cx, cy - 62 * kk, str(self.day), int(170 * kk), GOLD, "m", alpha=kk)
-        text(d, 540, 1330, "रोज़ दो वीडियो • हर दिन नई सीटें", 42, INK, "m", alpha=out_cubic((t - 1.8) / 0.5))
+    # --- scene 1: storm + swords + title ---
+    def s_sangram(self, t):
+        im = Image.new("RGB", (W, H)); px = ImageDraw.Draw(im)
+        for y in range(0, H, 6): px.rectangle([0, y, W, y + 6], fill=mix((6, 8, 22), (30, 10, 40), 1 - y / H))
+        # storm clouds (soft dark blobs) drifting
+        cl = Image.new("RGB", (W, H), (0, 0, 0)); cd = ImageDraw.Draw(cl)
+        for k in range(7):
+            cx = (k * 190 + t * 40) % (W + 300) - 150; cy = 120 + (k % 3) * 120
+            cd.ellipse([cx - 260, cy - 90, cx + 260, cy + 90], fill=(26, 30, 60))
+        cl = cl.filter(ImageFilter.GaussianBlur(60)); arr = np.asarray(im, dtype=np.int16) + np.asarray(cl, dtype=np.int16)
+        lay, flash = lightning_layer(self.strikes, t)
+        if lay is not None: arr = arr + lay
+        arr = arr + int(flash * 90)
+        im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+        # swords slide in, clash at 1.25
+        k = in_out(clamp01((t - 0.5) / 0.75))
+        sw = _sw.setdefault("s", sword())
+        sx = 330 * (1 - k); cy = 640
+        shake = (math.sin(t * 90) * 10 * clamp01(1 - (t - 1.25) / 0.5)) if 1.25 <= t < 1.75 else 0
+        a_sw = clamp01((t - 0.4) / 0.3)
+        rot_paste(im, sw, 540 - sx + shake, cy, -38 + 0, a_sw)
+        rot_paste(im, sw.transpose(Image.FLIP_LEFT_RIGHT), 540 + sx + shake, cy, 38, a_sw)
+        d = ImageDraw.Draw(im)
+        if t >= 1.25:   # clash: ring + sparks
+            u = t - 1.25
+            for ring_r, wd in ((int(60 + 900 * u), 10), (int(30 + 600 * u), 5)):
+                if u < 0.7:
+                    c = tuple(int(255 * (1 - u / 0.7)) for _ in range(3)); d.ellipse([540 - ring_r, 690 - ring_r, 540 + ring_r, 690 + ring_r], outline=c, width=wd)
+            for ang, sp, life in self.sparks:
+                if u < life:
+                    x = 540 + math.cos(ang) * sp * u; y = 690 + math.sin(ang) * sp * u + 380 * u * u
+                    c = (255, int(210 - 120 * u / life), 60); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=c)
+        # title slam
+        if t >= 1.3:
+            u = t - 1.3; sc = 1 + 0.9 * max(0, 1 - u / 0.25) ** 2
+            sh = (int(math.sin(u * 80) * 12 * max(0, 1 - u / 0.6)), int(math.cos(u * 70) * 8 * max(0, 1 - u / 0.6)))
+            s1 = int(190 * sc)
+            for dx, dy, col in ((6, 6, (255, 90, 20)), (0, 0, GOLD)):
+                text(d, 540 + sh[0] + dx, 1090 + sh[1] + dy - (s1 - 190) // 2, "यूपी का", int(130 * sc), col, "m", stroke=3)
+            text(d, 540 + sh[0], 1225 + sh[1], "संग्राम", s1, (255, 235, 150), "m", stroke=4)
+            text(d, 540, 1500, "2027 • 403 सीटें • तीन चुनावों का हिसाब", 40, INK, "m", alpha=out_cubic((u - 0.5) / 0.5))
+            text(d, 540, 1570, "रोज़ 2 वीडियो • VOTENAMA", 34, GOLD, "m", alpha=out_cubic((u - 0.9) / 0.5))
+        return im
 
-    # --- scene 2: the two faces ---
-    def s_faces(self, im, d, t):
-        text(d, 540, 190, "यूपी की सियासत के दो बड़े चेहरे", fit_size(d, "यूपी की सियासत के दो बड़े चेहरे", 52, 960), INK, "m", alpha=out_cubic(t / 0.5))
-        W_, H_ = 470, 880
-        for i, (name, role, party, f, col) in enumerate([
-                ("अखिलेश यादव", "मुख्यमंत्री 2012–17", "सपा", "akhilesh_crop.jpg", PARTY_COL["SP"]),
-                ("योगी आदित्यनाथ", "मुख्यमंत्री 2017 से", "भाजपा", "yogi_2018.jpg", PARTY_COL["BJP"])]):
-            st = 0.15 + i * 0.35
-            u = out_cubic(clamp01((t - st) / 0.7))
-            x = (50 if i == 0 else 560) + int((-1 if i == 0 else 1) * 300 * (1 - u))
-            y = 270
-            im = im  # noqa
-            paste_photo(im, f, x, y, W_, H_, a=u, zoom=1.0 + 0.05 * t / 3.6, border=col)
-            d2 = ImageDraw.Draw(im)
-            d2.rounded_rectangle([x, y + H_ + 24, x + W_, y + H_ + 24 + 190], 28, fill=mix(CARD, BG1, u), outline=mix(col, BG1, u), width=4)
-            text(d2, x + W_ // 2, y + H_ + 38, name, fit_size(d2, name, 46, W_ - 30), INK, "m", alpha=u)
-            text(d2, x + W_ // 2, y + H_ + 108, role, 32, MUTED, "m", bold=False, alpha=u)
-            d2.rounded_rectangle([x + 150, y + H_ + 150, x + W_ - 150, y + H_ + 196], 23, fill=mix(col, BG1, u))
-            text(d2, x + W_ // 2, y + H_ + 152, party, 30, INK, "m", alpha=u)
-        text(d, 540, 1450, "पिछली तीन सरकारें: 2012 • 2017 • 2022", 40, INK, "m", alpha=out_cubic((t - 1.0) / 0.5))
-        text(d, 540, 1700, "फोटो: Wikimedia Commons • GODL-India / CC BY 3.0 (विवरण कैप्शन में)", 22, (110, 118, 160), "m", bold=False)
+    # --- scene 2: glass orbit of leaders ---
+    def s_orbit(self, im, t):
+        # drifting colour orbs behind the glass
+        for k, c in enumerate(((255, 120, 30), (60, 110, 255), (232, 40, 52), (30, 160, 80))):
+            a = 0.55
+            im = glow(im, int(300 + 480 * math.sin(t * 0.6 + k * 1.6)), int(760 + 260 * math.cos(t * 0.5 + k * 2.1)), 260, c, a * 0.6)
+        d = ImageDraw.Draw(im)
+        text(d, 540, 190, "यूपी की सियासत के बड़े चेहरे", fit_size(d, "यूपी की सियासत के बड़े चेहरे", 54, 960), INK, "m", alpha=out_cubic(t / 0.5))
+        cx, cy, rx, ry = 540, 830, 420, 320
+        n = len(LEADERS); th0 = t * 0.95 - 1.2
+        items = []
+        for i, (key, nm, party, col) in enumerate(LEADERS):
+            th = th0 + 2 * math.pi * i / n
+            dep = (math.sin(th) + 1) / 2
+            items.append((dep, i, cx + rx * math.cos(th), cy + ry * math.sin(th) + 40 * (dep - 0.5)))
+        # centre glass card (behind front items, in front of back items)
+        back = [x for x in items if x[0] < 0.5]; front = [x for x in items if x[0] >= 0.5]
+        enter = out_cubic(t / 0.9)
+        def draw_item(im, dep, i, x, y):
+            key, nm, party, col = LEADERS[i]; r = int((54 + 46 * dep) * (0.6 + 0.4 * enter)); a = (0.45 + 0.55 * dep) * enter
+            box = (x - r - 10, y - r - 10, x + r + 10, y + r + 10)
+            glass(im, box, r + 10, fill_a=0.18, rim=0.7 * a)
+            av = Image.open(PEOPLE / "orbit" / f"{key}.jpg").convert("RGB").resize((2 * r, 2 * r), Image.LANCZOS)
+            m = Image.new("L", (2 * r * 2, 2 * r * 2), 0); ImageDraw.Draw(m).ellipse([0, 0, 4 * r - 1, 4 * r - 1], fill=int(255 * a)); m = m.resize((2 * r, 2 * r), Image.LANCZOS)
+            im.paste(av, (int(x - r), int(y - r)), m)
+            d = ImageDraw.Draw(im); d.ellipse([x - r, y - r, x + r, y + r], outline=mix(col, BG1, a), width=4)
+            if dep > 0.55:
+                aa = clamp01((dep - 0.55) / 0.3) * enter
+                text(d, x, y + r + 16, nm, fit_size(d, nm, 30, 300, 20), INK, "m", alpha=aa, stroke=2)
+                w = tw(d, party, 24) + 30
+                d.rounded_rectangle([x - w / 2, y + r + 56, x + w / 2, y + r + 90], 17, fill=mix(col, BG1, aa)); text(d, x, y + r + 59, party, 24, INK, "m", alpha=aa)
+        for it in sorted(back): draw_item(im, *it)
+        box = (210, 700, 870, 940)
+        glass(im, box, 56, fill_a=0.14, rim=0.8 * enter)
+        d = ImageDraw.Draw(im)
+        text(d, 540, 705, "वोटनामा", 100, GOLD, "m", stroke=2, alpha=enter)
+        text(d, 540, 825, "यूपी का संग्राम", 46, INK, "m", alpha=enter)
+        text(d, 540, 886, f"दिन {self.day}  •  रोज़ 2 वीडियो", 32, (255, 230, 160), "m", bold=False, alpha=enter)
+        for it in sorted(front): draw_item(im, *it)
+        d = ImageDraw.Draw(im)
+        text(d, 540, 1400, "2012 • 2017 • 2022", 56, INK, "m", alpha=out_cubic((t - 0.8) / 0.5))
+        text(d, 540, 1480, "हर सीट, हर चुनाव, आधिकारिक आँकड़ों में", 38, MUTED, "m", bold=False, alpha=out_cubic((t - 1.2) / 0.5))
+        text(d, 540, 1690, "फोटो: Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0) • क्रेडिट कैप्शन में", 22, (110, 118, 160), "m", bold=False)
+        return im
 
     # --- scene 3: three terms ---
     def s_terms(self, im, d, t):
@@ -164,22 +303,28 @@ class Intro:
         text(d, 540, 1100, "आख़िर तक देखिए • कमेंट में बताइए", 34, GOLD, "m", alpha=out_cubic((t - 0.9) / 0.5))
 
 
+
+
 def voice_text(day):
-    return (f"नमस्ते! वोटनामा में आपका स्वागत है. उत्तर प्रदेश की सभी 403 सीटें, पिछले तीन चुनावों का पूरा हिसाब, "
+    return (f"यूपी का संग्राम! वोटनामा में आपका स्वागत है. उत्तर प्रदेश की सभी 403 सीटें, पिछले तीन चुनावों का पूरा हिसाब, "
             f"सिर्फ़ आधिकारिक आँकड़ों से. रोज़ दो वीडियो. आज दिन {day}.")
 
 
-def render(day, topic, out, pace=1.2, voice=True):
+def render(day, topic, out, pace=None, voice=True):
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     it = Intro(day, topic)
     wav = out.with_suffix(".wav")
     vox = ()
     if voice:
-        import sarvam_tts
-        vw = out.with_suffix(".voice.wav"); sarvam_tts.tts(voice_text(day), vw, "bulbul:v3", "ritu", pace)
-        clip = load_clip(vw); vox = [(0.5, clip)]; vw.unlink()
+        import tts
+        vw = out.with_suffix(".voice.wav"); tts.tts(voice_text(day), vw, pace)
+        clip = load_clip(vw); vox = [(1.5, clip)]; vw.unlink()
         print("voice length", round(len(clip) / SR, 1), "s (scene length", T, ")")
     build_audio(T, it.events, str(wav), voice=vox)
+    _mix = load_clip(wav) + 0; ex = it.extra_sfx(); _mix = _mix[: len(ex)] if len(_mix) >= len(ex) else np.pad(_mix, (0, len(ex) - len(_mix)))
+    _mix = np.clip(_mix + ex[: len(_mix)], -1, 1)
+    import wave as _w
+    with _w.open(str(wav), 'wb') as wf: wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((_mix * 32767).astype('<i2').tobytes())
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-i", str(wav), "-t", str(T), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "medium",
                            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)

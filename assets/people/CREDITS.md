@@ -1,4 +1,15 @@
-Photos from Wikimedia Commons (fetched via the Commons API; no changes except crop/scale).
-- yogi_2018.jpg — "The Uttar Pradesh Chief Minister, Shri Yogi Adityanath in New Delhi on February 10, 2018 (cropped).jpg" — President's Secretariat, GODL-India (Government Open Data License – India; attribution required)
-- yogi_2023.jpg — "Yogi Adithyanath in Uttar Pradesh 2023.jpg" — Prime Minister's Office, GODL-India
-- akhilesh_crop.jpg — "Akhilesh Yadav (cropped).JPG" — Prateek Dubey, CC BY 3.0
+# Photo credits
+Leaders' portraits — Wikimedia Commons (fetched through the Commons API; only cropped/scaled):
+| file | Commons title | author / source | licence |
+|---|---|---|---|
+| akhilesh_crop.jpg | Akhilesh Yadav (cropped).JPG | Prateek Dubey | CC BY 3.0 |
+| yogi_2018.jpg | The Uttar Pradesh Chief Minister, Shri Yogi Adityanath in New Delhi on February 10, 2018 (cropped).jpg | President's Secretariat | GODL-India |
+| yogi_2023.jpg | Yogi Adithyanath in Uttar Pradesh 2023.jpg | Prime Minister's Office | GODL-India |
+| mayawati.jpg | Mayawati.jpg | Ministry of Parliamentary Affairs | GODL-India |
+| rahul.jpg | Rahul Gandhi in Shillong (cropped).jpg | Sidheeq | CC BY-SA 4.0 |
+| jayant.jpg | Shri Jayant Singh Chaudhary.jpg | President's Secretariat | GODL-India |
+| anupriya.jpg | The official portrait of State Minister Anupriya Patel.jpg | Prime Minister's Office | GODL-India |
+| rajbhar.jpg | Om Prakash Rajbhar.jpg | Sachin96700 | CC0 |
+| azad.jpg | Chandrashekhar Azad Ravan (cropped).jpg | Shakeeb kpa | CC BY-SA 4.0 |
+
+Winners' portraits (assets/winners, 2022 elections) — candidate affidavit photographs published by MyNeta / Association for Democratic Reforms (ADR) from the Election Commission of India affidavits. MyNeta carries no photos for 2012 and 2017; those years reuse the 2022 photo only when the same person won again.

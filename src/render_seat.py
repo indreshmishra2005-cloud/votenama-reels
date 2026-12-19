@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from reel_lib import *  # noqa
 import narration as NA
 import narration2 as N2
+import winner_photos as WP
 
 GEO = Geo()
 RY = NA.RY
@@ -210,16 +211,18 @@ class SeatReel:
                 continue
             yb = y0 + 14 + i * 140; sl = (1 - clamp01(k)) * 500
             d.rounded_rectangle([70 + sl, yb, 1010 + sl, yb + 128], 30, fill=CARD, outline=party_col(r.winner_party), width=4)
-            text(d, 95 + sl, yb + 38, str(y_), 44, GOLD if y_ == 2022 else MUTED)
-            d.rounded_rectangle([245 + sl, yb + 36, 395 + sl, yb + 92], 18, fill=party_col(r.winner_party), outline=INK, width=2)
-            text(d, 320 + sl, yb + 42, str(r.winner_party), 32, INK, "m", stroke=2)
+            av = WP.avatar(y_, self.n, 104, party_col(r.winner_party), 22); d._image.paste(av, (int(82 + sl), int(yb + 12)), av)
+            d.rounded_rectangle([82 + sl, yb + 12, 186 + sl, yb + 116], 22, outline=party_col(r.winner_party), width=3)
+            text(d, 204 + sl, yb + 42, str(y_), 40, GOLD if y_ == 2022 else MUTED)
+            d.rounded_rectangle([300 + sl, yb + 36, 420 + sl, yb + 92], 18, fill=party_col(r.winner_party), outline=INK, width=2)
+            text(d, 360 + sl, yb + 42, str(r.winner_party), 30, INK, "m", stroke=2)
             nm = NA.title(r.winner)
-            text(d, 415 + sl, yb + 14, nm, fit_size(d, nm, 30, 370, 22), INK)
+            text(d, 440 + sl, yb + 14, nm, fit_size(d, nm, 30, 380, 22), INK)
             if y_ == 2012:
-                text(d, 415 + sl, yb + 62, f"{int(r.candidate_count)} उम्मीदवार • अंतर {int(r.margin_votes):,}", 24, MUTED, bold=False)
+                text(d, 440 + sl, yb + 62, f"{int(r.candidate_count)} उम्मीदवार • अंतर {int(r.margin_votes):,}", 24, MUTED, bold=False)
             else:
                 st = self.a["inc"][y_]
-                text(d, 415 + sl, yb + 62, N2.TAG[st], 24, (70, 200, 120) if st == "won" else (255, 150, 90) if st == "lost" else MUTED, bold=False)
+                text(d, 440 + sl, yb + 62, N2.TAG[st], 24, (70, 200, 120) if st == "won" else (255, 150, 90) if st == "lost" else MUTED, bold=False)
             sh = wcand.vote_share_pct_including_nota
             text(d, 990 + sl, yb + 8, f"{sh:.1f}%", 52, GOLD, "r", stroke=2)
             d.rounded_rectangle([830 + sl, yb + 92, 990 + sl, yb + 104], 6, fill=(50, 56, 100))
