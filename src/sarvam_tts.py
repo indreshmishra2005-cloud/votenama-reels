@@ -16,6 +16,7 @@ client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
 
 
 def tts(text, path, model="bulbul:v3", speaker="ritu", pace=1.0):
+    pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
     r = client.text_to_speech.convert(text=speak(text), language_code="hi-IN", model=model, speaker=speaker, pace=pace,
                                       speech_sample_rate=24000)
     pathlib.Path(path).write_bytes(base64.b64decode("".join(r.audios)))
