@@ -1,0 +1,2565 @@
+[
+ {
+  "ep": 1,
+  "title": "Saharanpur (1/2)",
+  "date": "Mon 21 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Nakur",
+   "315 वोट"
+  ],
+  "seats": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Saharanpur #Nakur #UP403Seats",
+  "next": "Saharanpur (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 2,
+  "answer_text": "315 वोट"
+ },
+ {
+  "ep": 2,
+  "title": "Saharanpur (2/2)",
+  "date": "Tue 22 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Gangoh",
+   "23,449 वोट"
+  ],
+  "seats": [
+   5,
+   6,
+   7
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Saharanpur #Gangoh #UP403Seats",
+  "next": "Shamli",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 7,
+  "answer_text": "23,449 वोट"
+ },
+ {
+  "ep": 3,
+  "title": "Shamli",
+  "date": "Wed 23 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Shamli",
+   "29,720 → 7,107 वोट"
+  ],
+  "seats": [
+   8,
+   9,
+   10
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Shamli #Kairana #UP403Seats",
+  "next": "Muzaffarnagar (1/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 10,
+  "answer_text": "29,720 → 7,107 वोट"
+ },
+ {
+  "ep": 4,
+  "title": "Muzaffarnagar (1/2)",
+  "date": "Thu 24 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Purqazi",
+   "8,908 वोट"
+  ],
+  "seats": [
+   11,
+   12,
+   13
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Muzaffarnagar #Purqazi #UP403Seats",
+  "next": "Muzaffarnagar (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 13,
+  "answer_text": "8,908 वोट"
+ },
+ {
+  "ep": 5,
+  "title": "Muzaffarnagar (2/2)",
+  "date": "Fri 25 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Khatauli",
+   "31,374 वोट"
+  ],
+  "seats": [
+   14,
+   15,
+   16
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Muzaffarnagar #Khatauli #UP403Seats",
+  "next": "Baghpat",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 15,
+  "answer_text": "31,374 वोट"
+ },
+ {
+  "ep": 6,
+  "title": "Baghpat",
+  "date": "Sat 26 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Baraut",
+   "315 वोट"
+  ],
+  "seats": [
+   50,
+   51,
+   52
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Baghpat #Baraut #UP403Seats",
+  "next": "Meerut (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 51,
+  "answer_text": "315 वोट"
+ },
+ {
+  "ep": 7,
+  "title": "Meerut (1/2)",
+  "date": "Sun 27 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Sardhana",
+   "18,200 वोट"
+  ],
+  "seats": [
+   43,
+   44,
+   45,
+   46
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Meerut #Sardhana #UP403Seats",
+  "next": "Meerut (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 44,
+  "answer_text": "18,200 वोट"
+ },
+ {
+  "ep": 8,
+  "title": "Meerut (2/2)",
+  "date": "Mon 28 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Meerut Cantonment",
+   "76,619 → 118,072 वोट"
+  ],
+  "seats": [
+   47,
+   48,
+   49
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Meerut #MeerutCantonment #UP403Seats",
+  "next": "Ghaziabad",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 47,
+  "answer_text": "76,619 → 118,072 वोट"
+ },
+ {
+  "ep": 9,
+  "title": "Ghaziabad",
+  "date": "Tue 29 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Muradnagar",
+   "3,622 वोट"
+  ],
+  "seats": [
+   53,
+   54,
+   55,
+   56,
+   57
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Ghaziabad #Muradnagar #UP403Seats",
+  "next": "Hapur",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 54,
+  "answer_text": "3,622 वोट"
+ },
+ {
+  "ep": 10,
+  "title": "Hapur",
+  "date": "Wed 30 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Garmukhteshwar",
+   "35,294 वोट"
+  ],
+  "seats": [
+   58,
+   59,
+   60
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Hapur #Garmukhteshwar #UP403Seats",
+  "next": "Gautam Buddha Nagar",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 60,
+  "answer_text": "35,294 वोट"
+ },
+ {
+  "ep": 11,
+  "title": "Gautam Buddha Nagar",
+  "date": "Thu 31 Dec 2026",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Jewar",
+   "56,315 वोट"
+  ],
+  "seats": [
+   61,
+   62,
+   63
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #GautamBuddhaNagar #Jewar #UP403Seats",
+  "next": "Bulandshahr (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 63,
+  "answer_text": "56,315 वोट"
+ },
+ {
+  "ep": 12,
+  "title": "Bulandshahr (1/2)",
+  "date": "Fri 01 Jan 2027",
+  "region": "Western UP",
+  "question": "इन 3 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Syana",
+   "89,657 वोट"
+  ],
+  "seats": [
+   64,
+   65,
+   66
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bulandshahr #Syana #UP403Seats",
+  "next": "Bulandshahr (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 66,
+  "answer_text": "89,657 वोट"
+ },
+ {
+  "ep": 13,
+  "title": "Bulandshahr (2/2)",
+  "date": "Sat 02 Jan 2027",
+  "region": "Western UP",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Anupshahr",
+   "60,314 → 77,623 वोट"
+  ],
+  "seats": [
+   67,
+   68,
+   69,
+   70
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bulandshahr #Anupshahr #UP403Seats",
+  "next": "Aligarh (1/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 67,
+  "answer_text": "60,314 → 77,623 वोट"
+ },
+ {
+  "ep": 14,
+  "title": "Aligarh (1/2)",
+  "date": "Sun 03 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 4 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Chharra",
+   "4,786 वोट"
+  ],
+  "seats": [
+   71,
+   72,
+   73,
+   74
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Aligarh #Chharra #UP403Seats",
+  "next": "Aligarh (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 74,
+  "answer_text": "4,786 वोट"
+ },
+ {
+  "ep": 15,
+  "title": "Aligarh (2/2)",
+  "date": "Mon 04 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Iglas",
+   "74,800 वोट"
+  ],
+  "seats": [
+   75,
+   76,
+   77
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Aligarh #Iglas #UP403Seats",
+  "next": "Hathras",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 77,
+  "answer_text": "74,800 वोट"
+ },
+ {
+  "ep": 16,
+  "title": "Hathras",
+  "date": "Tue 05 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Sadabad",
+   "6,437 वोट"
+  ],
+  "seats": [
+   78,
+   79,
+   80
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Hathras #Sadabad #UP403Seats",
+  "next": "Mathura",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 79,
+  "answer_text": "6,437 वोट"
+ },
+ {
+  "ep": 17,
+  "title": "Mathura",
+  "date": "Wed 06 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 5 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Mathura",
+   "109,803 वोट"
+  ],
+  "seats": [
+   81,
+   82,
+   83,
+   84,
+   85
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Mathura #Chhata #UP403Seats",
+  "next": "Agra (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 84,
+  "answer_text": "109,803 वोट"
+ },
+ {
+  "ep": 18,
+  "title": "Agra (1/2)",
+  "date": "Thu 07 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Agra North",
+   "86,320 → 112,370 वोट"
+  ],
+  "seats": [
+   86,
+   87,
+   88,
+   89
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Agra #AgraNorth #UP403Seats",
+  "next": "Agra (2/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 89,
+  "answer_text": "86,320 → 112,370 वोट"
+ },
+ {
+  "ep": 19,
+  "title": "Agra (2/2)",
+  "date": "Fri 08 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Fatehabad",
+   "699 वोट"
+  ],
+  "seats": [
+   90,
+   91,
+   92,
+   93,
+   94
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Agra #Fatehabad #UP403Seats",
+  "next": "Firozabad",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 93,
+  "answer_text": "699 वोट"
+ },
+ {
+  "ep": 20,
+  "title": "Firozabad",
+  "date": "Sat 09 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 5 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Tundla",
+   "56,070 वोट"
+  ],
+  "seats": [
+   95,
+   96,
+   97,
+   98,
+   99
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Firozabad #Tundla #UP403Seats",
+  "next": "Mainpuri",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 95,
+  "answer_text": "56,070 वोट"
+ },
+ {
+  "ep": 21,
+  "title": "Mainpuri",
+  "date": "Sun 10 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Bhongaon",
+   "4,767 वोट"
+  ],
+  "seats": [
+   107,
+   108,
+   109,
+   110
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Mainpuri #Bhongaon #UP403Seats",
+  "next": "Etah",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 108,
+  "answer_text": "4,767 वोट"
+ },
+ {
+  "ep": 22,
+  "title": "Etah",
+  "date": "Mon 11 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Marhara",
+   "17,609 वोट"
+  ],
+  "seats": [
+   103,
+   104,
+   105,
+   106
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Etah #Marhara #UP403Seats",
+  "next": "Kasganj",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 105,
+  "answer_text": "17,609 वोट"
+ },
+ {
+  "ep": 23,
+  "title": "Kasganj",
+  "date": "Tue 12 Jan 2027",
+  "region": "Braj and the upper Doab",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Kasganj",
+   "52,030 → 46,265 वोट"
+  ],
+  "seats": [
+   100,
+   101,
+   102
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Kasganj #Amanpur #UP403Seats",
+  "next": "Budaun (1/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 100,
+  "answer_text": "52,030 → 46,265 वोट"
+ },
+ {
+  "ep": 24,
+  "title": "Budaun (1/2)",
+  "date": "Wed 13 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 3 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Sahaswan",
+   "7,027 वोट"
+  ],
+  "seats": [
+   112,
+   113,
+   114
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Budaun #Sahaswan #UP403Seats",
+  "next": "Budaun (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 113,
+  "answer_text": "7,027 वोट"
+ },
+ {
+  "ep": 25,
+  "title": "Budaun (2/2)",
+  "date": "Thu 14 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Dataganj",
+   "25,759 वोट"
+  ],
+  "seats": [
+   115,
+   116,
+   117
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Budaun #Dataganj #UP403Seats",
+  "next": "Sambhal",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 117,
+  "answer_text": "25,759 वोट"
+ },
+ {
+  "ep": 26,
+  "title": "Sambhal",
+  "date": "Fri 15 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Asmoli",
+   "25,206 वोट"
+  ],
+  "seats": [
+   111,
+   31,
+   32,
+   33
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Sambhal #Asmoli #UP403Seats",
+  "next": "Amroha",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 32,
+  "answer_text": "25,206 वोट"
+ },
+ {
+  "ep": 27,
+  "title": "Amroha",
+  "date": "Sat 16 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Amroha",
+   "71,036 वोट"
+  ],
+  "seats": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Amroha #Dhanaura #UP403Seats",
+  "next": "Bijnor (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 41,
+  "answer_text": "71,036 वोट"
+ },
+ {
+  "ep": 28,
+  "title": "Bijnor (1/2)",
+  "date": "Sun 17 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Najibabad",
+   "2,002 → 23,770 वोट"
+  ],
+  "seats": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bijnor #Najibabad #UP403Seats",
+  "next": "Bijnor (2/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 17,
+  "answer_text": "2,002 → 23,770 वोट"
+ },
+ {
+  "ep": 29,
+  "title": "Bijnor (2/2)",
+  "date": "Mon 18 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 4 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Noorpur",
+   "5,473 वोट"
+  ],
+  "seats": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bijnor #Noorpur #UP403Seats",
+  "next": "Moradabad (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 24,
+  "answer_text": "5,473 वोट"
+ },
+ {
+  "ep": 30,
+  "title": "Moradabad (1/2)",
+  "date": "Tue 19 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Moradabad Rural",
+   "28,781 वोट"
+  ],
+  "seats": [
+   25,
+   26,
+   27
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Moradabad #MoradabadRural #UP403Seats",
+  "next": "Moradabad (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 27,
+  "answer_text": "28,781 वोट"
+ },
+ {
+  "ep": 31,
+  "title": "Moradabad (2/2)",
+  "date": "Wed 20 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Moradabad",
+   "782 वोट"
+  ],
+  "seats": [
+   28,
+   29,
+   30
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Moradabad #Kundarki #UP403Seats",
+  "next": "Rampur",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 28,
+  "answer_text": "782 वोट"
+ },
+ {
+  "ep": 32,
+  "title": "Rampur",
+  "date": "Thu 21 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 5 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Suar Tanda",
+   "61,103 वोट"
+  ],
+  "seats": [
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Rampur #SuarTanda #UP403Seats",
+  "next": "Bareilly (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 34,
+  "answer_text": "61,103 वोट"
+ },
+ {
+  "ep": 33,
+  "title": "Bareilly (1/2)",
+  "date": "Fri 22 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Baheri",
+   "42,837 → 3,355 वोट"
+  ],
+  "seats": [
+   118,
+   119,
+   120,
+   121
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bareilly #Baheri #UP403Seats",
+  "next": "Bareilly (2/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 118,
+  "answer_text": "42,837 → 3,355 वोट"
+ },
+ {
+  "ep": 34,
+  "title": "Bareilly (2/2)",
+  "date": "Sat 23 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Bithari Chainpur",
+   "3,415 वोट"
+  ],
+  "seats": [
+   122,
+   123,
+   124,
+   125,
+   126
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bareilly #BithariChainpur #UP403Seats",
+  "next": "Pilibhit",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 123,
+  "answer_text": "3,415 वोट"
+ },
+ {
+  "ep": 35,
+  "title": "Pilibhit",
+  "date": "Sun 24 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 4 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Barkhera",
+   "57,930 वोट"
+  ],
+  "seats": [
+   127,
+   128,
+   129,
+   130
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Pilibhit #Barkhera #UP403Seats",
+  "next": "Shahjahanpur (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 128,
+  "answer_text": "57,930 वोट"
+ },
+ {
+  "ep": 36,
+  "title": "Shahjahanpur (1/2)",
+  "date": "Mon 25 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Katra",
+   "357 वोट"
+  ],
+  "seats": [
+   131,
+   132,
+   133
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Shahjahanpur #Katra #UP403Seats",
+  "next": "Shahjahanpur (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 131,
+  "answer_text": "357 वोट"
+ },
+ {
+  "ep": 37,
+  "title": "Shahjahanpur (2/2)",
+  "date": "Tue 26 Jan 2027",
+  "region": "Rohilkhand and Moradabad",
+  "question": "इन 3 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Powayan",
+   "51,578 वोट"
+  ],
+  "seats": [
+   134,
+   135,
+   136
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Shahjahanpur #Powayan #UP403Seats",
+  "next": "Farrukhabad",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 134,
+  "answer_text": "51,578 वोट"
+ },
+ {
+  "ep": 38,
+  "title": "Farrukhabad",
+  "date": "Wed 27 Jan 2027",
+  "region": "Kanpur and the central Doab",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Kaimganj",
+   "36,525 → 18,543 वोट"
+  ],
+  "seats": [
+   192,
+   193,
+   194,
+   195
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Farrukhabad #Kaimganj #UP403Seats",
+  "next": "Kannauj",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 192,
+  "answer_text": "36,525 → 18,543 वोट"
+ },
+ {
+  "ep": 39,
+  "title": "Kannauj",
+  "date": "Thu 28 Jan 2027",
+  "region": "Kanpur and the central Doab",
+  "question": "इन 3 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Chhibramau",
+   "2,426 वोट"
+  ],
+  "seats": [
+   196,
+   197,
+   198
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Kannauj #Chhibramau #UP403Seats",
+  "next": "Etawah",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 196,
+  "answer_text": "2,426 वोट"
+ },
+ {
+  "ep": 40,
+  "title": "Etawah",
+  "date": "Fri 29 Jan 2027",
+  "region": "Kanpur and the central Doab",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Jaswantnagar",
+   "52,616 वोट"
+  ],
+  "seats": [
+   199,
+   200,
+   201
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Etawah #Jaswantnagar #UP403Seats",
+  "next": "Auraiya",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 199,
+  "answer_text": "52,616 वोट"
+ },
+ {
+  "ep": 41,
+  "title": "Auraiya",
+  "date": "Sat 30 Jan 2027",
+  "region": "Kanpur and the central Doab",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Dibiyapur",
+   "473 वोट"
+  ],
+  "seats": [
+   202,
+   203,
+   204
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Auraiya #Dibiyapur #UP403Seats",
+  "next": "Kanpur Dehat",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 203,
+  "answer_text": "473 वोट"
+ },
+ {
+  "ep": 42,
+  "title": "Kanpur Dehat",
+  "date": "Sun 31 Jan 2027",
+  "region": "Kanpur and the central Doab",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Sikandra",
+   "31,567 वोट"
+  ],
+  "seats": [
+   205,
+   206,
+   207,
+   208
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #KanpurDehat #Sikandra #UP403Seats",
+  "next": "Kanpur Nagar (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 207,
+  "answer_text": "31,567 वोट"
+ },
+ {
+  "ep": 43,
+  "title": "Kanpur Nagar (1/2)",
+  "date": "Mon 01 Feb 2027",
+  "region": "Kanpur and the central Doab",
+  "question": "इन 5 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Bithoor",
+   "58,987 → 21,073 वोट"
+  ],
+  "seats": [
+   209,
+   210,
+   211,
+   212,
+   213
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #KanpurNagar #Bithoor #UP403Seats",
+  "next": "Kanpur Nagar (2/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 210,
+  "answer_text": "58,987 → 21,073 वोट"
+ },
+ {
+  "ep": 44,
+  "title": "Kanpur Nagar (2/2)",
+  "date": "Tue 02 Feb 2027",
+  "region": "Kanpur and the central Doab",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Ghatampur",
+   "700 वोट"
+  ],
+  "seats": [
+   214,
+   215,
+   216,
+   217,
+   218
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #KanpurNagar #Ghatampur #UP403Seats",
+  "next": "Jalaun",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 218,
+  "answer_text": "700 वोट"
+ },
+ {
+  "ep": 45,
+  "title": "Jalaun",
+  "date": "Wed 03 Feb 2027",
+  "region": "Bundelkhand",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Orai",
+   "78,879 वोट"
+  ],
+  "seats": [
+   219,
+   220,
+   221
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Jalaun #Orai #UP403Seats",
+  "next": "Jhansi",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 221,
+  "answer_text": "78,879 वोट"
+ },
+ {
+  "ep": 46,
+  "title": "Jhansi",
+  "date": "Thu 04 Feb 2027",
+  "region": "Bundelkhand",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Garautha",
+   "33,662 वोट"
+  ],
+  "seats": [
+   222,
+   223,
+   224,
+   225
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Jhansi #Garautha #UP403Seats",
+  "next": "Lalitpur",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 225,
+  "answer_text": "33,662 वोट"
+ },
+ {
+  "ep": 47,
+  "title": "Lalitpur",
+  "date": "Fri 05 Feb 2027",
+  "region": "Bundelkhand",
+  "question": "इन 2 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Mehroni",
+   "110,451 वोट"
+  ],
+  "seats": [
+   226,
+   227
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Lalitpur #Mehroni #UP403Seats",
+  "next": "Mahoba",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 227,
+  "answer_text": "110,451 वोट"
+ },
+ {
+  "ep": 48,
+  "title": "Mahoba",
+  "date": "Sat 06 Feb 2027",
+  "region": "Bundelkhand",
+  "question": "इन 2 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Mahoba",
+   "31,387 → 43,447 वोट"
+  ],
+  "seats": [
+   230,
+   231
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Mahoba #Charkhari #UP403Seats",
+  "next": "Hamirpur",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 230,
+  "answer_text": "31,387 → 43,447 वोट"
+ },
+ {
+  "ep": 49,
+  "title": "Hamirpur",
+  "date": "Sun 07 Feb 2027",
+  "region": "Bundelkhand",
+  "question": "इन 2 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Hamirpur",
+   "7,824 वोट"
+  ],
+  "seats": [
+   228,
+   229
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Hamirpur #Rath #UP403Seats",
+  "next": "Banda",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 228,
+  "answer_text": "7,824 वोट"
+ },
+ {
+  "ep": 50,
+  "title": "Banda",
+  "date": "Mon 08 Feb 2027",
+  "region": "Bundelkhand",
+  "question": "इन 4 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Naraini",
+   "45,007 वोट"
+  ],
+  "seats": [
+   232,
+   233,
+   234,
+   235
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Banda #Naraini #UP403Seats",
+  "next": "Chitrakoot",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 234,
+  "answer_text": "45,007 वोट"
+ },
+ {
+  "ep": 51,
+  "title": "Chitrakoot",
+  "date": "Tue 09 Feb 2027",
+  "region": "Bundelkhand",
+  "question": "इन 2 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Manikpur",
+   "1,048 वोट"
+  ],
+  "seats": [
+   236,
+   237
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Chitrakoot #Manikpur #UP403Seats",
+  "next": "Prayagraj (1/3)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 237,
+  "answer_text": "1,048 वोट"
+ },
+ {
+  "ep": 52,
+  "title": "Prayagraj (1/3)",
+  "date": "Wed 10 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Koraon",
+   "24,487 वोट"
+  ],
+  "seats": [
+   259,
+   260,
+   264,
+   265
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Prayagraj #Koraon #UP403Seats",
+  "next": "Prayagraj (2/3)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 265,
+  "answer_text": "24,487 वोट"
+ },
+ {
+  "ep": 53,
+  "title": "Prayagraj (2/3)",
+  "date": "Thu 11 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Allahabad North",
+   "35,025 → 54,883 वोट"
+  ],
+  "seats": [
+   261,
+   262,
+   263
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Prayagraj #AllahabadNorth #UP403Seats",
+  "next": "Prayagraj (3/3)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 262,
+  "answer_text": "35,025 → 54,883 वोट"
+ },
+ {
+  "ep": 54,
+  "title": "Prayagraj (3/3)",
+  "date": "Fri 12 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Phaphamau",
+   "5,296 वोट"
+  ],
+  "seats": [
+   254,
+   255,
+   256,
+   257,
+   258
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Prayagraj #Phaphamau #UP403Seats",
+  "next": "Pratapgarh (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 254,
+  "answer_text": "5,296 वोट"
+ },
+ {
+  "ep": 55,
+  "title": "Pratapgarh (1/2)",
+  "date": "Sat 13 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 4 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Pratapgarh",
+   "34,554 वोट"
+  ],
+  "seats": [
+   247,
+   248,
+   249,
+   250
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Pratapgarh #Bishwavnathganj #UP403Seats",
+  "next": "Pratapgarh (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 248,
+  "answer_text": "34,554 वोट"
+ },
+ {
+  "ep": 56,
+  "title": "Pratapgarh (2/2)",
+  "date": "Sun 14 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Rampur Khas",
+   "14,741 वोट"
+  ],
+  "seats": [
+   244,
+   245,
+   246
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Pratapgarh #RampurKhas #UP403Seats",
+  "next": "Kaushambi",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 244,
+  "answer_text": "14,741 वोट"
+ },
+ {
+  "ep": 57,
+  "title": "Kaushambi",
+  "date": "Mon 15 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 3 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Manjhanpur",
+   "23,878 वोट"
+  ],
+  "seats": [
+   251,
+   252,
+   253
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Kaushambi #Manjhanpur #UP403Seats",
+  "next": "Fatehpur (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 252,
+  "answer_text": "23,878 वोट"
+ },
+ {
+  "ep": 58,
+  "title": "Fatehpur (1/2)",
+  "date": "Tue 16 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Khaga",
+   "56,434 → 5,509 वोट"
+  ],
+  "seats": [
+   241,
+   242,
+   243
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Fatehpur #Khaga #UP403Seats",
+  "next": "Fatehpur (2/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 243,
+  "answer_text": "56,434 → 5,509 वोट"
+ },
+ {
+  "ep": 59,
+  "title": "Fatehpur (2/2)",
+  "date": "Wed 17 Feb 2027",
+  "region": "Prayagraj and the lower Doab",
+  "question": "इन 3 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Fatehpur",
+   "3,786 वोट"
+  ],
+  "seats": [
+   238,
+   239,
+   240
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Fatehpur #Jahanabad #UP403Seats",
+  "next": "Unnao (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 240,
+  "answer_text": "3,786 वोट"
+ },
+ {
+  "ep": 60,
+  "title": "Unnao (1/2)",
+  "date": "Thu 18 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Bhagwant Nagar",
+   "53,366 वोट"
+  ],
+  "seats": [
+   165,
+   166,
+   167
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Unnao #BhagwantNagar #UP403Seats",
+  "next": "Unnao (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 166,
+  "answer_text": "53,366 वोट"
+ },
+ {
+  "ep": 61,
+  "title": "Unnao (2/2)",
+  "date": "Fri 19 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Bangarmau",
+   "15,793 वोट"
+  ],
+  "seats": [
+   162,
+   163,
+   164
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Unnao #Bangarmau #UP403Seats",
+  "next": "Hardoi (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 162,
+  "answer_text": "15,793 वोट"
+ },
+ {
+  "ep": 62,
+  "title": "Hardoi (1/2)",
+  "date": "Sat 20 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Sandila",
+   "37,103 वोट"
+  ],
+  "seats": [
+   158,
+   159,
+   160,
+   161
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Hardoi #Sandila #UP403Seats",
+  "next": "Hardoi (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 161,
+  "answer_text": "37,103 वोट"
+ },
+ {
+  "ep": 63,
+  "title": "Hardoi (2/2)",
+  "date": "Sun 21 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Hardoi",
+   "5,109 → 42,411 वोट"
+  ],
+  "seats": [
+   154,
+   155,
+   156,
+   157
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Hardoi #Sawaijpur #UP403Seats",
+  "next": "Lakhimpur Kheri (1/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 156,
+  "answer_text": "5,109 → 42,411 वोट"
+ },
+ {
+  "ep": 64,
+  "title": "Lakhimpur Kheri (1/2)",
+  "date": "Mon 22 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 4 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Palia",
+   "5,919 वोट"
+  ],
+  "seats": [
+   137,
+   138,
+   139,
+   140
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #LakhimpurKheri #Palia #UP403Seats",
+  "next": "Lakhimpur Kheri (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 137,
+  "answer_text": "5,919 वोट"
+ },
+ {
+  "ep": 65,
+  "title": "Lakhimpur Kheri (2/2)",
+  "date": "Tue 23 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 4 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Lakhimpur",
+   "37,748 वोट"
+  ],
+  "seats": [
+   141,
+   142,
+   143,
+   144
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #LakhimpurKheri #Lakhimpur #UP403Seats",
+  "next": "Sitapur (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 142,
+  "answer_text": "37,748 वोट"
+ },
+ {
+  "ep": 66,
+  "title": "Sitapur (1/2)",
+  "date": "Wed 24 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Sitapur",
+   "1,253 वोट"
+  ],
+  "seats": [
+   145,
+   146,
+   147,
+   148
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Sitapur #Maholi #UP403Seats",
+  "next": "Sitapur (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 146,
+  "answer_text": "1,253 वोट"
+ },
+ {
+  "ep": 67,
+  "title": "Sitapur (2/2)",
+  "date": "Thu 25 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 5 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Sevata",
+   "20,281 वोट"
+  ],
+  "seats": [
+   149,
+   150,
+   151,
+   152,
+   153
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Sitapur #Sevata #UP403Seats",
+  "next": "Lucknow (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 150,
+  "answer_text": "20,281 वोट"
+ },
+ {
+  "ep": 68,
+  "title": "Lucknow (1/2)",
+  "date": "Fri 26 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 5 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Malihabad",
+   "22,668 → 7,745 वोट"
+  ],
+  "seats": [
+   168,
+   169,
+   171,
+   172,
+   173
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Lucknow #Malihabad #UP403Seats",
+  "next": "Lucknow (2/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 168,
+  "answer_text": "22,668 → 7,745 वोट"
+ },
+ {
+  "ep": 69,
+  "title": "Lucknow (2/2)",
+  "date": "Sat 27 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 4 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Sarojini Nagar",
+   "8,365 वोट"
+  ],
+  "seats": [
+   170,
+   174,
+   175,
+   176
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Lucknow #SarojiniNagar #UP403Seats",
+  "next": "Rae Bareli (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 170,
+  "answer_text": "8,365 वोट"
+ },
+ {
+  "ep": 70,
+  "title": "Rae Bareli (1/2)",
+  "date": "Sun 28 Feb 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Rae Bareli",
+   "89,163 वोट"
+  ],
+  "seats": [
+   177,
+   179,
+   180
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #RaeBareli #Bachhrawan #UP403Seats",
+  "next": "Rae Bareli (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 180,
+  "answer_text": "89,163 वोट"
+ },
+ {
+  "ep": 71,
+  "title": "Rae Bareli (2/2)",
+  "date": "Mon 01 Mar 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Salon",
+   "2,111 वोट"
+  ],
+  "seats": [
+   181,
+   182,
+   183
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #RaeBareli #Salon #UP403Seats",
+  "next": "Amethi",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 181,
+  "answer_text": "2,111 वोट"
+ },
+ {
+  "ep": 72,
+  "title": "Amethi",
+  "date": "Tue 02 Mar 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Tiloi",
+   "27,829 वोट"
+  ],
+  "seats": [
+   178,
+   184,
+   185,
+   186
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Amethi #Tiloi #UP403Seats",
+  "next": "Sultanpur",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 178,
+  "answer_text": "27,829 वोट"
+ },
+ {
+  "ep": 73,
+  "title": "Sultanpur",
+  "date": "Wed 03 Mar 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 5 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Sultanpur",
+   "32,393 → 1,009 वोट"
+  ],
+  "seats": [
+   187,
+   188,
+   189,
+   190,
+   191
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Sultanpur #Isauli #UP403Seats",
+  "next": "Ambedkar Nagar",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 188,
+  "answer_text": "32,393 → 1,009 वोट"
+ },
+ {
+  "ep": 74,
+  "title": "Ambedkar Nagar",
+  "date": "Thu 04 Mar 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Jalalpur",
+   "17,264 वोट"
+  ],
+  "seats": [
+   277,
+   278,
+   279,
+   280,
+   281
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #AmbedkarNagar #Jalalpur #UP403Seats",
+  "next": "Ayodhya",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 280,
+  "answer_text": "17,264 वोट"
+ },
+ {
+  "ep": 75,
+  "title": "Ayodhya",
+  "date": "Fri 05 Mar 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 5 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Ayodhya",
+   "50,440 वोट"
+  ],
+  "seats": [
+   271,
+   273,
+   274,
+   275,
+   276
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Ayodhya #Rudauli #UP403Seats",
+  "next": "Barabanki (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 275,
+  "answer_text": "50,440 वोट"
+ },
+ {
+  "ep": 76,
+  "title": "Barabanki (1/2)",
+  "date": "Sat 06 Mar 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Zaidpur",
+   "2,982 वोट"
+  ],
+  "seats": [
+   269,
+   270,
+   272
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Barabanki #Zaidpur #UP403Seats",
+  "next": "Barabanki (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 269,
+  "answer_text": "2,982 वोट"
+ },
+ {
+  "ep": 77,
+  "title": "Barabanki (2/2)",
+  "date": "Sun 07 Mar 2027",
+  "region": "Awadh and Lucknow",
+  "question": "इन 3 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Barabanki",
+   "35,050 वोट"
+  ],
+  "seats": [
+   266,
+   267,
+   268
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Barabanki #Kursi #UP403Seats",
+  "next": "Bahraich (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 268,
+  "answer_text": "35,050 वोट"
+ },
+ {
+  "ep": 78,
+  "title": "Bahraich (1/2)",
+  "date": "Mon 08 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Payagpur",
+   "41,541 → 12,056 वोट"
+  ],
+  "seats": [
+   285,
+   286,
+   287,
+   288
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bahraich #Payagpur #UP403Seats",
+  "next": "Bahraich (2/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 287,
+  "answer_text": "41,541 → 12,056 वोट"
+ },
+ {
+  "ep": 79,
+  "title": "Bahraich (2/2)",
+  "date": "Tue 09 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 3 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Matera",
+   "2,801 वोट"
+  ],
+  "seats": [
+   282,
+   283,
+   284
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bahraich #Matera #UP403Seats",
+  "next": "Shravasti",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 284,
+  "answer_text": "2,801 वोट"
+ },
+ {
+  "ep": 80,
+  "title": "Shravasti",
+  "date": "Wed 10 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 2 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Bhinga",
+   "6,090 वोट"
+  ],
+  "seats": [
+   289,
+   290
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Shravasti #Bhinga #UP403Seats",
+  "next": "Balrampur",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 289,
+  "answer_text": "6,090 वोट"
+ },
+ {
+  "ep": 81,
+  "title": "Balrampur",
+  "date": "Thu 11 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Gainsari",
+   "5,837 वोट"
+  ],
+  "seats": [
+   291,
+   292,
+   293,
+   294
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Balrampur #Gainsari #UP403Seats",
+  "next": "Gonda (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 292,
+  "answer_text": "5,837 वोट"
+ },
+ {
+  "ep": 82,
+  "title": "Gonda (1/2)",
+  "date": "Fri 12 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Colonelganj",
+   "35,472 वोट"
+  ],
+  "seats": [
+   295,
+   296,
+   297,
+   298
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Gonda #Colonelganj #UP403Seats",
+  "next": "Gonda (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 298,
+  "answer_text": "35,472 वोट"
+ },
+ {
+  "ep": 83,
+  "title": "Gonda (2/2)",
+  "date": "Sat 13 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Mankapur",
+   "60,161 → 42,349 वोट"
+  ],
+  "seats": [
+   299,
+   300,
+   301
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Gonda #Mankapur #UP403Seats",
+  "next": "Siddharthnagar",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 300,
+  "answer_text": "60,161 → 42,349 वोट"
+ },
+ {
+  "ep": 84,
+  "title": "Siddharthnagar",
+  "date": "Sun 14 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Domariaganj",
+   "1,589 वोट"
+  ],
+  "seats": [
+   302,
+   303,
+   304,
+   305,
+   306
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Siddharthnagar #Domariaganj #UP403Seats",
+  "next": "Basti",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 306,
+  "answer_text": "1,589 वोट"
+ },
+ {
+  "ep": 85,
+  "title": "Basti",
+  "date": "Mon 15 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 5 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Basti Sadar",
+   "42,594 वोट"
+  ],
+  "seats": [
+   307,
+   308,
+   309,
+   310,
+   311
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Basti #BastiSadar #UP403Seats",
+  "next": "Sant Kabir Nagar",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 310,
+  "answer_text": "42,594 वोट"
+ },
+ {
+  "ep": 86,
+  "title": "Sant Kabir Nagar",
+  "date": "Tue 16 Mar 2027",
+  "region": "Devipatan and Basti",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Mehndawal",
+   "5,223 वोट"
+  ],
+  "seats": [
+   312,
+   313,
+   314
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #SantKabirNagar #Mehndawal #UP403Seats",
+  "next": "Gorakhpur (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 312,
+  "answer_text": "5,223 वोट"
+ },
+ {
+  "ep": 87,
+  "title": "Gorakhpur (1/2)",
+  "date": "Wed 17 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 5 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Gorakhpur Urban",
+   "103,390 वोट"
+  ],
+  "seats": [
+   320,
+   321,
+   322,
+   323,
+   324
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Gorakhpur #GorakhpurUrban #UP403Seats",
+  "next": "Gorakhpur (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 322,
+  "answer_text": "103,390 वोट"
+ },
+ {
+  "ep": 88,
+  "title": "Gorakhpur (2/2)",
+  "date": "Thu 18 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Chillupar",
+   "3,359 → 21,645 वोट"
+  ],
+  "seats": [
+   325,
+   326,
+   327,
+   328
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Gorakhpur #Chillupar #UP403Seats",
+  "next": "Maharajganj",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 328,
+  "answer_text": "3,359 → 21,645 वोट"
+ },
+ {
+  "ep": 89,
+  "title": "Maharajganj",
+  "date": "Fri 19 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Paniara",
+   "4,083 वोट"
+  ],
+  "seats": [
+   315,
+   316,
+   317,
+   318,
+   319
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Maharajganj #Paniara #UP403Seats",
+  "next": "Kushinagar (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 319,
+  "answer_text": "4,083 वोट"
+ },
+ {
+  "ep": 90,
+  "title": "Kushinagar (1/2)",
+  "date": "Sat 20 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Padrauna",
+   "40,552 वोट"
+  ],
+  "seats": [
+   329,
+   330,
+   331
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Kushinagar #Padrauna #UP403Seats",
+  "next": "Kushinagar (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 330,
+  "answer_text": "40,552 वोट"
+ },
+ {
+  "ep": 91,
+  "title": "Kushinagar (2/2)",
+  "date": "Sun 21 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Kushinagar",
+   "34,790 वोट"
+  ],
+  "seats": [
+   332,
+   333,
+   334,
+   335
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Kushinagar #Fazilnagar #UP403Seats",
+  "next": "Deoria (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 333,
+  "answer_text": "34,790 वोट"
+ },
+ {
+  "ep": 92,
+  "title": "Deoria (1/2)",
+  "date": "Mon 22 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Rudrapur",
+   "41,936 वोट"
+  ],
+  "seats": [
+   336,
+   337,
+   338,
+   339
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Deoria #Rudrapur #UP403Seats",
+  "next": "Deoria (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 336,
+  "answer_text": "41,936 वोट"
+ },
+ {
+  "ep": 93,
+  "title": "Deoria (2/2)",
+  "date": "Tue 23 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Salempur",
+   "25,654 → 16,608 वोट"
+  ],
+  "seats": [
+   340,
+   341,
+   342
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Deoria #Salempur #UP403Seats",
+  "next": "Ballia (1/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 341,
+  "answer_text": "25,654 → 16,608 वोट"
+ },
+ {
+  "ep": 94,
+  "title": "Ballia (1/2)",
+  "date": "Wed 24 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 4 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Bairia",
+   "558 वोट"
+  ],
+  "seats": [
+   360,
+   361,
+   362,
+   363
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Ballia #Bairia #UP403Seats",
+  "next": "Ballia (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 363,
+  "answer_text": "558 वोट"
+ },
+ {
+  "ep": 95,
+  "title": "Ballia (2/2)",
+  "date": "Thu 25 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 3 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Rasra",
+   "33,887 वोट"
+  ],
+  "seats": [
+   357,
+   358,
+   359
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Ballia #Rasra #UP403Seats",
+  "next": "Mau",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 358,
+  "answer_text": "33,887 वोट"
+ },
+ {
+  "ep": 96,
+  "title": "Mau",
+  "date": "Fri 26 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 4 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Madhuban",
+   "4,448 वोट"
+  ],
+  "seats": [
+   353,
+   354,
+   355,
+   356
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Mau #Madhuban #UP403Seats",
+  "next": "Azamgarh (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 353,
+  "answer_text": "4,448 वोट"
+ },
+ {
+  "ep": 97,
+  "title": "Azamgarh (1/2)",
+  "date": "Sat 27 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 5 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Mubarakpur",
+   "29,103 वोट"
+  ],
+  "seats": [
+   343,
+   344,
+   345,
+   346,
+   347
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Azamgarh #Mubarakpur #UP403Seats",
+  "next": "Azamgarh (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 346,
+  "answer_text": "29,103 वोट"
+ },
+ {
+  "ep": 98,
+  "title": "Azamgarh (2/2)",
+  "date": "Sun 28 Mar 2027",
+  "region": "Gorakhpur and eastern UP",
+  "question": "इन 5 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Phoolpur Pawai",
+   "7,295 → 25,306 वोट"
+  ],
+  "seats": [
+   348,
+   349,
+   350,
+   351,
+   352
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Azamgarh #PhoolpurPawai #UP403Seats",
+  "next": "Jaunpur (1/2)",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 349,
+  "answer_text": "7,295 → 25,306 वोट"
+ },
+ {
+  "ep": 99,
+  "title": "Jaunpur (1/2)",
+  "date": "Mon 29 Mar 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 5 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Jaunpur",
+   "1,239 वोट"
+  ],
+  "seats": [
+   364,
+   365,
+   366,
+   367,
+   368
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Jaunpur #Badlapur #UP403Seats",
+  "next": "Jaunpur (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 366,
+  "answer_text": "1,239 वोट"
+ },
+ {
+  "ep": 100,
+  "title": "Jaunpur (2/2)",
+  "date": "Tue 30 Mar 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 4 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Zafrabad",
+   "24,865 वोट"
+  ],
+  "seats": [
+   369,
+   370,
+   371,
+   372
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Jaunpur #Zafrabad #UP403Seats",
+  "next": "Ghazipur (1/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 371,
+  "answer_text": "24,865 वोट"
+ },
+ {
+  "ep": 101,
+  "title": "Ghazipur (1/2)",
+  "date": "Wed 31 Mar 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Ghazipur",
+   "1,692 वोट"
+  ],
+  "seats": [
+   373,
+   374,
+   375
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Ghazipur #Jakhania #UP403Seats",
+  "next": "Ghazipur (2/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 375,
+  "answer_text": "1,692 वोट"
+ },
+ {
+  "ep": 102,
+  "title": "Ghazipur (2/2)",
+  "date": "Thu 01 Apr 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 4 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Zahoorabad",
+   "45,632 वोट"
+  ],
+  "seats": [
+   376,
+   377,
+   378,
+   379
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Ghazipur #Zahoorabad #UP403Seats",
+  "next": "Chandauli",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 377,
+  "answer_text": "45,632 वोट"
+ },
+ {
+  "ep": 103,
+  "title": "Chandauli",
+  "date": "Fri 02 Apr 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 4 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Chakia",
+   "20,063 → 9,251 वोट"
+  ],
+  "seats": [
+   380,
+   381,
+   382,
+   383
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Chandauli #Chakia #UP403Seats",
+  "next": "Sonbhadra",
+  "finale": false,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 383,
+  "answer_text": "20,063 → 9,251 वोट"
+ },
+ {
+  "ep": 104,
+  "title": "Sonbhadra",
+  "date": "Sat 03 Apr 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 4 सीटों में 2012 में सबसे करीबी मुकाबला कहाँ था?",
+  "plan_answer": [
+   "Robertsganj",
+   "5,341 वोट"
+  ],
+  "seats": [
+   400,
+   401,
+   402,
+   403
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Sonbhadra #Robertsganj #UP403Seats",
+  "next": "Mirzapur",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2012,
+  "answer_seat": 401,
+  "answer_text": "5,341 वोट"
+ },
+ {
+  "ep": 105,
+  "title": "Mirzapur",
+  "date": "Sun 04 Apr 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 5 सीटों में 2017 में किस सीट पर सबसे बड़ी जीत हुई?",
+  "plan_answer": [
+   "Chhanbey",
+   "63,468 वोट"
+  ],
+  "seats": [
+   395,
+   396,
+   397,
+   398,
+   399
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Mirzapur #Chhanbey #UP403Seats",
+  "next": "Bhadohi",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2017,
+  "answer_seat": 395,
+  "answer_text": "63,468 वोट"
+ },
+ {
+  "ep": 106,
+  "title": "Bhadohi",
+  "date": "Mon 05 Apr 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 3 सीटों में 2022 में सबसे कम वोटों से जीत कहाँ हुई?",
+  "plan_answer": [
+   "Aurai",
+   "1,647 वोट"
+  ],
+  "seats": [
+   392,
+   393,
+   394
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Bhadohi #Aurai #UP403Seats",
+  "next": "Varanasi (1/2)",
+  "finale": false,
+  "kind": "min",
+  "metric_year": 2022,
+  "answer_seat": 394,
+  "answer_text": "1,647 वोट"
+ },
+ {
+  "ep": 107,
+  "title": "Varanasi (1/2)",
+  "date": "Tue 06 Apr 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 5 सीटों में 2022 में सबसे बड़ी जीत किस सीट पर हुई?",
+  "plan_answer": [
+   "Rohaniya",
+   "46,472 वोट"
+  ],
+  "seats": [
+   384,
+   385,
+   386,
+   387,
+   391
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Varanasi #Rohaniya #UP403Seats",
+  "next": "Varanasi (2/2)",
+  "finale": false,
+  "kind": "max",
+  "metric_year": 2022,
+  "answer_seat": 387,
+  "answer_text": "46,472 वोट"
+ },
+ {
+  "ep": 108,
+  "title": "Varanasi (2/2)",
+  "date": "Wed 07 Apr 2027",
+  "region": "Kashi and Vindhya",
+  "question": "इन 3 सीटों में 2017 से 2022 के बीच जीत का अंतर सबसे ज़्यादा कहाँ बदला?",
+  "plan_answer": [
+   "Varanasi Cantonment",
+   "61,326 → 86,844 वोट"
+  ],
+  "seats": [
+   388,
+   389,
+   390
+  ],
+  "hashtags": "#UPElection2027 #यूपीचुनाव #Varanasi #VaranasiCantonment #UP403Seats",
+  "next": "403/403 seats covered",
+  "finale": true,
+  "kind": "change",
+  "metric_year": null,
+  "answer_seat": 390,
+  "answer_text": "61,326 → 86,844 वोट"
+ }
+]

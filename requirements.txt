@@ -1,0 +1,7 @@
+numpy
+pandas
+pillow
+shapely
+fonttools
+pyshp
+sarvamai
