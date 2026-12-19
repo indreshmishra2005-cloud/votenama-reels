@@ -1,0 +1,52 @@
+"""Caption rules: every post carries #YogiBaba #AkhileshYadav + one hashtag per constituency in the video + series tags, and the photo credit."""
+import csv, json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PHOTO_CREDIT = ("फोटो: Wikimedia Commons — योगी आदित्यनाथ: President's Secretariat / PMO (GODL-India); "
+                "अखिलेश यादव: Prateek Dubey (CC BY 3.0).")
+FIXED = ["#YogiBaba", "#AkhileshYadav"]
+SERIES = ["#UPElection2027", "#यूपीचुनाव", "#UP403Seats"]
+
+
+def tag(name):
+    return "#" + re.sub(r"[^0-9A-Za-z]+", "", name.title())
+
+
+def hashtags(seat_names, extra=()):
+    out = []
+    for t in FIXED + [tag(n) for n in seat_names] + list(extra) + SERIES:
+        if t.lower() not in [o.lower() for o in out]: out.append(t)
+    return out[:30]
+
+
+def seat_names(seats_field):
+    return [re.sub(r"^\d+\s*", "", s.strip()) for s in seats_field.split(";") if s.strip()]
+
+
+def rewrite(desc, names, extra=()):
+    lines = [l for l in desc.rstrip().split("\n")]
+    lines = [l for l in lines if not (l.startswith("#") or l.startswith("फोटो:"))]
+    while lines and not lines[-1].strip(): lines.pop()
+    return "\n".join(lines) + "\n" + PHOTO_CREDIT + "\n" + " ".join(hashtags(names, extra))
+
+
+def apply_schedule():
+    js = ROOT / "schedule" / "schedule.json"; rows = json.loads(js.read_text())
+    for r in rows:
+        names = seat_names(r["seats"]); extra = [t for t in r["hashtags"].split() if t.lower() not in
+                                                  [x.lower() for x in FIXED + SERIES]
+                                                  and t.lower() not in [tag(n).lower() for n in names]]
+        r["description"] = rewrite(r["description"], names, extra); r["hashtags"] = " ".join(hashtags(names, extra))
+    js.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    cs = ROOT / "schedule" / "schedule.csv"
+    with open(cs, encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f); fields = rd.fieldnames; old = list(rd)
+    by = {r["ticket"]: r for r in rows}
+    for o in old: o["description"] = by[o["ticket"]]["description"]; o["hashtags"] = by[o["ticket"]]["hashtags"]
+    with open(cs, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(old)
+    print("updated", len(rows))
+
+
+if __name__ == "__main__":
+    apply_schedule()

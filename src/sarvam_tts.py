@@ -12,6 +12,7 @@ if "SARVAM_API_KEY" not in os.environ and (ROOT / ".env").exists():
     for line in (ROOT / ".env").read_text().splitlines():
         if line.startswith("SARVAM_API_KEY="):
             os.environ["SARVAM_API_KEY"] = line.split("=", 1)[1].strip()
+os.environ.setdefault("SARVAM_API_KEY", "proxy-injected")  # real key is injected by the network proxy
 client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
 
 

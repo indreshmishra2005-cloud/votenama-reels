@@ -8,6 +8,11 @@ import argparse, csv, datetime as dt, json, pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSV = ROOT / "schedule" / "schedule.csv"
 REPO = "indreshmishra2005-cloud/votenama-reels"
+LAUNCH = dt.date(2026, 12, 19)   # preview reel (Nakur) went out on 19 Dec; "दिन 1" = 20 Dec
+REGION_HI = {"Western UP": "पश्चिमी यूपी", "Braj and the upper Doab": "ब्रज और ऊपरी दोआब", "Rohilkhand and Moradabad": "रुहेलखंड और मुरादाबाद",
+             "Kanpur and the central Doab": "कानपुर और मध्य दोआब", "Bundelkhand": "बुंदेलखंड", "Prayagraj and the lower Doab": "प्रयागराज और निचला दोआब",
+             "Awadh and Lucknow": "अवध और लखनऊ", "Devipatan and Basti": "देवीपाटन और बस्ती", "Gorakhpur and eastern UP": "गोरखपुर और पूर्वी यूपी",
+             "Kashi and Vindhya": "काशी और विंध्य"}
 
 
 def load():
@@ -43,7 +48,10 @@ def cmd_render(a):
             work = ROOT / "work"; [p.unlink() for p in work.glob(f"ep{ep:03d}_*")] if work.exists() else None
             subprocess.run([sys.executable, str(ROOT / "src" / "render_episode.py"), str(ep), "--out", str(work)], check=True,
                            env={**__import__("os").environ, "OMP_NUM_THREADS": "2"})
-            m = next(work.glob(f"ep{ep:03d}_*.mp4")); m.replace(vf)
+            m = next(work.glob(f"ep{ep:03d}_*.mp4"))
+            day = (dt.date.fromisoformat(r["date"]) - LAUNCH).days
+            subprocess.run([sys.executable, str(ROOT / "src" / "with_intro.py"), str(m), str(vf), "--day", str(day),
+                            "--topic", f"{r['episode']} • {REGION_HI.get(r['region'], r['region'])}"], check=True)
             [p.unlink() for p in work.glob(f"ep{ep:03d}_*")]
         r["video_file"] = f"videos/{vf.name}"
         if r["status"] in ("", "planned"): r["status"] = "rendered"
