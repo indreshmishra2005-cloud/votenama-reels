@@ -13,3 +13,5 @@ Leaders' portraits — Wikimedia Commons (fetched through the Commons API; only 
 | azad.jpg | Chandrashekhar Azad Ravan (cropped).jpg | Shakeeb kpa | CC BY-SA 4.0 |
 
 Winners' portraits (assets/winners, 2022 elections) — candidate affidavit photographs published by MyNeta / Association for Democratic Reforms (ADR) from the Election Commission of India affidavits. MyNeta carries no photos for 2012 and 2017; those years reuse the 2022 photo only when the same person won again.
+- winners/2012/001.jpg — Mahaveer Singh Rana (Behat, 2012): photo supplied by the VoteNama owner
+- winners/2017/001.jpg — Naresh Saini (Behat, 2017): photo supplied by the VoteNama owner
