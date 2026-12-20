@@ -23,11 +23,23 @@ def seat_names(seats_field):
     return [re.sub(r"^\d+\s*", "", s.strip()) for s in seats_field.split(";") if s.strip()]
 
 
+BANNED = ("github.com", "स्रोत:", "Source:")  # owner rule: no GitHub link and no source line in any public caption
+
+
+def check(caption):
+    """Raise if a caption carries a banned element. Call before publishing anywhere."""
+    bad = [b for b in BANNED if b in caption]
+    if bad:
+        raise ValueError(f"caption contains banned text {bad}: owner does not want a GitHub link or source line in posts")
+    return caption
+
+
 def rewrite(desc, names, extra=()):
     lines = [l for l in desc.rstrip().split("\n")]
-    lines = [l for l in lines if not (l.startswith("#") or l.startswith("फोटो:"))]
+    lines = [l for l in lines if not (l.startswith("#") or l.startswith("फोटो:") or l.startswith("स्रोत:") or "github.com" in l)]
+    lines = [l.split(" • स्रोत:")[0] if " • स्रोत:" in l else l for l in lines]
     while lines and not lines[-1].strip(): lines.pop()
-    return "\n".join(lines) + "\n" + PHOTO_CREDIT + "\n" + " ".join(hashtags(names, extra))
+    return check("\n".join(lines) + "\n" + PHOTO_CREDIT + "\n" + " ".join(hashtags(names, extra)))
 
 
 def apply_schedule():

@@ -58,7 +58,7 @@ def cmd_render(a):
         r["updated"] = today_ist()
         out.append({"ticket": r["ticket"], "episode": ep, "name": r["episode"], "date": r["date"], "publish_time_ist": r["publish_time_ist"], "title": r["title"],
                     "status": r["status"], "video_url": f"https://raw.githubusercontent.com/{REPO}/main/videos/{vf.name}",
-                    "caption": r["description"]})
+                    "caption": __import__("captions").check(r["description"])})
     save(fields, rows)
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
