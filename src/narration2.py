@@ -3,10 +3,11 @@ Scenes: hook, result, math, history, [wealth only for repeat winners whose decla
 [cases only if a top-4 candidate declared cases], [demo if district data], cta."""
 import narration as NA
 import analysis as AN
+import profiles as PR
 from narration import title, hi_num, hi_money, nan
 
 LABEL = {"close": "कांटे की टक्कर", "fort": "किला सीट", "swing": "पलटू सीट", "split": "बिखरा मुकाबला", "lopsided": "एकतरफ़ा जीत", "normal": ""}
-TAG = {"won": "पुराने विधायक की दोबारा जीत", "lost": "पुराने विधायक की हार", "not_contest": "पुराने विधायक मैदान में नहीं"}
+TAG = {"won": "पिछले विजेता ने दोबारा जीती", "lost": "पिछले विजेता को हराया", "not_contest": "पिछले विजेता मैदान में नहीं"}
 
 
 def hook(a):
@@ -19,8 +20,7 @@ def hook(a):
         return t
     ws = a["wealth_story"]
     if ws:
-        k = len(a["repeat"])
-        return f"{title(ws['name'])} की इस सीट से {k} बार जीत — और घोषित संपत्ति {ws['growth']:.1f} गुना!"
+        return f"{title(ws['name'])} की घोषित संपत्ति {ws['points'][0][0]} से {ws['points'][-1][0]} के बीच {ws['growth']:.1f} गुना!"
     if a["kind"] == "fort":
         return f"तीन में से तीनों बार {p[0]}! क्या ये सीट किला है?"
     if a["kind"] == "swing":
@@ -93,6 +93,11 @@ def findings(a):
     if a["inc"][2022] == "not_contest" and r[2017].winner_party == r22.winner_party:
         out.append((2.5, dict(tone="amber", head="चेहरा बदला, पार्टी वही", sub=f"{title(r[2017].winner)} की जगह {title(r22.winner)} ({wp})",
                               say=f"पार्टी वही रही, पर चेहरा बदला. {title(r[2017].winner)} मैदान में नहीं थे, और {title(r22.winner)} ने जीत दर्ज की.")))
+    pf = a.get("prof")
+    if pf is not None and PR.nz(pf.itr_self_income) and PR.nz(pf.assets) and pf.assets >= 5e7 and pf.itr_self_income > 0 and pf.assets / pf.itr_self_income >= 60:
+        out.append((6.5, dict(tone="amber", head="आय बनाम संपत्ति: बड़ा फ़ासला",
+                              sub=f"ITR आय {hi_money(pf.itr_self_income)} ({pf.itr_self_year}) • संपत्ति {hi_money(pf.assets)}",
+                              say=f"शपथपत्र में विजेता की ITR आय {hi_money(pf.itr_self_income)} बताई गई, जबकि घोषित संपत्ति {hi_money(pf.assets)} है. संपत्ति पुश्तैनी या पारिवारिक भी हो सकती है.")))
     out.sort(key=lambda x: x[0])
     return [o[1] for o in out[:3]]
 
@@ -106,6 +111,15 @@ def build(n):
     sc.append(dict(key="result", min_dur=8.0, text=(
         f"2022 में {int(r22.candidate_count)} उम्मीदवार. विजेता {title(r22.winner)}, {r22.winner_party} — "
         f"{hi_num(r22.winner_votes)} वोट, {win.vote_share_pct_including_nota:.1f} प्रतिशत. अंतर {hi_num(r22.margin_votes)} वोट.")))
+    pf = a.get("prof")
+    if pf is not None:
+        bits = [f"{title(r22.winner)}, उम्र {int(pf.age)} साल"] if PR.nz(pf.age) else [title(r22.winner)]
+        pr, ed = PR.hindi_prof(pf.self_profession), PR.edu_hi(pf)
+        if pr: bits.append(f"पेशा {pr}")
+        if ed: bits.append(f"शिक्षा {ed}")
+        t = ", ".join(bits) + f". घोषित संपत्ति {hi_money(pf.assets)}"
+        t += f", देनदारी {hi_money(pf.liabilities)}." if PR.nz(pf.liabilities) and pf.liabilities > 0 else "."
+        sc.append(dict(key="profile", min_dur=6.5, text=t))
     # --- vote maths
     wp = r22.winner_party
     if a["win_share"] < 50:
@@ -123,20 +137,22 @@ def build(n):
         f"2022 में {title(r22.winner)}, {r22.winner_party} — {TAG[a['inc'][2022]]}.")))
     fl = findings(a); a["finds"] = fl
     if fl:
-        sc.append(dict(key="scrutiny", min_dur=9.0, text="सीधे सवाल. " + " ".join(x["say"] for x in (fl[:2] if len(fl) > 1 and len(fl[0]["say"]) + len(fl[1]["say"]) < 230 else fl[:1]))))
+        sc.append(dict(key="scrutiny", min_dur=9.0, text="सीधे सवाल. " + " ".join(x["say"] for x in (fl[:2] if len(fl) > 1 and len(fl[0]["say"]) + len(fl[1]["say"]) < 170 else fl[:1]))))
     # --- wealth: only repeat winners with drastic growth
     ws = a["wealth_story"]
     if ws:
         p0, p1 = ws["points"][0], ws["points"][-1]
+        mid = f" {ws['points'][1][0]} में {hi_money(ws['points'][1][1])}," if len(ws["points"]) == 3 else ""
         sc.append(dict(key="wealth", min_dur=8.0, text=(
-            f"{title(ws['name'])}, {ws['party']}, इस सीट से {len(a['repeat'])} बार जीत चुके हैं. घोषित संपत्ति {p0[0]} में {hi_money(p0[1])}, "
-            f"{p1[0]} में {hi_money(p1[1])} — {ws['growth']:.1f} गुना. ये शपथपत्र के घोषित आँकड़े हैं, कोई दावा नहीं.")))
+            f"{title(ws['name'])}, {ws['party']}. घोषित संपत्ति {p0[0]} में {hi_money(p0[1])},{mid} {p1[0]} में {hi_money(p1[1])} — {ws['growth']:.1f} गुना. "
+            f"ये शपथपत्रों के घोषित आँकड़े हैं.")))
     # --- cases: only when someone in the top 4 declared cases
     top4 = c22.head(4)
     cs = top4.criminal_cases.fillna(0)
     if (cs > 0).any():
         pct, _ = AN.winners_with_cases_2022()
         wc = win.criminal_cases
+        pf = a.get("prof"); extra = ""
         if nan(wc):
             ct = "विजेता के शपथपत्र का डेटा उपलब्ध नहीं."
         elif wc == 0:
@@ -144,7 +160,14 @@ def build(n):
             ct = f"विजेता का कोई मामला घोषित नहीं, पर {title(who.candidate)} के {int(who.criminal_cases)} घोषित हैं."
         else:
             ct = f"विजेता ने {int(wc)} मामले घोषित किए."
-        ct += f" UP के {pct} प्रतिशत विजेताओं ने किए थे. ये घोषित मामले हैं, दोषसिद्धि नहीं."
+            if pf is not None and PR.nz(pf.cases_charges_framed) is not None and pf.cases_charges_framed > 0:
+                ct += f" इनमें {int(pf.cases_charges_framed)} में अदालत ने आरोप तय किए हैं."
+            ks = PR.key_sections(pf)
+            if ks:
+                ct += " घोषित धाराओं में " + ", ".join(h for _, h in ks) + " शामिल."
+            if pf is not None and pf.cases_convicted and pf.cases_convicted > 0:
+                ct += f" {int(pf.cases_convicted)} मामले में दोषसिद्धि घोषित है."
+        ct += f" UP के {pct} प्रतिशत विजेताओं ने किए थे." + ("" if pf is not None and PR.nz(pf.cases_convicted) and pf.cases_convicted > 0 else " ये घोषित मामले हैं, दोषसिद्धि नहीं.")
         sc.append(dict(key="cases", min_dur=7.0, text=ct, pct=pct))
     d = None  # district demographics scene dropped (no seat-level data)
     if d is not None:

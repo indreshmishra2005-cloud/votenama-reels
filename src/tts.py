@@ -36,7 +36,7 @@ def tts(text, path, pace=None):
         _piper(text, path, pace)
 
 
-def gen_seat(n, pace=1.3, tag=None):
+def gen_seat(n, pace=None, tag=None):
     """Per-scene narration clips for a per-seat reel -> audio/seatNNN_<engine>/<scene>.wav (uses narration2 text)."""
     import narration2 as N2
     d = ROOT / "audio" / f"seat{n:03d}_{tag or engine()}"; d.mkdir(parents=True, exist_ok=True)

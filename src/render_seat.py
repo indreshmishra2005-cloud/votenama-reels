@@ -16,13 +16,14 @@ from reel_lib import *  # noqa
 import narration as NA
 import narration2 as N2
 import winner_photos as WP
+import profiles as PR
 
 GEO = Geo()
 RY = NA.RY
 SEAT_COL = {n: party_col(RY[2022].loc[n].winner_party) for n in range(1, 404)}
 FULL = cam_for(GEO.bounds(range(1, 404)), fill=0.95, smax=500)
 COUNTS = RY[2022].winner_party.value_counts()
-SUB = {"hook": None, "math": "वोटों का गणित", "scrutiny": "सीधे सवाल", "result": "2022 का नतीजा", "history": "पिछले 3 चुनाव", "wealth": "घोषित संपत्ति (शपथपत्र)",
+SUB = {"hook": None, "math": "वोटों का गणित", "scrutiny": "सीधे सवाल", "result": "2022 का नतीजा", "profile": "विजेता की प्रोफ़ाइल (शपथपत्र)", "history": "पिछले 3 चुनाव", "wealth": "घोषित संपत्ति (शपथपत्र)",
        "cases": "घोषित आपराधिक मामले", "demo": "जनगणना 2011 • ज़िला स्तर", "cta": "आपकी राय"}
 PY = 1115
 
@@ -125,6 +126,8 @@ class SeatReel:
             ev += [(S["scrutiny"] + 0.7 + 1.0 * i, "pop", 420 + 70 * i) for i in range(len(self.a["finds"]))]
         if "wealth" in S:
             ev += [(S["wealth"] + 0.7 + 0.5 * i, "pop", 700 + 60 * i) for i in range(3)] + [(S["wealth"] + 2.4, "ding")]
+        if "profile" in S:
+            ev += [(S["profile"] + 0.6 + 0.45 * i, "pop", 560 + 70 * i) for i in range(4)]
         if "cases" in S:
             ev += [(S["cases"] + 0.6 + 0.3 * i, "pop", 500 + 60 * i) for i in range(4)]
         if self.has_demo:
@@ -235,6 +238,39 @@ class SeatReel:
             msg = "तीनों बार वही पार्टी" if kk == 1 else f"तीन चुनाव • {kk} अलग पार्टियाँ"
         text(d, 540, y0 + 428, msg, 30, MUTED, "m", alpha=out_cubic((x - 2.8) / 0.5))
 
+    def p_profile(self, d, x):
+        y0 = self.box(d, x)
+        pf = self.a["prof"]; w = self.f["cand"][2022].iloc[0]; col = party_col(w.party)
+        av = WP.avatar(2022, self.n, 210, col, 30); d._image.paste(av, (80, int(y0 + 24)), av)
+        d.rounded_rectangle([80, y0 + 24, 290, y0 + 234], 30, outline=col, width=4)
+        nm = NA.title(w.candidate)
+        text(d, 320, y0 + 22, nm, fit_size(d, nm, 40, 660, 28), INK, stroke=2)
+        d.rounded_rectangle([320, y0 + 80, 440, y0 + 130], 22, fill=col, outline=INK, width=2)
+        text(d, 380, y0 + 86, str(w.party), 28, INK, "m", stroke=2)
+        age = f"उम्र {int(pf.age)} साल" if PR.nz(pf.age) else ""
+        text(d, 460, y0 + 88, age, 30, MUTED, bold=False)
+        rows = [("पेशा", PR.hindi_prof(pf.self_profession)), ("शिक्षा", PR.edu_hi(pf))]
+        yy = y0 + 148
+        for k, v in rows:
+            if v:
+                a_ = out_cubic((x - 0.5 - 0.2 * rows.index((k, v))) / 0.4)
+                text(d, 320, yy, f"{k}: {v}", fit_size(d, f"{k}: {v}", 30, 680, 22), INK, bold=False, alpha=a_); yy += 44
+        # assets vs liabilities bars
+        A = float(pf.assets); L = float(pf.liabilities or 0); mx = max(A, 1)
+        for i, (lab, v, c) in enumerate((("संपत्ति", A, (70, 190, 110)), ("देनदारी", L, (230, 90, 90)))):
+            a_ = out_cubic((x - 1.0 - 0.5 * i) / 0.8)
+            y = y0 + 262 + i * 70
+            text(d, 80, y + 8, lab, 30, MUTED, bold=False)
+            d.rounded_rectangle([240, y, 1000, y + 52], 22, fill=(44, 50, 94))
+            bw = 760 * v / mx * a_
+            if v > 0: d.rounded_rectangle([240, y, 240 + max(bw, 24), y + 52], 22, fill=c, outline=INK, width=2)
+            val = (f"₹{v * a_ / 1e7:.2f} करोड़" if v >= 1e7 else f"₹{v * a_ / 1e5:.1f} लाख") if v > 0 else "कोई नहीं"
+            text(d, 262, y + 7, val, 30, INK, stroke=2)
+        itr = PR.nz(pf.itr_self_income)
+        foot = (f"ITR में घोषित आय ({pf.itr_self_year}): ₹{itr / 1e5:.1f} लाख" if itr else "स्रोत: MyNeta / ADR (चुनाव आयोग शपथपत्र)")
+        text(d, 540, y0 + 396, foot, 26, GOLD if itr else MUTED, "m", bold=False, alpha=out_cubic((x - 2.2) / 0.5))
+        text(d, 540, y0 + 432, "स्वयं घोषित जानकारी • स्रोत: MyNeta / ADR", 22, MUTED, "m", bold=False)
+
     def p_math(self, d, x):
         y0 = self.box(d, x)
         a_, r22 = self.a, self.f["res"][2022]
@@ -294,7 +330,7 @@ class SeatReel:
     def p_wealth(self, d, x):
         y0 = self.box(d, x)
         ws = self.a["wealth_story"]
-        hd = f"{NA.title(ws['name'])} ({ws['party']}) — {len(self.a['repeat'])} बार विजेता"
+        hd = f"{NA.title(ws['name'])} ({ws['party']}) — 2022 के विजेता"
         text(d, 80, y0 + 14, hd, fit_size(d, hd, 36, 900, 26), GOLD)
         pts = ws["points"]; mx = max(v for _, v in pts)
         for i, (y_, v) in enumerate(pts):
@@ -319,20 +355,31 @@ class SeatReel:
         miss_any = False
         for i, o in enumerate(self.top.itertuples()):
             a = out_cubic((x - 0.5 - 0.3 * i) / 0.5)
-            y = y0 + 64 + i * 82
+            y = y0 + 58 + i * 74
             miss = NA.nan(o.criminal_cases); miss_any |= miss
             c = 0 if miss else int(o.criminal_cases)
-            d.rounded_rectangle([80, y, 1000, y + 72], 28, fill=CARD)
+            d.rounded_rectangle([80, y, 1000, y + 66], 26, fill=CARD)
             nm = NA.title(o.candidate)
-            text(d, 105, y + 6, nm, fit_size(d, nm, 28, 600, 22, False), INK, bold=False)
-            text(d, 105, y + 44, str(o.party), 24, party_col(o.party))
+            text(d, 105, y + 3, nm, fit_size(d, nm, 28, 600, 22, False), INK, bold=False)
+            text(d, 105, y + 37, str(o.party), 24, party_col(o.party))
             col = (110, 115, 140) if miss else ((230, 60, 60) if c else (70, 190, 110))
-            d.ellipse([885, y + 5, 947, y + 67], fill=col)
-            s = "?" if miss else str(int(c * a)) if c else "0"
-            text(d, 916, y + 10, s, 40, INK, "m")
+            d.ellipse([885, y + 4, 947, y + 62], fill=col)
+            s_ = "?" if miss else str(int(c * a)) if c else "0"
+            text(d, 916, y + 8, s_, 38, INK, "m")
+        pf = self.a.get("prof")
+        parts = []
+        if pf is not None and PR.nz(pf.cases_total) and pf.cases_total > 0:
+            if pf.cases_charges_framed > 0: parts.append(f"विजेता: {int(pf.cases_total)} में से {int(pf.cases_charges_framed)} मामलों में आरोप तय")
+            ks = PR.key_sections(pf)
+            if ks: parts.append("धाराएँ: " + ", ".join(f"{h} ({s_})" for s_, h in ks))
+            if pf.cases_convicted > 0: parts.append(f"दोषसिद्ध {int(pf.cases_convicted)}")
+        if parts:
+            ln = "  •  ".join(parts)
+            text(d, 540, y0 + 358, ln, fit_size(d, ln, 26, 930, 18), (255, 170, 110), "m", alpha=out_cubic((x - 1.8) / 0.5))
         pct = next(sc_["pct"] for sc_ in self.scenes if sc_["key"] == "cases")
-        text(d, 540, y0 + 392, f"2022 में UP के {pct}% विजेताओं ने मामले घोषित किए", 28, GOLD, "m", alpha=out_cubic((x - 2.0) / 0.5))
+        text(d, 540, y0 + 396, f"2022 में UP के {pct}% विजेताओं ने मामले घोषित किए", 28, GOLD, "m", alpha=out_cubic((x - 2.4) / 0.5))
         text(d, 540, y0 + 432, "घोषित व लंबित मामले — दोषसिद्ध नहीं" + ("  •  ? = डेटा नहीं" if miss_any else ""), 22, MUTED, "m", bold=False)
+
 
     def p_demo(self, d, x):
         y0 = self.box(d, x)

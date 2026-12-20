@@ -2,6 +2,7 @@
 import re, math, difflib, functools
 import pandas as pd
 import narration as NA
+import profiles as PR
 
 M = NA.M.copy()
 M["pn"] = M.party.astype(str)
@@ -86,16 +87,13 @@ def analyse(n):
             chain = [(y, wins[y])]
     a["repeat"] = chain if len(chain) >= 2 else None
     a["wealth_story"] = None
-    if a["repeat"]:
-        # guard against wrong-person affidavit matches: ages must advance by about the number of years between elections
-        ages = [(y, c.age) for y, c in a["repeat"]]
-        ok = all(not NA.nan(g1) and not NA.nan(g0) and abs((g1 - g0) - (y1 - y0)) <= 2 for (y0, g0), (y1, g1) in zip(ages, ages[1:]))
-        ok = ok and all(not NA.nan(c.affidavit_match) and c.affidavit_match >= 1.0 for _, c in a["repeat"])
-        v = [(y, c.assets_rs) for y, c in a["repeat"] if not NA.nan(c.assets_rs)] if ok else []
-        if len(v) >= 2 and v[0][1] > 0:
-            g, d = v[-1][1] / v[0][1], v[-1][1] - v[0][1]
-            if g >= 2.0 and d >= 1e7:
-                a["wealth_story"] = dict(points=v, growth=g, delta=d, name=NA.title(a["repeat"][-1][1].candidate), party=a["repeat"][-1][1].party)
+    # verified wealth story: MyNeta's own cross-election table for the SAME 2022 winner (UP assembly declarations only)
+    v = PR.up_wealth_points(n)[-3:]
+    if len(v) >= 2 and v[0][1] > 0:
+        g, d_ = v[-1][1] / v[0][1], v[-1][1] - v[0][1]
+        if g >= 2.0 and d_ >= 1e7:
+            a["wealth_story"] = dict(points=v, growth=g, delta=d_, name=NA.title(c22.iloc[0].candidate), party=c22.iloc[0].party, n_elections=len(v))
+    a["prof"] = PR.get(2022, n)
     # seat type
     p = f["parties"]
     if a["margin_pct"] < 3:
