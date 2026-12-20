@@ -427,12 +427,13 @@ class SeatReel:
         return "\n".join(srt), "\n".join(script)
 
     def caption(self):
+        import captions
         f = self.f
-        return (f"{self.hook_text}\n\n{f['name']} ({f['district']}) — 2022 में कौन जीता? 2012, 2017, 2022 का पूरा हिसाब, वोटों का गणित, "
-                f"घोषित मामले और ज़िले की आबादी.\n\n👇 कमेंट में बताइए: 2027 में यहाँ कौन जीतेगा? {' / '.join(self.a['poll'])} / कोई और\nइस सीट वाले दोस्त को टैग करें!\n\n"
-                f"#UPElection2027 #यूपीचुनाव #{re.sub(r'[^A-Za-z]', '', f['name'])} #{re.sub(r'[^A-Za-z]', '', f['district'])} #UP403Seats\n\n"
-                "स्रोत: चुनाव परिणाम — TCPD Lok Dhaba (UP Assembly 2012, 2017, 2022); उम्मीदवार शपथपत्र — ADR/MyNeta (घोषित मामले, दोषसिद्धि नहीं); "
-                "जनगणना 2011 (ज़िला स्तर). नक्शा: DataMeet/ECI (CC BY 2.5 IN).\n")
+        body = (f"{self.hook_text}\n\n{f['name']} ({f['district']}) — 2022 में कौन जीता? 2012, 2017, 2022 का पूरा हिसाब, वोटों का गणित और घोषित मामले.\n\n"
+                f"👇 कमेंट में बताइए: 2027 में यहाँ कौन जीतेगा? {' / '.join(self.a['poll'])} / कोई और\nइस सीट वाले दोस्त को टैग करें!\n\n"
+                "स्रोत: चुनाव परिणाम — TCPD Lok Dhaba (UP Assembly 2012, 2017, 2022); उम्मीदवार शपथपत्र — ADR/MyNeta (घोषित मामले, दोषसिद्धि नहीं). "
+                "नक्शा: DataMeet/ECI (CC BY 2.5 IN).")
+        return captions.rewrite(body, [f["name"], f["district"].title()]) + "\n"
 
 
 def main():

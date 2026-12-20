@@ -146,7 +146,7 @@ def build(n):
             ct = f"विजेता ने {int(wc)} मामले घोषित किए."
         ct += f" UP के {pct} प्रतिशत विजेताओं ने किए थे. ये घोषित मामले हैं, दोषसिद्धि नहीं."
         sc.append(dict(key="cases", min_dur=7.0, text=ct, pct=pct))
-    d = f["demo"]
+    d = None  # district demographics scene dropped (no seat-level data)
     if d is not None:
         sc.append(dict(key="demo", min_dur=7.5, text=(
             f"{f['district']} ज़िले में, जनगणना 2011 के मुताबिक़, {d.hindu_pct:.0f} प्रतिशत हिंदू, {d.muslim_pct:.0f} प्रतिशत मुस्लिम, अनुसूचित जाति {d.sc_pct:.0f} प्रतिशत. ये ज़िले के आँकड़े हैं, सीट के नहीं.")))
