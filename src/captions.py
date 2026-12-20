@@ -2,8 +2,8 @@
 import csv, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PHOTO_CREDIT = ("फोटो: नेताओं की — Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0); विजेताओं की — MyNeta/ADR (चुनाव आयोग शपथपत्र). "
-                "क्रेडिट: github.com/indreshmishra2005-cloud/votenama-reels/blob/main/assets/people/CREDITS.md")
+PHOTO_CREDIT = ("फोटो: नेताओं की — Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0); विजेताओं की — MyNeta/ADR (चुनाव आयोग शपथपत्र)."
+                )
 FIXED = ["#YogiBaba", "#AkhileshYadav"]
 SERIES = ["#UPElection2027", "#यूपीचुनाव", "#UP403Seats"]
 
