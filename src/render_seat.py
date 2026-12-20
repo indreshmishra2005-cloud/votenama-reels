@@ -478,7 +478,6 @@ class SeatReel:
         f = self.f
         body = (f"{self.hook_text}\n\n{f['name']} ({f['district']}) — 2022 में कौन जीता? 2012, 2017, 2022 का पूरा हिसाब, वोटों का गणित और घोषित मामले.\n\n"
                 f"👇 कमेंट में बताइए: 2027 में यहाँ कौन जीतेगा? {' / '.join(self.a['poll'])} / कोई और\nइस सीट वाले दोस्त को टैग करें!\n\n"
-                "स्रोत: चुनाव परिणाम — TCPD Lok Dhaba (UP Assembly 2012, 2017, 2022); उम्मीदवार शपथपत्र — ADR/MyNeta (घोषित मामले, दोषसिद्धि नहीं). "
                 "नक्शा: DataMeet/ECI (CC BY 2.5 IN).")
         return captions.rewrite(body, [f["name"], f["district"].title()]) + "\n"
 
