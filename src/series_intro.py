@@ -55,6 +55,8 @@ LEADERS = [("akhilesh", "अखिलेश यादव", "सपा", PARTY_CO
            ("mayawati", "मायावती", "बसपा", PARTY_COL["BSP"]), ("rahul", "राहुल गांधी", "कांग्रेस", PARTY_COL["INC"]),
            ("jayant", "जयंत चौधरी", "रालोद", PARTY_COL["RLD"]), ("anupriya", "अनुप्रिया पटेल", "अपना दल (एस)", PARTY_COL["ADS"]),
            ("rajbhar", "ओम प्रकाश राजभर", "सुभासपा", PARTY_COL["SBSP"]), ("azad", "चंद्रशेखर आज़ाद", "आज़ाद समाज पार्टी", (0, 170, 190))]
+CLEAN = True   # professional style: no storm / swords
+ORBIT_SPEED = 0.40   # rad/s (was 0.95 -- too fast to read the faces)
 SC1, SC2, SC3 = 3.7, 8.4, 11.4   # scene boundaries: sangram | orbit | terms | today
 _rng = np.random.default_rng(11)
 _sw = {}
@@ -129,8 +131,9 @@ def glass(frame, box, r, fill_a=0.16, rim=0.55, blur=14):
 
 
 class Intro:
-    def __init__(self, day, topic, total_days=None):
+    def __init__(self, day, topic, total_days=None, district=None):
         self.day, self.topic = day, topic
+        self.district = district      # (NAME, index_of_75) or None
         self.strikes = [(0.15, 3, 300, 420, 900), (0.55, 8, 820, 700, 1000), (1.25, 21, 540, 540, 1050), (2.2, 33, 160, 330, 820), (2.55, 41, 930, 800, 880)]
         self.events = [(SC1 - 0.05, "whoosh"), (SC1 + 0.5, "pop", 600), (SC1 + 1.0, "pop", 720), (SC1 + 1.5, "pop", 840), (SC2 - 0.05, "whoosh"),
                        (SC2 + 0.4, "pop", 600), (SC2 + 0.9, "pop", 720), (SC2 + 1.4, "pop", 840), (SC3 - 0.05, "whoosh"), (SC3 + 1.6, "ding")]
@@ -138,8 +141,10 @@ class Intro:
         self.sparks = [(_rng.uniform(0, 6.28), _rng.uniform(250, 900), _rng.uniform(0.5, 1.1)) for _ in range(70)]
 
     def extra_sfx(self):
-        """thunder rolls + sword clash, added on top of the normal music/SFX bed."""
-        n = int(SR * (self.total + 0.5)); out = np.zeros(n); r = np.random.default_rng(5)
+        """(clean style) no thunder / sword clash any more -- silent extra bed."""
+        n = int(SR * (self.total + 0.5))
+        if CLEAN: return np.zeros(n)
+        out = np.zeros(n); r = np.random.default_rng(5)
         def thunder(t0, amp):
             m = int(SR * 1.6); noise = r.normal(0, 1, m); env = np.exp(-np.arange(m) / (SR * 0.35))
             lp = np.convolve(noise, np.ones(60) / 60, mode="same") * env
@@ -157,7 +162,7 @@ class Intro:
 
     def frame(self, t):
         if t < SC1:
-            im = self.s_sangram(t)
+            im = self.s_clean(t) if CLEAN else self.s_sangram(t)
         elif t < SC2:
             im = self.s_orbit(background().copy(), t - SC1)
         elif t < SC3:
@@ -165,8 +170,9 @@ class Intro:
         else:
             im = background().copy(); self.s_today(im, ImageDraw.Draw(im), t - SC3)
         d = ImageDraw.Draw(im)
-        if t >= 1.0:
-            a_h = out_cubic((t - 1.0) / 0.6)
+        t_h = SC1 - 0.2 if CLEAN else 1.0
+        if t >= t_h:
+            a_h = out_cubic((t - t_h) / 0.6)
             text(d, 60, 70, "VOTENAMA", 34, GOLD, alpha=a_h)
             d.rounded_rectangle([760, 66, 1020, 116], 25, fill=(40, 46, 90)); text(d, 890, 72, f"दिन {self.day}", 32, INK, "m", alpha=a_h)
             self.tricolor(d, 132, a_h)
@@ -225,6 +231,36 @@ class Intro:
             text(d, 540, 1570, "रोज़ 2 वीडियो • VOTENAMA", 34, GOLD, "m", alpha=out_cubic((u - 0.9) / 0.5))
         return im
 
+
+    # --- scene 1 (clean): brand + title on the same navy/glass look as the rest of the video ---
+    def s_clean(self, t):
+        im = background().copy()
+        for k, c in enumerate(((255, 140, 40), (60, 110, 255), (30, 160, 80))):
+            im = glow(im, int(300 + 480 * math.sin(t * 0.5 + k * 2.0)), int(700 + 300 * math.cos(t * 0.4 + k * 1.7)), 300, c, 0.30 * out_cubic(t / 0.8))
+        d = ImageDraw.Draw(im)
+        a0 = out_cubic((t - 0.1) / 0.5)
+        d.rounded_rectangle([60, 120, 150, 210], 22, fill=mix((250, 250, 250), BG1, a0)); text(d, 105, 128, "व", 72, (30, 20, 20), "m", alpha=a0)
+        text(d, 175, 118, "VOTENAMA", 54, INK, alpha=a0); text(d, 175, 176, "यूपी विधानसभा 2027", 30, GOLD, alpha=a0)
+        # glass title card
+        a1 = out_cubic((t - 0.4) / 0.7); dy = int(40 * (1 - a1))
+        glass(im, (90, 560 + dy, 990, 1100 + dy), 56, fill_a=0.14, rim=0.8 * a1)
+        d = ImageDraw.Draw(im)
+        text(d, 540, 600 + dy, "यूपी का", 120, GOLD, "m", alpha=a1, stroke=2)
+        text(d, 540, 740 + dy, "संग्राम", 210, (255, 235, 150), "m", alpha=a1, stroke=3)
+        # tricolour rule draws in
+        k = out_cubic((t - 1.0) / 0.8)
+        for i, c in enumerate((SAFFRON, (240, 240, 245), GREEN)):
+            x0 = 160 + i * 250; d.rectangle([x0, 1040 + dy, x0 + int(240 * k), 1048 + dy], fill=c)
+        a2 = out_cubic((t - 1.3) / 0.6)
+        text(d, 540, 1170, "2027 • 403 सीटें • तीन चुनावों का हिसाब", 40, INK, "m", alpha=a2)
+        text(d, 540, 1240, f"दिन {self.day}  •  रोज़ 2 वीडियो", 36, GOLD, "m", alpha=out_cubic((t - 1.7) / 0.6))
+        if self.district:
+            nm, idx = self.district; a3 = out_cubic((t - 2.1) / 0.6)
+            s1 = f"ज़िला {idx}/75  •  {nm}"; w = tw(d, s1, 38) + 60
+            d.rounded_rectangle([540 - w / 2, 1330, 540 + w / 2, 1330 + 70], 35, fill=mix((40, 46, 90), BG1, a3), outline=mix(GOLD, BG1, a3), width=3)
+            text(d, 540, 1342, s1, 38, INK, "m", alpha=a3)
+        return im
+
     # --- scene 2: glass orbit of leaders ---
     def s_orbit(self, im, t):
         # drifting colour orbs behind the glass
@@ -234,7 +270,7 @@ class Intro:
         d = ImageDraw.Draw(im)
         text(d, 540, 190, "यूपी की सियासत के बड़े चेहरे", fit_size(d, "यूपी की सियासत के बड़े चेहरे", 54, 960), INK, "m", alpha=out_cubic(t / 0.5))
         cx, cy, rx, ry = 540, 830, 420, 320
-        n = len(LEADERS); th0 = t * 0.95 - 1.2
+        n = len(LEADERS); th0 = t * ORBIT_SPEED - 1.2
         items = []
         for i, (key, nm, party, col) in enumerate(LEADERS):
             th = th0 + 2 * math.pi * i / n
@@ -296,11 +332,14 @@ class Intro:
         a = out_cubic(t / 0.5)
         d.rounded_rectangle([50, 520, 1030, 1220], 48, fill=mix(CARD, BG1, a), outline=mix(GOLD, BG1, a), width=5)
         text(d, 540, 570, f"दिन {self.day}", 74, GOLD, "m", alpha=a)
+        if self.district:
+            s1 = f"{self.district[0]}  •  ज़िला {self.district[1]}/75"; w = tw(d, s1, 30) + 50
+            d.rounded_rectangle([540 - w / 2, 1150, 540 + w / 2, 1206], 28, fill=mix((40, 46, 90), BG1, a)); text(d, 540, 1158, s1, 30, INK, "m", alpha=a)
         text(d, 540, 680, "आज का वीडियो", 40, MUTED, "m", bold=False, alpha=a)
         lines = wrap(d, self.topic, 64, 900)[:3]
         for i, ln in enumerate(lines):
             text(d, 540, 780 + i * 90, ln, fit_size(d, ln, 64, 900), INK, "m", alpha=out_cubic((t - 0.2 - i * 0.12) / 0.4))
-        text(d, 540, 1100, "आख़िर तक देखिए • कमेंट में बताइए", 34, GOLD, "m", alpha=out_cubic((t - 0.9) / 0.5))
+        text(d, 540, 1060, "आख़िर तक देखिए • कमेंट में बताइए", 34, GOLD, "m", alpha=out_cubic((t - 0.9) / 0.5))
 
 
 
@@ -310,9 +349,9 @@ def voice_text(day):
             f"सिर्फ़ आधिकारिक आँकड़ों से. रोज़ दो वीडियो. आज दिन {day}.")
 
 
-def render(day, topic, out, pace=None, voice=True):
+def render(day, topic, out, pace=None, voice=True, district=None):
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
-    it = Intro(day, topic)
+    it = Intro(day, topic, district=district)
     wav = out.with_suffix(".wav")
     vox = ()
     if voice:
@@ -334,9 +373,9 @@ def render(day, topic, out, pace=None, voice=True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--day", type=int, required=True); ap.add_argument("--topic", default="")
-    ap.add_argument("--out", default="work/intro.mp4"); ap.add_argument("--still", type=float); ap.add_argument("--no-voice", action="store_true")
-    a = ap.parse_args()
+    ap.add_argument("--out", default="work/intro.mp4"); ap.add_argument("--still", type=float); ap.add_argument("--no-voice", action="store_true"); ap.add_argument("--district"); ap.add_argument("--dist-idx", type=int, default=1)
+    a = ap.parse_args(); DIST = (a.district.upper(), a.dist_idx) if a.district else None
     if a.still is not None:
-        Intro(a.day, a.topic).frame(a.still).save(a.out); print("saved", a.out)
+        Intro(a.day, a.topic, district=DIST).frame(a.still).save(a.out); print("saved", a.out)
     else:
-        render(a.day, a.topic, a.out, voice=not a.no_voice)
+        render(a.day, a.topic, a.out, voice=not a.no_voice, district=DIST)

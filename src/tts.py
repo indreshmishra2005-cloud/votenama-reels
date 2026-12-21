@@ -12,11 +12,16 @@ def engine():
     return (os.environ.get("VOICE_ENGINE") or (ROOT / "config" / "voice.txt").read_text().strip() or "piper").lower()
 
 
+def PIPER_VOICE():
+    f = ROOT / "config" / "piper_voice.txt"
+    return (os.environ.get("PIPER_VOICE") or (f.read_text().strip() if f.exists() else "") or "hi_IN-pratham-medium")   # male voice
+
+
 def _piper(text, path, pace):
     from piper import PiperVoice, SynthesisConfig
     if "p" not in _V:
         for d in (ROOT / "voices", pathlib.Path("/home/user/up-election-reels/voices")):
-            f = d / "hi_IN-priyamvada-medium.onnx"
+            f = d / (PIPER_VOICE() + ".onnx")
             if f.exists(): _V["p"] = PiperVoice.load(str(f)); break
     with wave.open(str(path), "wb") as w:
         _V["p"].synthesize_wav(speak(text), w, syn_config=SynthesisConfig(length_scale=1.0 / pace))

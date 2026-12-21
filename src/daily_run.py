@@ -51,15 +51,15 @@ def cmd_render(a):
                            env={**__import__("os").environ, "OMP_NUM_THREADS": "2"})
             m = next(work.glob(f"ep{ep:03d}_*.mp4"))
             day = (dt.date.fromisoformat(r["date"]) - LAUNCH).days
-            subprocess.run([sys.executable, str(ROOT / "src" / "with_intro.py"), str(m), str(vf), "--day", str(day),
-                            "--topic", f"{r['episode']} • {REGION_HI.get(r['region'], r['region'])}"], check=True)
-            [p.unlink() for p in work.glob(f"ep{ep:03d}_*")]
-            # district X-Ray opening card (owner's chosen style, from 21 Dec 2026): prepend to every daily video
-            import xray_clip, narration as NA
+            import narration as NA, tts as _tts
             first = int(re.split(r"[,; ]+", r["seat_nos"].strip())[0])
             dname = NA.SM[NA.SM.seat_no == first].iloc[0].district
-            tmpv = vf.with_name(vf.stem + "_nox.mp4"); vf.replace(tmpv)
-            xray_clip.prepend(dname, day, tmpv, vf); tmpv.unlink()
+            import district_card as DC
+            subprocess.run([sys.executable, str(ROOT / "src" / "with_intro.py"), str(m), str(vf), "--day", str(day),
+                            "--topic", f"{r['episode']} • {REGION_HI.get(r['region'], r['region'])}",
+                            "--district", dname, "--dist-idx", str(DC.ORDER.index(dname) + 1)], check=True)
+            [p.unlink() for p in work.glob(f"ep{ep:03d}_*")]
+            # (owner, 21 Dec: the separate X-Ray card looked like an add-on -> district info now lives inside the series intro; male voice)
         r["video_file"] = f"videos/{vf.name}"
         if r["status"] in ("", "planned"): r["status"] = "rendered"
         r["updated"] = today_ist()
