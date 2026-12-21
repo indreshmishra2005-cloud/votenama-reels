@@ -4,6 +4,7 @@
   python3 src/daily_run.py clean                         delete videos of tickets already published on both platforms
 State of record: schedule/schedule.csv (+ .json)."""
 import argparse, csv, datetime as dt, json, pathlib, re, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSV = ROOT / "schedule" / "schedule.csv"
@@ -53,6 +54,12 @@ def cmd_render(a):
             subprocess.run([sys.executable, str(ROOT / "src" / "with_intro.py"), str(m), str(vf), "--day", str(day),
                             "--topic", f"{r['episode']} • {REGION_HI.get(r['region'], r['region'])}"], check=True)
             [p.unlink() for p in work.glob(f"ep{ep:03d}_*")]
+            # district X-Ray opening card (owner's chosen style, from 21 Dec 2026): prepend to every daily video
+            import xray_clip, narration as NA
+            first = int(re.split(r"[,; ]+", r["seat_nos"].strip())[0])
+            dname = NA.SM[NA.SM.seat_no == first].iloc[0].district
+            tmpv = vf.with_name(vf.stem + "_nox.mp4"); vf.replace(tmpv)
+            xray_clip.prepend(dname, day, tmpv, vf); tmpv.unlink()
         r["video_file"] = f"videos/{vf.name}"
         if r["status"] in ("", "planned"): r["status"] = "rendered"
         r["updated"] = today_ist()
