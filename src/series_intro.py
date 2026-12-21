@@ -57,9 +57,10 @@ LEADERS = [("akhilesh", "अखिलेश यादव", "सपा", PARTY_CO
            ("rajbhar", "ओम प्रकाश राजभर", "सुभासपा", PARTY_COL["SBSP"]), ("azad", "चंद्रशेखर आज़ाद", "आज़ाद समाज पार्टी", (0, 170, 190))]
 CLEAN = True   # professional style: no storm / swords
 ORBIT_SPEED = 0.40   # rad/s (was 0.95 -- too fast to read the faces)
-SC1, SC2, SC3 = 3.7, 8.4, 11.4   # scene boundaries: sangram | orbit | terms | today
+SC1, SC2, SC3 = 8.4, 8.4, 11.4   # scene boundaries: sangram | orbit | terms | today
 _rng = np.random.default_rng(11)
 _sw = {}
+_MAPS = {}
 
 
 def bolt(seed, x0, y0, x1, y1, depth=6, jag=0.16):
@@ -134,9 +135,15 @@ class Intro:
     def __init__(self, day, topic, total_days=None, district=None):
         self.day, self.topic = day, topic
         self.district = district      # (NAME, index_of_75) or None
+        self.dseats = []
+        if district:
+            import narration as _NA
+            self.dseats = [int(n) for n in _NA.SM[_NA.SM.district == district[0]].seat_no]
         self.strikes = [(0.15, 3, 300, 420, 900), (0.55, 8, 820, 700, 1000), (1.25, 21, 540, 540, 1050), (2.2, 33, 160, 330, 820), (2.55, 41, 930, 800, 880)]
         self.events = [(SC1 - 0.05, "whoosh"), (SC1 + 0.5, "pop", 600), (SC1 + 1.0, "pop", 720), (SC1 + 1.5, "pop", 840), (SC2 - 0.05, "whoosh"),
                        (SC2 + 0.4, "pop", 600), (SC2 + 0.9, "pop", 720), (SC2 + 1.4, "pop", 840), (SC3 - 0.05, "whoosh"), (SC3 + 1.6, "ding")]
+        if CLEAN:
+            self.events = [(0.3, "whoosh"), (3.3, "pop", 600), (3.85, "pop", 720), (4.4, "pop", 840), (SC1 - 0.05, "whoosh"), (SC3 - 0.05, "whoosh"), (SC3 + 1.6, "ding")]
         self.total = T
         self.sparks = [(_rng.uniform(0, 6.28), _rng.uniform(250, 900), _rng.uniform(0.5, 1.1)) for _ in range(70)]
 
@@ -232,33 +239,75 @@ class Intro:
         return im
 
 
-    # --- scene 1 (clean): brand + title on the same navy/glass look as the rest of the video ---
+    # --- scene 1 (clean): title + colour-coded UP map (2022 winners) + the three faces ---
+    def _map(self, wipe):
+        import reel_lib as RL
+        key = round(wipe, 2)
+        if key in _MAPS: return _MAPS[key]
+        old = (RL.VY, RL.VH); RL.VY, RL.VH = 500, 690; RL._MASK = None
+        try:
+            if "geo" not in _MAPS:
+                _MAPS["geo"] = RL.Geo(); _MAPS["cam"] = RL.cam_for(_MAPS["geo"].bounds(list(range(1, 404))), fill=0.94, smax=6000)
+                w22 = R[R.year == 2022].set_index("seat_no").winner_party
+                _MAPS["col"] = {n: party_col(str(w22.get(n, "IND")).upper()) for n in range(1, 404)}
+            geo, cam, col = _MAPS["geo"], _MAPS["cam"], _MAPS["col"]
+            seats = [n for n in self.dseats]
+            m = RL.draw_map(geo, cam, col, np.full(404, 1.0), emph=seats, wipe=wipe)
+            base = Image.new("RGBA", (W, H), (0, 0, 0, 0)); base.paste(m, (RL.VX, RL.VY))
+        finally:
+            RL.VY, RL.VH = old; RL._MASK = None
+        if len(_MAPS) > 60: [_MAPS.pop(k) for k in list(_MAPS) if isinstance(k, float)]
+        _MAPS[key] = base; return base
+
     def s_clean(self, t):
         im = background().copy()
         for k, c in enumerate(((255, 140, 40), (60, 110, 255), (30, 160, 80))):
-            im = glow(im, int(300 + 480 * math.sin(t * 0.5 + k * 2.0)), int(700 + 300 * math.cos(t * 0.4 + k * 1.7)), 300, c, 0.30 * out_cubic(t / 0.8))
+            im = glow(im, int(300 + 480 * math.sin(t * 0.35 + k * 2.0)), int(900 + 400 * math.cos(t * 0.3 + k * 1.7)), 320, c, 0.22 * out_cubic(t / 0.8))
         d = ImageDraw.Draw(im)
         a0 = out_cubic((t - 0.1) / 0.5)
-        d.rounded_rectangle([60, 120, 150, 210], 22, fill=mix((250, 250, 250), BG1, a0)); text(d, 105, 128, "व", 72, (30, 20, 20), "m", alpha=a0)
-        text(d, 175, 118, "VOTENAMA", 54, INK, alpha=a0); text(d, 175, 176, "यूपी विधानसभा 2027", 30, GOLD, alpha=a0)
-        # glass title card
-        a1 = out_cubic((t - 0.4) / 0.7); dy = int(40 * (1 - a1))
-        glass(im, (90, 560 + dy, 990, 1100 + dy), 56, fill_a=0.14, rim=0.8 * a1)
-        d = ImageDraw.Draw(im)
-        text(d, 540, 600 + dy, "यूपी का", 120, GOLD, "m", alpha=a1, stroke=2)
-        text(d, 540, 740 + dy, "संग्राम", 210, (255, 235, 150), "m", alpha=a1, stroke=3)
-        # tricolour rule draws in
-        k = out_cubic((t - 1.0) / 0.8)
+        d.rounded_rectangle([60, 80, 150, 170], 22, fill=mix((250, 250, 250), BG1, a0)); text(d, 105, 88, "व", 72, (30, 20, 20), "m", alpha=a0)
+        text(d, 175, 78, "VOTENAMA", 54, INK, alpha=a0); text(d, 175, 136, "यूपी विधानसभा 2027", 30, GOLD, alpha=a0)
+        # title
+        a1 = out_cubic((t - 0.35) / 0.7); sc = 1 + 0.10 * (1 - a1)
+        ts = fit_size(d, "यूपी का संग्राम", int(150 * sc), 960)
+        text(d, 540, 205, "यूपी का संग्राम", ts, GOLD, "m", alpha=a1, stroke=3)
+        k = out_cubic((t - 0.9) / 0.8)
         for i, c in enumerate((SAFFRON, (240, 240, 245), GREEN)):
-            x0 = 160 + i * 250; d.rectangle([x0, 1040 + dy, x0 + int(240 * k), 1048 + dy], fill=c)
-        a2 = out_cubic((t - 1.3) / 0.6)
-        text(d, 540, 1170, "2027 • 403 सीटें • तीन चुनावों का हिसाब", 40, INK, "m", alpha=a2)
-        text(d, 540, 1240, f"दिन {self.day}  •  रोज़ 2 वीडियो", 36, GOLD, "m", alpha=out_cubic((t - 1.7) / 0.6))
-        if self.district:
-            nm, idx = self.district; a3 = out_cubic((t - 2.1) / 0.6)
-            s1 = f"ज़िला {idx}/75  •  {nm}"; w = tw(d, s1, 38) + 60
-            d.rounded_rectangle([540 - w / 2, 1330, 540 + w / 2, 1330 + 70], 35, fill=mix((40, 46, 90), BG1, a3), outline=mix(GOLD, BG1, a3), width=3)
-            text(d, 540, 1342, s1, 38, INK, "m", alpha=a3)
+            x0 = 120 + i * 285; d.rectangle([x0, 400, x0 + int(270 * k), 408], fill=c)
+        text(d, 540, 425, f"दिन {self.day}  •  रोज़ 2 वीडियो  •  403 सीटें", 34, INK, "m", alpha=out_cubic((t - 1.1) / 0.5))
+        # colour-coded map, revealed west -> east
+        wp = clamp01((t - 0.9) / 2.2)
+        if wp > 0.01:
+            mp = self._map(min(1.0, round(wp * 25) / 25))
+            im.paste(mp, (0, 0), mp)
+            d = ImageDraw.Draw(im)
+        if t > 3.0:
+            ca = out_cubic((t - 3.0) / 0.5); y = 1195; x = 80
+            cnt = SEATS[2022]; shown = [("BJP", "भाजपा"), ("SP", "सपा"), ("BSP", "बसपा"), ("INC", "कांग्रेस")]
+            rest = 403 - sum(int(cnt.get(p, 0)) for p, _ in shown)
+            items = [(p, h, int(cnt.get(p, 0))) for p, h in shown if int(cnt.get(p, 0)) > 0] + [("IND", "अन्य", rest)]
+            tot = sum(tw(d, f"{h} {n}", 28) + 56 for _, h, n in items) + 14 * (len(items) - 1); x = 540 - tot / 2
+            for p, h, n in items:
+                lab = f"{h} {n}"; w = tw(d, lab, 28) + 56
+                d.rounded_rectangle([x, y, x + w, y + 48], 24, fill=mix((26, 32, 66), BG1, ca)); d.ellipse([x + 14, y + 15, x + 32, y + 33], fill=mix(party_col(p), BG1, ca))
+                text(d, x + 42, y + 6, lab, 28, INK, alpha=ca); x += w + 14
+            text(d, 540, 1250, "2022 विधानसभा नतीजे • रंग = जीतने वाली पार्टी", 26, MUTED, "m", bold=False, alpha=ca)
+        if self.district and t > 3.0:
+            nm, idx = self.district; a3 = out_cubic((t - 3.0) / 0.5)
+            s1 = f"आज: {nm} • ज़िला {idx}/75"; w = tw(d, s1, 30) + 50
+            d.rounded_rectangle([540 - w / 2, 505, 540 + w / 2, 561], 28, fill=mix((40, 46, 90), BG1, a3), outline=mix(GOLD, BG1, a3), width=3)
+            text(d, 540, 513, s1, 30, INK, "m", alpha=a3)
+        # the three faces
+        faces = [("yogi_2023.jpg", "योगी आदित्यनाथ", "भाजपा", "BJP"), ("akhilesh_crop.jpg", "अखिलेश यादव", "सपा", "SP"), ("rahul.jpg", "राहुल गांधी", "कांग्रेस", "INC")]
+        for i, (f, nm, pt, pc) in enumerate(faces):
+            u = out_cubic((t - 3.3 - i * 0.55) / 0.6)
+            if u <= 0.02: continue
+            x = 60 + i * 330; y = 1320 + int(40 * (1 - u)); col = party_col(pc)
+            paste_photo(im, f, x, y, 300, 290, a=u, zoom=1.0 + 0.05 * clamp01((t - 3.3) / 5), border=col, radius=28)
+            d = ImageDraw.Draw(im)
+            text(d, x + 150, y + 305, nm, fit_size(d, nm, 36, 300, 22), INK, "m", alpha=u, stroke=2)
+            w = tw(d, pt, 28) + 36
+            d.rounded_rectangle([x + 150 - w / 2, y + 352, x + 150 + w / 2, y + 392], 20, fill=mix(col, BG1, u)); text(d, x + 150, y + 355, pt, 28, INK, "m", alpha=u)
         return im
 
     # --- scene 2: glass orbit of leaders ---
