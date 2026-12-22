@@ -6,7 +6,7 @@ Hook-first structure (no generic intro, every scene ends on an open question so 
 Usage: python3 src/close_series.py DAY [--still 12.0] [--no-voice] [--out DIR] [--text]
 All figures: data/official/seat_results.csv + candidates.csv (TCPD Lok Dhaba). Photos: assets/people (Wikimedia Commons),
 assets/winners (MyNeta/ADR affidavit photos). Captions never reveal the winner (the reel is a guessing game)."""
-import argparse, difflib, json, math, pathlib, re, subprocess, sys
+import argparse, difflib, functools, json, math, pathlib, re, subprocess, sys
 import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw, ImageFilter
@@ -39,6 +39,27 @@ THIRD = {"RLD": ("jayant.jpg", "जयंत चौधरी", "रालोद"
          "AD(S)": ("anupriya.jpg", "अनुप्रिया पटेल", "अपना दल (एस)", "ADS"), "SBSP": ("rajbhar.jpg", "ओम प्रकाश राजभर", "सुभासपा", "SBSP"),
          "ASP": ("azad.jpg", "चंद्रशेखर आज़ाद", "आज़ाद समाज पार्टी", "ASP")}
 RED, DARK = (232, 40, 52), (20, 26, 56)
+CONTESTANTS = ROOT / "assets" / "contestants" / "2022"   # SSS_R.jpg, R = 1 winner, 2 runner-up, 3 third (fetch_contestant_photos.py)
+
+
+def _rounded(im, size, radius):
+    m = Image.new("L", (size * 3, size * 3), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, size * 3 - 1, size * 3 - 1], radius * 3, fill=255)
+    out = im.convert("RGBA"); out.putalpha(m.resize((size, size), Image.LANCZOS)); return out
+
+
+@functools.lru_cache(512)
+def contestant_avatar(n, rank, size, col, radius=24):
+    """RGBA affidavit portrait of the rank-th candidate of seat n (MyNeta/ADR), or a neutral silhouette when MyNeta has none."""
+    f = CONTESTANTS / f"{n:03d}_{rank}.jpg"
+    if not f.exists():
+        im = Image.new("RGB", (size, size), tuple(int(c * 0.35) for c in col)); d = ImageDraw.Draw(im)
+        d.ellipse([size * .3, size * .16, size * .7, size * .56], fill=tuple(int(c * 0.8) for c in col))
+        d.ellipse([size * .12, size * .6, size * .88, size * 1.3], fill=tuple(int(c * 0.8) for c in col))
+        return _rounded(im, size, radius)
+    im = Image.open(f).convert("RGB"); sc = max(size / im.width, size / im.height)
+    im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1), Image.LANCZOS)
+    x0 = (im.width - size) // 2; y0 = int((im.height - size) * 0.08)
+    return _rounded(im.crop((x0, y0, x0 + size, y0 + size)), size, radius)
 SCENES = ["hook", "map", "faces", "guess", "count", "reveal", "twist", "outro"]
 BASE = dict(hook=4.6, map=7.4, faces=6.4, guess=8.6, count=9.0, reveal=7.6, twist=8.4, outro=6.4)   # minimum scene lengths (s)
 LEAD = dict(hook=0.5, map=0.8, faces=0.6, guess=0.8, count=0.5, reveal=1.3, twist=0.9, outro=0.5)   # voice starts this late in the scene
@@ -137,10 +158,12 @@ def voice_segments(e):
     return dict(hook=hook, map=mp, faces=faces, guess=guess, count=count, reveal=reveal, twist=twist, outro=outro)
 
 
-def gen_voice(e, pace=None):
+def gen_voice(e, pace=None, keep=False):
     import tts
     d = ROOT / "audio" / f"cm{e['day']:02d}"; d.mkdir(parents=True, exist_ok=True)
-    for k, t in voice_segments(e).items():
+    segs = voice_segments(e)
+    if keep and all((d / f"{k}.wav").exists() for k in segs): return d
+    for k, t in segs.items():
         tts.tts(t, d / f"{k}.wav", pace)
     return d
 
@@ -159,7 +182,7 @@ def caption(e):
             f"{e['district_hi']} ज़िले की {e['seat_hi']} सीट (सीट {e['n']}) — 2022 में जीत का अंतर सिर्फ़ {e['margin']:,} वोट!\n"
             f"{top2[0]} बनाम {top2[1]}, और NOTA को {e['nota']:,} वोट — अंतर से भी ज़्यादा।\n\n"
             f"कौन जीता? 👇 अंदाज़ा कमेंट में लिखिए, फिर वीडियो आख़िर तक देखिए।\n{nxt}\n\n"
-            f"{CP.PHOTO_CREDIT}\n" + " ".join(CP.hashtags([e["seat"], e["district"].title()], [SERIES_TAG, "#UP2022Results"])))
+            f"{CP.PHOTO_CREDIT.replace('विजेताओं की', 'उम्मीदवारों की')}\n" + " ".join(CP.hashtags([e["seat"], e["district"].title()], [SERIES_TAG, "#UP2022Results"])))
     return CP.check(body) + "\n"
 
 
@@ -342,22 +365,29 @@ class Reel:
         a = out_cubic((x - 1.9) / 0.5)
         top2 = sorted({e["cands"][0]["party"], e["cands"][1]["party"]})
         if a > 0.02: d.rounded_rectangle([50, 960, 1030, 1290], 44, fill=mix(DARK, BG1, a), outline=mix(GOLD, BG1, a), width=4)
-        text(d, 90, 980, "इस सीट पर सीधी टक्कर", 30, MUTED, bold=False, alpha=a)
-        y = 1030
-        w1 = self.chip(d, 90 + (tw(d, top2[0], 44) + 40) / 2, y + 30, top2[0], 44, a)
-        text(d, 90 + w1 + 24, y + 2, "बनाम", 36, INK, alpha=a)
-        self.chip(d, 90 + w1 + 24 + tw(d, "बनाम", 36) + 24 + (tw(d, top2[1], 44) + 40) / 2, y + 30, top2[1], 44, a)
+        text(d, 90, 975, "इस सीट पर सीधी टक्कर", 30, MUTED, bold=False, alpha=a)
+        rows = [c for i in e["order"] for c in [e["cands"][i]] if c in e["cands"][:2]]   # the real top two, scoreboard order (no leak)
+        if a > 0.02:
+            for k, c in enumerate(rows):
+                xx = 90 if k == 0 else 600; rank = e["cands"].index(c) + 1; col = party_col(c["party"])
+                av = contestant_avatar(e["n"], rank, 96, col, 20)
+                if a < 1: av = av.copy(); av.putalpha(av.getchannel("A").point(lambda v: int(v * a)))
+                im.paste(av, (xx, 1015), av); d = ImageDraw.Draw(im)
+                d.rounded_rectangle([xx, 1015, xx + 96, 1111], 20, outline=mix(col, BG1, a), width=3)
+                text(d, xx + 112, 1018, c["name"], fit_size(d, c["name"], 32, 270, 20), INK, alpha=a, stroke=2)
+                self.chip(d, xx + 112 + (tw(d, c["party"], 26) + 40) / 2, 1082, c["party"], 26, a)
+            text(d, 540, 1040, "बनाम", 34, GOLD, "m", alpha=a, stroke=2)
         third_p = e["cands"][2]["party"] if len(e["cands"]) > 2 else None
-        text(d, 90, 1110, (f"तीसरे नंबर पर: {third_p}  •  " if third_p else "") + f"कुल {e['ncand']} उम्मीदवार", 30, INK, bold=False, alpha=a)
+        text(d, 90, 1140, (f"तीसरे नंबर पर: {third_p}  •  " if third_p else "") + f"कुल {e['ncand']} उम्मीदवार", 30, INK, bold=False, alpha=a)
         a2 = out_cubic((x - 2.8) / 0.5)
         if a2 > 0.03:
             rng = np.random.default_rng(int(t * 10))
-            scr = "".join("?" if rng.random() < 0.75 else str(rng.integers(0, 10)) for _ in range(3))
-            text(d, 90, 1170, "जीत का अंतर:", 34, MUTED, bold=False, alpha=a2)
-            text(d, 90 + tw(d, "जीत का अंतर:", 34) + 20, 1160, scr, 54, GOLD, alpha=a2, stroke=2)
-            text(d, 90 + tw(d, "जीत का अंतर:", 34) + 20 + tw(d, "???", 54) + 14, 1170, "वोट • 1,000 से भी कम!", 34, INK, alpha=a2)
+            scr = "".join("?" if rng.random() < 0.88 else str(rng.integers(0, 10)) for _ in range(3))
+            text(d, 90, 1200, "जीत का अंतर:", 34, MUTED, bold=False, alpha=a2)
+            text(d, 90 + tw(d, "जीत का अंतर:", 34) + 20, 1190, scr, 54, GOLD, alpha=a2, stroke=2)
+            text(d, 90 + tw(d, "जीत का अंतर:", 34) + 20 + tw(d, "???", 54) + 14, 1200, "वोट • 1,000 से भी कम!", 34, INK, alpha=a2)
         text(d, 540, 1370, "अगले सीन में: अंदाज़ा लगाइए कौन जीता", 34, GOLD, "m", alpha=out_cubic((x - 3.6) / 0.5))
-        text(d, 540, 1690, "फोटो: Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0) • क्रेडिट कैप्शन में", 22, (110, 118, 160), "m", bold=False)
+        text(d, 540, 1690, "फोटो: नेता — Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0) • उम्मीदवार — MyNeta/ADR • क्रेडिट कैप्शन में", 22, (110, 118, 160), "m", bold=False)
         self.ticker(d)
         return im
 
@@ -385,11 +415,12 @@ class Reel:
                 d.rounded_rectangle([68, y - 8, 1012, y + RH - 20], 30, fill=(48, 44, 30), outline=GOLD, width=4)
             else:
                 d.rounded_rectangle([68, y - 8, 1012, y + RH - 20], 30, fill=(26, 32, 66))
-            if mode == "final" and is_w:
-                av = WP.avatar(2022, e["n"], 116, party_col(c["party"]), 24); im.paste(av, (84, int(y + 6)), av)
-            else:
-                d.ellipse([92, y + 22, 172, y + 102], fill=(40, 46, 90), outline=INK, width=3)
-                text(d, 132, y + 36, "?" if mode == "blank" else str(j + 1), 40, INK, "m", stroke=2)
+            rank = e["cands"].index(c) + 1
+            av = contestant_avatar(e["n"], rank, 116, party_col(c["party"]), 24); im.paste(av, (84, int(y + 6)), av)
+            d.rounded_rectangle([84, y + 6, 200, y + 122], 24, outline=GOLD if (mode == "final" and is_w) else party_col(c["party"]), width=4)
+            bl = "?" if mode == "blank" else str(j + 1)
+            d.ellipse([170, y + 92, 214, y + 136], fill=GOLD if mode == "blank" else (40, 46, 90), outline=INK, width=2)
+            text(d, 192, y + 97, bl, 28, (30, 20, 20) if mode == "blank" else INK, "m")
             text(d, 215, y + 10, c["name"], fit_size(d, c["name"], 40, 380, 24), INK, stroke=2)
             self.chip(d, 215 + (tw(d, c["party"], 30) + 40) / 2, y + 88, c["party"], 30)
             if mode == "blank":
@@ -573,11 +604,11 @@ class Reel:
 
 
 # ---------------------------------------------------------------- render
-def render(day, outd, voice=True, pace=None):
+def render(day, outd, voice=True, pace=None, keep_voice=False):
     e = episode(day)
     durs = None
     if voice:
-        d = gen_voice(e, pace)
+        d = gen_voice(e, pace, keep_voice)
         durs = {k.stem: len(load_clip(k)) / SR for k in d.glob("*.wav")}
     reel = Reel(e, durs)
     outd = pathlib.Path(outd); outd.mkdir(parents=True, exist_ok=True)
@@ -605,6 +636,7 @@ def main():
     ap.add_argument("--still", type=float, help="save one frame (PNG) at this time instead of rendering")
     ap.add_argument("--no-voice", action="store_true", help="music/SFX only (no TTS call)")
     ap.add_argument("--pace", type=float, default=None)
+    ap.add_argument("--keep-voice", action="store_true", help="reuse audio/cmNN/*.wav if all clips exist (visual iteration)")
     ap.add_argument("--out", help="output directory (default ./out)")
     ap.add_argument("--text", action="store_true", help="print the voice script, caption and data, no render")
     a = ap.parse_args()
@@ -618,7 +650,7 @@ def main():
         outd.mkdir(parents=True, exist_ok=True)
         f = outd / f"cm{a.day:02d}_still_{a.still:.1f}.png"
         Reel(e).frame(a.still).save(f); print("saved", f); return
-    render(a.day, outd, voice=not a.no_voice, pace=a.pace)
+    render(a.day, outd, voice=not a.no_voice, pace=a.pace, keep_voice=a.keep_voice)
 
 
 if __name__ == "__main__":
