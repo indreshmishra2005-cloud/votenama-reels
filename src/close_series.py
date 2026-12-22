@@ -387,7 +387,8 @@ class Reel:
             text(d, 90 + tw(d, "जीत का अंतर:", 34) + 20, 1190, scr, 54, GOLD, alpha=a2, stroke=2)
             text(d, 90 + tw(d, "जीत का अंतर:", 34) + 20 + tw(d, "???", 54) + 14, 1200, "वोट • 1,000 से भी कम!", 34, INK, alpha=a2)
         text(d, 540, 1370, "अगले सीन में: अंदाज़ा लगाइए कौन जीता", 34, GOLD, "m", alpha=out_cubic((x - 3.6) / 0.5))
-        text(d, 540, 1690, "फोटो: नेता — Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0) • उम्मीदवार — MyNeta/ADR • क्रेडिट कैप्शन में", 22, (110, 118, 160), "m", bold=False)
+        cr = "फोटो: नेता — Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0) • उम्मीदवार — MyNeta/ADR • क्रेडिट कैप्शन में"
+        text(d, 540, 1690, cr, fit_size(d, cr, 22, 1000, 14, bold=False), (110, 118, 160), "m", bold=False)
         self.ticker(d)
         return im
 
