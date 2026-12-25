@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw, ImageFilter
 from reel_lib import *  # noqa
 
 PEOPLE = ROOT / "assets" / "people"
-T = 13.8
+FAST = True      # 25 Dec: avg watch time ~ intro length -> short intro (map zoom + faces), straight into the hook
+T = 6.2 if FAST else 13.8
 R = pd.read_csv(ROOT / "data" / "official" / "seat_results.csv", encoding="utf-8-sig")
 SEATS = {y: R[R.year == y].winner_party.value_counts() for y in (2012, 2017, 2022)}
 TERMS = [(2012, "अखिलेश यादव", "सपा", "SP", "akhilesh_crop.jpg"),
@@ -142,7 +143,9 @@ class Intro:
         self.strikes = [(0.15, 3, 300, 420, 900), (0.55, 8, 820, 700, 1000), (1.25, 21, 540, 540, 1050), (2.2, 33, 160, 330, 820), (2.55, 41, 930, 800, 880)]
         self.events = [(SC1 - 0.05, "whoosh"), (SC1 + 0.5, "pop", 600), (SC1 + 1.0, "pop", 720), (SC1 + 1.5, "pop", 840), (SC2 - 0.05, "whoosh"),
                        (SC2 + 0.4, "pop", 600), (SC2 + 0.9, "pop", 720), (SC2 + 1.4, "pop", 840), (SC3 - 0.05, "whoosh"), (SC3 + 1.6, "ding")]
-        if CLEAN:
+        if FAST:
+            self.events = [(0.45, "whoosh"), (2.2, "ding"), (3.0, "pop", 600), (3.4, "pop", 720), (3.8, "pop", 840)]
+        elif CLEAN:
             self.events = [(0.3, "whoosh"), (3.3, "pop", 600), (3.85, "pop", 720), (4.4, "pop", 840), (SC1 - 0.05, "whoosh"), (SC3 - 0.05, "whoosh"), (SC3 + 1.6, "ding")]
         self.total = T
         self.sparks = [(_rng.uniform(0, 6.28), _rng.uniform(250, 900), _rng.uniform(0.5, 1.1)) for _ in range(70)]
@@ -168,6 +171,7 @@ class Intro:
             d.rectangle([60 + i * 320, y, 60 + (i + 1) * 320 - 8, y + 8], fill=mix(c, BG1, a))
 
     def frame(self, t):
+        if FAST: return self.frame_fast(t)
         if t < SC1:
             im = self.s_clean(t) if CLEAN else self.s_sangram(t)
         elif t < SC2:
@@ -238,6 +242,71 @@ class Intro:
             text(d, 540, 1570, "रोज़ 2 वीडियो • VOTENAMA", 34, GOLD, "m", alpha=out_cubic((u - 0.9) / 0.5))
         return im
 
+
+
+    # --- FAST intro (6.2 s): UP map zooms into today's district, then the three faces ---
+    def _fmap(self, u):
+        import reel_lib as RL
+        key = ("f", round(u, 2))
+        if key in _MAPS: return _MAPS[key]
+        old = (RL.VY, RL.VH); RL.VY, RL.VH = 360, 690; RL._MASK = None
+        try:
+            if "geo" not in _MAPS:
+                _MAPS["geo"] = RL.Geo(); _MAPS["cam0"] = RL.cam_for(_MAPS["geo"].bounds(list(range(1, 404))), fill=0.94, smax=6000)
+                w22 = R[R.year == 2022].set_index("seat_no").winner_party
+                _MAPS["col"] = {n: party_col(str(w22.get(n, "IND")).upper()) for n in range(1, 404)}
+            geo = _MAPS["geo"]
+            seats = self.dseats or list(range(1, 404))
+            cam1 = RL.cam_for(geo.bounds(seats), fill=0.80, smax=3500) if self.dseats else _MAPS["cam0"]
+            cam = RL.lerp_cam(_MAPS["cam0"], cam1, u)
+            al = np.full(404, 1.0 - 0.72 * u)
+            for n in seats: al[n] = 1.0
+            m = RL.draw_map(geo, cam, _MAPS["col"], al, emph=seats if u > 0.02 else ())
+            base = Image.new("RGBA", (W, H), (0, 0, 0, 0)); base.paste(m, (RL.VX, RL.VY))
+            pts = {n: RL.project_pt(*geo.cent[n], cam) for n in seats}
+        finally:
+            RL.VY, RL.VH = old; RL._MASK = None
+        _MAPS[key] = (base, pts); return _MAPS[key]
+
+    def frame_fast(self, t):
+        import narration as _NA
+        im = background().copy(); d = ImageDraw.Draw(im)
+        a0 = out_cubic(t / 0.35)
+        d.rounded_rectangle([60, 60, 140, 140], 20, fill=mix((250, 250, 250), BG1, a0)); text(d, 100, 66, "व", 64, (30, 20, 20), "m", alpha=a0)
+        text(d, 160, 58, "VOTENAMA", 46, INK, alpha=a0)
+        d.rounded_rectangle([800, 70, 1020, 128], 29, fill=mix((40, 46, 90), BG1, a0)); text(d, 910, 76, f"दिन {self.day}", 38, GOLD, "m", alpha=a0)
+        for i, c in enumerate((SAFFRON, (240, 240, 245), GREEN)):
+            d.rectangle([60 + i * 320, 160, 60 + (i + 1) * 320 - 8, 168], fill=mix(c, BG1, a0))
+        at = out_cubic((t - 0.05) / 0.45); sc = 1 + 0.08 * (1 - at)
+        ts = fit_size(d, "यूपी का संग्राम", int(118 * sc), 960)
+        text(d, 540, 195, "यूपी का संग्राम", ts, GOLD, "m", alpha=at, stroke=3)
+        u = in_out(clamp01((t - 0.5) / 1.7)) if self.dseats else 0.0
+        base, pts = self._fmap(min(1.0, round(u * 50) / 50))
+        im.paste(base, (0, 0), base); d = ImageDraw.Draw(im)
+        if self.district:
+            nm, idx = self.district
+            a1 = out_cubic((t - 1.9) / 0.5)
+            for n, (x, y) in (pts.items() if a1 > 0.03 else ()):
+                lab = _NA.SM[_NA.SM.seat_no == n].iloc[0].seat
+                w = tw(d, lab, 26) + 24
+                d.rounded_rectangle([x - w / 2, y - 18, x + w / 2, y + 20], 19, fill=mix((14, 18, 40), BG1, a1), outline=mix((255, 255, 255), BG1, a1), width=2)
+                text(d, x, y - 13, lab, 26, INK, "m", alpha=a1)
+            a2 = out_cubic((t - 1.6) / 0.5)
+            text(d, 540, 1070, nm, fit_size(d, nm, 130, 980, 60), INK, "m", alpha=a2, stroke=3)
+            text(d, 540, 1230, f"आज की {len(self.dseats)} सीटें  •  ज़िला {idx}/75  •  2022 के नतीजे", 34, GOLD, "m", alpha=a2)
+        faces = [("yogi_2023.jpg", "योगी आदित्यनाथ", "भाजपा", "BJP"), ("akhilesh_crop.jpg", "अखिलेश यादव", "सपा", "SP"), ("rahul.jpg", "राहुल गांधी", "कांग्रेस", "INC")]
+        for i, (f, nm_, pt, pc) in enumerate(faces):
+            uu = out_cubic((t - 3.0 - i * 0.4) / 0.5)
+            if uu <= 0.02: continue
+            x = 60 + i * 330; y = 1310 + int(40 * (1 - uu)); col = party_col(pc)
+            paste_photo(im, f, x, y, 300, 290, a=uu, zoom=1.0 + 0.04 * clamp01((t - 3.0) / 3), border=col, radius=28)
+            d = ImageDraw.Draw(im)
+            text(d, x + 150, y + 302, nm_, fit_size(d, nm_, 34, 300, 22), INK, "m", alpha=uu, stroke=2)
+            w = tw(d, pt, 26) + 34
+            d.rounded_rectangle([x + 150 - w / 2, y + 346, x + 150 + w / 2, y + 384], 19, fill=mix(col, BG1, uu)); text(d, x + 150, y + 349, pt, 26, INK, "m", alpha=uu)
+        if t > T - 0.2:
+            im = Image.blend(im, Image.new("RGB", (W, H), BG1), clamp01((t - (T - 0.2)) / 0.2) * 0.9)
+        return im
 
     # --- scene 1 (clean): title + colour-coded UP map (2022 winners) + the three faces ---
     def _map(self, wipe):
@@ -394,6 +463,7 @@ class Intro:
 
 
 def voice_text(day):
+    if FAST: return f"यूपी का संग्राम! दिन {day}."
     return (f"यूपी का संग्राम! वोटनामा में आपका स्वागत है. उत्तर प्रदेश की सभी 403 सीटें, पिछले तीन चुनावों का पूरा हिसाब, "
             f"सिर्फ़ आधिकारिक आँकड़ों से. रोज़ दो वीडियो. आज दिन {day}.")
 
@@ -406,7 +476,7 @@ def render(day, topic, out, pace=None, voice=True, district=None):
     if voice:
         import tts
         vw = out.with_suffix(".voice.wav"); tts.tts(voice_text(day), vw, pace)
-        clip = load_clip(vw); vox = [(1.5, clip)]; vw.unlink()
+        clip = load_clip(vw); vox = [(0.4 if FAST else 1.5, clip)]; vw.unlink()
         print("voice length", round(len(clip) / SR, 1), "s (scene length", T, ")")
     build_audio(T, it.events, str(wav), voice=vox)
     _mix = load_clip(wav) + 0; ex = it.extra_sfx(); _mix = _mix[: len(ex)] if len(_mix) >= len(ex) else np.pad(_mix, (0, len(ex) - len(_mix)))

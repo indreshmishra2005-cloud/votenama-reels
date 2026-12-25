@@ -4,6 +4,7 @@ import csv, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PHOTO_CREDIT = ("फोटो: नेताओं की — Wikimedia Commons (GODL-India / CC BY / CC BY-SA / CC0); विजेताओं की — MyNeta/ADR (चुनाव आयोग शपथपत्र)."
                 )
+ONLY_FROM = 10  # VN-010 onward use the hashtags-on-top layout
 FIXED = ["#YogiBaba", "#AkhileshYadav"]
 SERIES = ["#UPElection2027", "#यूपीचुनाव", "#UP403Seats"]
 
@@ -39,12 +40,16 @@ def rewrite(desc, names, extra=()):
     lines = [l for l in lines if not (l.startswith("#") or l.startswith("फोटो:") or l.startswith("स्रोत:") or "github.com" in l)]
     lines = [l.split(" • स्रोत:")[0] if " • स्रोत:" in l else l for l in lines]
     while lines and not lines[-1].strip(): lines.pop()
-    return check("\n".join(lines) + "\n" + PHOTO_CREDIT + "\n" + " ".join(hashtags(names, extra)))
+    # 25 Dec (owner: "hashtags are missing"): Instagram folds a caption after ~2 lines, so the tags sat behind "... more".
+    # Hook line first, hashtags immediately under it (visible), details after, photo credit last.
+    tags = " ".join(hashtags(names, extra))
+    return check(lines[0] + "\n" + tags + "\n\n" + "\n".join(lines[1:]).strip() + "\n\n" + PHOTO_CREDIT)
 
 
 def apply_schedule():
     js = ROOT / "schedule" / "schedule.json"; rows = json.loads(js.read_text())
     for r in rows:
+        if int(r["ticket"][3:]) < ONLY_FROM: continue
         names = seat_names(r["seats"]); extra = [t for t in r["hashtags"].split() if t.lower() not in
                                                   [x.lower() for x in FIXED + SERIES]
                                                   and t.lower() not in [tag(n).lower() for n in names]]
