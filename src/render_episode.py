@@ -42,6 +42,9 @@ def seat_alpha(ep_seats_hi, others, base=1.0):
     return a
 
 
+QFIRST = True   # 25 Dec: no 7 s tally scene; the question card + voice start at once (series intro already shows the map)
+
+
 class Episode:
     def __init__(self, e, durs=None):
         self.e = e
@@ -51,9 +54,9 @@ class Episode:
         self.ts = max(7.5, min(9.0, 40 / self.N))
         if durs:
             self.ts = max(self.ts, max(durs[f"seat{i}"] for i in range(self.N)) + 1.4)
-        self.T_INTRO, self.T_ANS, self.T_OUT = 7.0, 8.0, 4.4
+        self.T_INTRO, self.T_ANS, self.T_OUT = (4.8 if QFIRST else 7.0), 8.0, 4.4
         if durs:
-            self.T_INTRO = max(7.0, 1.0 + durs["intro"] + 0.7)
+            self.T_INTRO = max(4.8, 0.3 + durs["intro"] + 0.7) if QFIRST else max(7.0, 1.0 + durs["intro"] + 0.7)
             self.T_ANS = max(8.0, 2.0 + durs["answer"] + 0.9)
             self.T_OUT = max(4.4, 0.4 + durs["outro"] + 0.7)
         self.card0 = self.T_INTRO
@@ -66,7 +69,7 @@ class Episode:
         self.ans_seat = e["answer_seat"]
         # alpha phases: (start_time, alpha_vector, emph)
         ep_all = {n: 1.0 for n in self.seats}
-        ph = [(0.0, np.full(404, 1.0), []), (2.0, seat_alpha(ep_all, 0.2), [])]
+        ph = [(0.0, np.full(404, 1.0), []), (0.4 if QFIRST else 2.0, seat_alpha(ep_all, 0.2), [])]
         for i, n in enumerate(self.seats):
             d_ = {m: 0.55 for m in self.seats}; d_[n] = 1.0
             ph.append((self.card0 + i * self.ts, seat_alpha(d_, 0.2), [n]))
@@ -84,8 +87,11 @@ class Episode:
         return int(RY[y].loc[n].margin_votes)
 
     def camera(self, t):
-        if t < 2.3: return FULL
-        if t < 4.6: return lerp_cam(FULL, self.epcam, in_out((t - 2.3) / 2.3))
+        if QFIRST:
+            if t < self.card0: return self.epcam   # series intro already ends zoomed on today's district: continue from there
+        else:
+            if t < 2.3: return FULL
+            if t < 4.6: return lerp_cam(FULL, self.epcam, in_out((t - 2.3) / 2.3))
         if t < self.card0: return self.epcam
         if t < self.ans0:
             i = min(self.N - 1, int((t - self.card0) // self.ts)); x = t - self.card0 - i * self.ts
@@ -105,7 +111,7 @@ class Episode:
         return prev * (1 - b) + vec * b, emph
 
     def build_events(self):
-        ev = [(2.2, "whoosh"), (3.6, "pop", 520)]
+        ev = [(0.3, "whoosh"), (0.9, "pop", 520)] if QFIRST else [(2.2, "whoosh"), (3.6, "pop", 520)]
         for i, n in enumerate(self.seats):
             s0 = self.card0 + i * self.ts
             ev += [(s0 + 0.1, "whoosh"), (s0 + 0.9, "pop", 600), (s0 + 1.5, "pop", 700), (s0 + 2.1, "pop", 840)]
@@ -132,7 +138,7 @@ class Episode:
 
     def intro_panel(self, d, t):
         PY = 1115
-        if t < 3.3:
+        if t < 3.3 and not QFIRST:
             a = out_cubic(t / 0.5)
             text(d, 60, PY + 10, "2022 के नतीजे: किसने कितनी सीटें जीतीं?", fit_size(d, "2022 के नतीजे: किसने कितनी सीटें जीतीं?", 38, 960), INK, alpha=a)
             k = in_out((t - 0.4) / 1.6)
@@ -149,13 +155,14 @@ class Episode:
             text(d, 60, PY + 250, f"बाकी दल: {rest}   •   कुल 403", 34, MUTED, bold=False)
             text(d, 60, PY + 320, "आपकी सीट पर क्या हुआ? देखिए 2012 से 2022 तक", 34, GOLD, alpha=out_cubic((t - 1.5) / 0.6))
         else:
-            a = out_cubic((t - 3.3) / 0.5)
+            a = out_cubic(t / 0.35) if QFIRST else out_cubic((t - 3.3) / 0.5)
+            t0 = 0.0 if QFIRST else 3.3
             d.rounded_rectangle([50, PY, 1030, PY + 440], 44, fill=mix(CARD, BG1, a), outline=mix(GOLD, BG1, a), width=4)
             text(d, 90, PY + 28, "आज का सवाल", 34, GOLD, alpha=a)
             lines = wrap(d, self.e["question"], 52, 900)[:4]
             for i, ln in enumerate(lines):
-                text(d, 90, PY + 90 + i * 72, ln, 52, INK, alpha=out_cubic((t - 3.5 - i * 0.15) / 0.4))
-            text(d, 90, PY + 390, "जवाब वीडियो के अंत में • कमेंट में अपना अंदाज़ा बताइए", 28, MUTED, bold=False, alpha=out_cubic((t - 4.6) / 0.5))
+                text(d, 90, PY + 90 + i * 72, ln, 52, INK, alpha=out_cubic((t - t0 - 0.2 - i * 0.12) / 0.35))
+            text(d, 90, PY + 390, "जवाब वीडियो के अंत में • कमेंट में अपना अंदाज़ा बताइए", 28, MUTED, bold=False, alpha=out_cubic((t - t0 - 1.3) / 0.5))
 
     def chip(self, d, cx, y, party, k):
         w, h = 240, 84
@@ -313,7 +320,7 @@ class Episode:
         im = background().copy()
         cam = self.camera(t)
         alpha, emph = self.alphas(t)
-        wipe = clamp01(0.3 + t / 1.5) if t < 1.1 else 1.0
+        wipe = 1.0 if QFIRST else (clamp01(0.3 + t / 1.5) if t < 1.1 else 1.0)
         so = (1.0 - clamp01((cam[2] - FULL[2]) / (FULL[2] * 0.6))) if cam[2] < FULL[2] * 1.6 else 0.0
         mp = draw_map(GEO, cam, SEAT_COL, alpha, emph, state_outline=so * 0.8, wipe=wipe)
         paste_map(im, mp)
@@ -355,7 +362,7 @@ def caption(ep):
 def voice_track(ep, tag="v"):
     """(start_s, mono array) list from audio/epNNN/*.wav, in timeline order."""
     d = ROOT / "audio" / f"ep{ep.e['ep']:03d}"
-    starts = [("intro", 1.0)] + [(f"seat{i}", ep.card0 + i * ep.ts + 0.9) for i in range(ep.N)] + [("answer", ep.ans0 + 2.0), ("outro", ep.out0 + 0.4)]
+    starts = [("intro", 0.3 if QFIRST else 1.0)] + [(f"seat{i}", ep.card0 + i * ep.ts + 0.9) for i in range(ep.N)] + [("answer", ep.ans0 + 2.0), ("outro", ep.out0 + 0.4)]
     return [(t, load_clip(d / f"{k}.wav")) for k, t in starts]
 
 
