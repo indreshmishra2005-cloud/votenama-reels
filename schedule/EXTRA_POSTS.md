@@ -3,3 +3,4 @@
 - 2026-12-20 19:30 IST (moved up from 21:30 at owner's request): Saharanpur Nagar (seat 3) Day-1 reel — FB 1454161483128886, IG https://www.instagram.com/reel/DhLGKe_ufHQ/ (media 18103416029415967) (videos/saharanpur_nagar_day1.mp4)
 
 - 21 Dec: Behat IG reel DhKtBceB6Gl (media 18099353030170833) kept as-is (caption edited by owner in the app); clean repost skipped.
+- 2026-12-27: "UP's 5 closest contests" reel (videos/closest_contests.mp4) posted: FB 1203366082149351, IG https://www.instagram.com/reel/Dhch4PZoX75/ (media 18119760095590230).
