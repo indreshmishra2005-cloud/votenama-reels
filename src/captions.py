@@ -8,6 +8,9 @@ ONLY_FROM = 10  # VN-010 onward use the hashtags-on-top layout
 FIXED = ["#YogiBaba", "#AkhileshYadav"]
 SERIES = ["#UPElection2027", "#यूपीचुनाव", "#UP403Seats", "#UttarPradesh", "#VoteNama"]
 POLITE = "कृपया कमेंट में अपनी राय साझा करें 🙏"
+# A/B test from 29 Dec (VN-017 onward): a specific, polite question instead of the generic "share your opinion" line.
+TEST_FROM = 17
+POLITE_Q = "क्या आपके क्षेत्र में पिछले चुनावों का यह अंतर आपकी उम्मीद के अनुसार था? कृपया कमेंट में बताइए 🙏"
 NEUTRAL = "यह जानकारी केवल पिछले चुनावों के आधिकारिक नतीजों पर आधारित है; किसी दल या व्यक्ति के पक्ष या विरोध में नहीं।"
 
 
@@ -37,15 +40,16 @@ def check(caption):
     return caption
 
 
-def rewrite(desc, names, extra=()):
+def rewrite(desc, names, extra=(), cta=None):
+    cta = cta or POLITE
     lines = [l for l in desc.rstrip().split("\n")]
-    lines = [l for l in lines if not (l.startswith("#") or l == POLITE or l == NEUTRAL or l.startswith("फोटो:") or l.startswith("स्रोत:") or "github.com" in l)]
+    lines = [l for l in lines if not (l.startswith("#") or l == POLITE or l == POLITE_Q or l == NEUTRAL or l.startswith("फोटो:") or l.startswith("स्रोत:") or "github.com" in l)]
     lines = [l.split(" • स्रोत:")[0] if " • स्रोत:" in l else l for l in lines]
     while lines and not lines[-1].strip(): lines.pop()
     # 25 Dec (owner: "hashtags are missing"): Instagram folds a caption after ~2 lines, so the tags sat behind "... more".
     # Hook line first, hashtags immediately under it (visible), details after, photo credit last.
     tags = " ".join(hashtags(names, extra))
-    return check(lines[0] + "\n" + tags + "\n\n" + "\n".join(lines[1:]).strip() + "\n" + POLITE + "\n\n" + NEUTRAL + "\n" + PHOTO_CREDIT)
+    return check(lines[0] + "\n" + tags + "\n\n" + "\n".join(lines[1:]).strip() + "\n" + cta + "\n\n" + NEUTRAL + "\n" + PHOTO_CREDIT)
 
 
 def apply_schedule():
@@ -56,7 +60,7 @@ def apply_schedule():
         extra = [t for t in r["hashtags"].split() if t.lower() not in [x.lower() for x in FIXED + SERIES]
                  and t.lower() not in [tag(n).lower() for n in names]]
         if dist.lower() not in [e.lower() for e in extra] and dist.lower() not in [tag(n).lower() for n in names]: extra.append(dist)
-        r["description"] = rewrite(r["description"], names, extra); r["hashtags"] = " ".join(hashtags(names, extra))
+        r["description"] = rewrite(r["description"], names, extra, POLITE_Q if int(r["ticket"][3:]) >= TEST_FROM else POLITE); r["hashtags"] = " ".join(hashtags(names, extra))
     js.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     cs = ROOT / "schedule" / "schedule.csv"
     with open(cs, encoding="utf-8-sig", newline="") as f:
