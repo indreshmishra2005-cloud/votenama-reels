@@ -179,7 +179,8 @@ class Ep:
         wide = cam[2] > 9
         if wide:
             for lab, ll in (("यूएसए", (-92.5, 33.2)), ("क्यूबा", (-79.2, 19.9)), ("मेक्सिको", (-101.5, 24.0))):
-                x, y = P(ll); text(d, x, y, lab, 30, INK, "m", stroke=3, alpha=0.9)
+                x, y = P(ll)
+                if 60 < x < VW - 60 and VY + 50 < y < VY + VH - 90: text(d, x, y, lab, 30, INK, "m", stroke=3, alpha=0.9)
         if k in ("hook", "s0", "s1"):
             kw, hv = P(KEY_WEST), P(HAVANA)
             a = out_cubic((s - 0.4) / 0.6) if k != "hook" else out_cubic((s - 2.5) / 0.8)
