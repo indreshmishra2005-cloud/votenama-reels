@@ -10,6 +10,7 @@ from shapely.geometry import shape, box
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from reel_lib import *  # noqa
 import tts as TTS
+import cta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLIP = box(-108, 12, -62, 40)
@@ -44,7 +45,7 @@ VOICE = {
            "क्यूबा की सरकार पहले कह चुकी है कि वह अमेरिका के लिए ख़तरा नहीं है."),
     "s3": ("अब, क्या स्पष्ट नहीं है? एपी के अनुसार, यह साफ़ नहीं कि क्यूबा में ऐसा कोई कार्यक्रम है या नहीं. "
            "एनबीसी के अनुसार, जारी की गई तस्वीरों की स्वतंत्र पुष्टि नहीं हो सकी."),
-    "outro": "अगले वीडियो में: उन्नीस सौ उनसठ से आज तक, अमेरिका और क्यूबा के तनाव की पूरी कहानी. फ़ॉलो करें, वोटनामा.",
+    "outro": f"अगले वीडियो में: उन्नीस सौ उनसठ से आज तक, अमेरिका और क्यूबा के तनाव की पूरी कहानी. {cta.CTA_VOICE}",
 }
 
 # English subtitles (one entry per spoken sentence, same order as the Hindi voice text)
@@ -61,7 +62,7 @@ SUBS = {
     "s3": ["What is still unclear?",
            "According to AP, it is not clear whether Cuba has such a program.",
            "According to NBC, the photos released could not be independently verified."],
-    "outro": ["Next video: the story of US-Cuba tensions, from 1959 to today.", "Follow VoteNama."],
+    "outro": ["Next video: the story of US-Cuba tensions, from 1959 to today.", "Follow, share, and never miss an update."],
 }
 
 
@@ -130,13 +131,14 @@ class Ep:
         durs = durs or {}; self.clips = clips or {}
         self.len = {"hook": max(6.0, 0.4 + durs.get("hook", 0) + 0.6)}
         for k in ("s0", "s1", "s2", "s3"): self.len[k] = max(7.0, 0.5 + durs.get(k, 0) + 1.2)
-        self.len["outro"] = max(5.5, 0.3 + durs.get("outro", 0) + 0.8)
+        self.len["outro"] = max(7.0, 0.3 + durs.get("outro", 0) + 0.8)
+        self.cta_t = max(1.6, 0.5 + durs.get("outro", 0) - 3.0) if durs else 2.5
         t = 0; self.t0 = {}
         for k in KEYS: self.t0[k] = t; t += self.len[k]
         self.total = t
         ev = [(0.2, "whoosh")]
         for k in KEYS[1:]: ev += [(self.t0[k] + 0.05, "whoosh"), (self.t0[k] + 0.9, "pop", 600)]
-        ev += [(self.t0["s1"] + 1.4, "tick")]
+        ev += [(self.t0["s1"] + 1.4, "tick")] + cta.events(self.t0["outro"] + self.cta_t)
         self.events = ev
         self.sub_t = []  # (start, end, text) absolute seconds
         for k in KEYS:
@@ -280,12 +282,12 @@ class Ep:
 
     def p_outro(self, d, s):
         PY = 1115; a = out_cubic(s / 0.5)
-        d.rounded_rectangle([50, PY, 1030, PY + 520], 44, fill=(20, 26, 56), outline=GOLD, width=4)
+        d.rounded_rectangle([50, PY, 1030, PY + 600], 44, fill=(20, 26, 56), outline=GOLD, width=4)
         text(d, 540, PY + 40, "अगले वीडियो में", 52, GOLD, "m", alpha=a)
         text(d, 540, PY + 140, "1959 से आज तक:", 56, INK, "m", stroke=2, alpha=out_cubic((s - 0.4) / 0.5))
         text(d, 540, PY + 220, "अमेरिका–क्यूबा तनाव की कहानी", fit_size(d, "अमेरिका–क्यूबा तनाव की कहानी", 56, 920, 34), INK, "m", stroke=2, alpha=out_cubic((s - 0.7) / 0.5))
-        text(d, 540, PY + 350, "फ़ॉलो करें  VoteNama", 52, GOLD, "m", alpha=out_cubic((s - 1.1) / 0.5))
-        text(d, 540, PY + 430, "भाग 1/5  •  ग्लोबल नामा: क्यूबा", 30, MUTED, "m", bold=False, alpha=out_cubic((s - 1.4) / 0.5))
+        text(d, 540, PY + 310, "भाग 1/5  •  ग्लोबल नामा: क्यूबा", 28, MUTED, "m", bold=False, alpha=out_cubic((s - 1.0) / 0.5))
+        cta.draw(d, PY + 430, s - self.cta_t)
 
 
 def make_voice(out):

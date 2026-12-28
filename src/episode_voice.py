@@ -4,6 +4,7 @@ import argparse, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pandas as pd
 from narration import hi_num, title
+from cta import CTA_VOICE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EPS = json.loads((ROOT / "data" / "episodes.json").read_text())
@@ -45,9 +46,9 @@ def segments(e):
         v = int(RY[e["metric_year"]].loc[n].margin_votes)
         segs["answer"] = f"जवाब: {name}. {e['metric_year']} में जीत का अंतर {hi_num(v)} वोट. आपकी सीट इनमें से कौन सी है? नंबर कमेंट करें."
     if e["finale"] or not e["next"]:
-        segs["outro"] = "सभी 403 सीटें पूरी हुईं! इस सीरीज़ को शेयर कीजिए."
+        segs["outro"] = f"सभी 403 सीटें पूरी हुईं! {CTA_VOICE}"
     else:
-        segs["outro"] = f"अब तक {covered(e['ep'])} सीटें पूरी. कल: {next_phrase(e['next'])}. फॉलो कीजिए."
+        segs["outro"] = f"अब तक {covered(e['ep'])} सीटें पूरी. कल: {next_phrase(e['next'])}. {CTA_VOICE}"
     return segs
 
 

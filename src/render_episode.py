@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from reel_lib import *  # noqa
 import winner_photos as WP
+import cta
 
 REGION_HI = {"Western UP": "पश्चिमी यूपी", "Braj and the upper Doab": "ब्रज और ऊपरी दोआब",
              "Rohilkhand and Moradabad": "रुहेलखंड और मुरादाबाद", "Kanpur and the central Doab": "कानपुर और मध्य दोआब",
@@ -62,6 +63,8 @@ class Episode:
         self.card0 = self.T_INTRO
         self.ans0 = self.card0 + self.N * self.ts
         self.out0 = self.ans0 + self.T_ANS
+        # follow/share/update icons appear while the voice says the closing call-to-action (its last ~3 s)
+        self.cta_t = max(1.6, 0.4 + durs["outro"] - 3.0) if durs else 2.0
         self.total = self.out0 + self.T_OUT
         self.epcam = cam_for(GEO.bounds(self.seats), fill=0.78, smax=2600)
         self.seatcam = [cam_for(GEO.bounds([n]), fill=0.70, smax=4200) for n in self.seats]
@@ -118,7 +121,7 @@ class Episode:
             ev += [(s0 + 3.1 + k * 0.09, "tick") for k in range(15)]
             ev += [(s0 + 4.8, "pop", 980)]
         ev += [(self.ans0 + 0.1, "whoosh"), (self.ans0 + 1.8, "ding"), (self.ans0 + 1.8, "blast"),
-               (self.out0 + 0.1, "whoosh"), (self.out0 + 2.6, "pop", 760)]
+               (self.out0 + 0.1, "whoosh")] + cta.events(self.out0 + self.cta_t)
         return ev
 
     # ---- drawing ----
@@ -286,7 +289,7 @@ class Episode:
 
     def outro_panel(self, d, t):
         x = t - self.out0; PY = 1115
-        d.rounded_rectangle([50, PY - 8, 1030, PY + 462], 44, fill=(20, 26, 56), outline=(60, 70, 130), width=3)
+        d.rounded_rectangle([50, PY - 8, 1030, PY + 540], 44, fill=(20, 26, 56), outline=(60, 70, 130), width=3)
         done = len(self.covered)
         k = in_out(x / 1.4)
         text(d, 540, PY + 18, "सीरीज़ प्रोग्रेस", 32, MUTED, "m", bold=False)
@@ -295,14 +298,12 @@ class Episode:
         d.rounded_rectangle([90, PY + 168, 90 + 900 * done / 403 * k, PY + 188], 10, fill=GOLD)
         if self.e["finale"] or not self.e["next"]:
             text(d, 540, PY + 240, "सभी 403 सीटें पूरी!", 64, INK, "m", stroke=2, alpha=out_cubic((x - 1.2) / 0.5))
-            text(d, 540, PY + 345, "इस सीरीज़ को शेयर करें", 44, GOLD, "m", alpha=out_cubic((x - 2.0) / 0.5))
+            text(d, 540, PY + 312, "इस सीरीज़ को शेयर करें", 44, GOLD, "m", alpha=out_cubic((x - 1.8) / 0.5))
         else:
             text(d, 540, PY + 228, "कल का एपिसोड", 30, MUTED, "m", bold=False, alpha=out_cubic((x - 1.2) / 0.5))
             nx = self.e["next"]
             text(d, 540, PY + 268, nx, fit_size(d, nx, 78, 900), INK, "m", stroke=2, alpha=out_cubic((x - 1.4) / 0.5))
-            pulse = 0.65 + 0.35 * math.sin(t * 6)
-            d.rounded_rectangle([110, PY + 380, 970, PY + 436], 28, fill=mix((70, 40, 160), (20, 26, 56), pulse))
-            text(d, 540, PY + 386, "फॉलो करें • शेयर करें • अपनी सीट का नंबर कमेंट करें", 30, INK, "m", alpha=out_cubic((x - 2.2) / 0.5))
+        cta.draw(d, PY + 420, x - self.cta_t)
 
     def labels(self, d, cam, alpha):
         if cam[2] < 420:

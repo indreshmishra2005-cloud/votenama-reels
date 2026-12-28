@@ -11,6 +11,7 @@ from reel_lib import *  # noqa
 import reel_lib as RL
 import winner_photos as WP
 import tts as TTS
+import cta
 from narration import hi_num
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -52,8 +53,8 @@ BADGE = "सबसे करीबी मुकाबला" if not NEU else "�
 L_W, L_R = ("विजेता", "उपविजेता") if not NEU else ("निर्वाचित", "दूसरे स्थान पर")
 L_M, UNIT = ("जीत का अंतर", "वोट") if not NEU else ("मतों का अंतर", "मत")
 OUTNAME = "closest" if KIND == "closest" else "biggest"
-OUTRO_TEXT = ("आपके इलाके की सीट कौन सी है? कमेंट में बताइए. रोज़ दो वीडियो, सिर्फ़ वोटनामा पर." if KIND == "closest" else
-              "आपके क्षेत्र की सीट कौन सी है? कृपया कमेंट में बताइए. रोज़ दो वीडियो, वोटनामा पर.")
+OUTRO_TEXT = ("आपके इलाके की सीट कौन सी है? कमेंट में बताइए. रोज़ दो वीडियो, सिर्फ़ वोटनामा पर. " if KIND == "closest" else
+              "आपके क्षेत्र की सीट कौन सी है? कृपया कमेंट में बताइए. रोज़ दो वीडियो, वोटनामा पर. ") + cta.CTA_VOICE
 
 
 class Reel:
@@ -61,7 +62,8 @@ class Reel:
         self.durs = durs or {}
         self.hook = max(HOOK_T, 0.3 + self.durs.get("hook", 0) + 0.5)
         self.sc = [max(7.0, 0.5 + self.durs.get(f"s{i}", 0) + 1.6) for i in range(5)]
-        self.outro = max(4.0, 0.3 + self.durs.get("outro", 0) + 0.7)
+        self.outro = max(6.0, 0.3 + self.durs.get("outro", 0) + 0.7)
+        self.cta_t = max(1.5, 0.3 + self.durs.get("outro", 0) - 3.0) if self.durs else 2.5
         self.t0 = [self.hook + sum(self.sc[:i]) for i in range(5)]
         self.tO = self.hook + sum(self.sc)
         self.total = self.tO + self.outro
@@ -72,7 +74,7 @@ class Reel:
             ev += [(s + 0.1, "whoosh"), (s + 1.2, "pop", 640), (s + 1.8, "pop", 760)]
             ev += [(s + 2.4 + k * 0.07, "tick") for k in range(10)]
             ev += [(s + 3.3, "ding" if i == 4 else "pop", 900) if i != 4 else (s + 3.3, "ding")]
-        ev += [(self.tO + 0.1, "whoosh")]
+        ev += [(self.tO + 0.1, "whoosh")] + cta.events(self.tO + self.cta_t)
         self.events = ev
 
     def idx(self, t):
@@ -200,11 +202,11 @@ class Reel:
         x = t - self.tO
         PY = 1120
         a = out_cubic(x / 0.5)
-        d.rounded_rectangle([50, PY, 1030, PY + 470], 44, fill=(20, 26, 56), outline=GOLD, width=4)
+        d.rounded_rectangle([50, PY, 1030, PY + 560], 44, fill=(20, 26, 56), outline=GOLD, width=4)
         text(d, 540, PY + 36, ("आपके इलाके की सीट कौन सी है?" if not NEU else "आपके क्षेत्र की सीट कौन सी है?"), 52, INK, "m", alpha=a)
         text(d, 540, PY + 130, ("कमेंट में नाम लिखिए" if not NEU else "कृपया कमेंट में बताइए"), 46, GOLD, "m", alpha=out_cubic((x - 0.4) / 0.5))
-        text(d, 540, PY + 230, "रोज़ 2 वीडियो • यूपी की सभी 403 सीटें", 34, MUTED, "m", bold=False, alpha=out_cubic((x - 0.8) / 0.5))
-        text(d, 540, PY + 320, "फ़ॉलो करें  VoteNama", 52, INK, "m", stroke=2, alpha=out_cubic((x - 1.2) / 0.5))
+        text(d, 540, PY + 215, "रोज़ 2 वीडियो • यूपी की सभी 403 सीटें", 32, MUTED, "m", bold=False, alpha=out_cubic((x - 0.8) / 0.5))
+        cta.draw(d, PY + 375, x - self.cta_t)
 
 
 def make_voice(out):
