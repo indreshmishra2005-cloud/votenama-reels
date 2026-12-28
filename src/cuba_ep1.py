@@ -2,7 +2,7 @@
 Only facts reported by CBS News / NBC News / AP (via PBS NewsHour) on 28 Dec 2026, attributed to who said them.
 Usage: python3 src/cuba_ep1.py --out DIR [--still T] [--no-voice]
 Map: Natural Earth 1:50m countries (public domain). Voice: Piper male (src/tts.py)."""
-import argparse, json, math, pathlib, subprocess, sys
+import argparse, json, math, pathlib, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from shapely.geometry import shape, box
@@ -47,6 +47,48 @@ VOICE = {
     "outro": "अगले वीडियो में: उन्नीस सौ उनसठ से आज तक, अमेरिका और क्यूबा के तनाव की पूरी कहानी. फ़ॉलो करें, वोटनामा.",
 }
 
+# English subtitles (one entry per spoken sentence, same order as the Hindi voice text)
+SUBS = {
+    "hook": ["28 December.", "The US has announced military action in Cuba.", "What happened, according to published reports?"],
+    "s0": ["Florida and Cuba are about 90 miles, roughly 145 km, apart.",
+           "According to AP, it is the most direct US-Cuba confrontation since the 1961 Bay of Pigs."],
+    "s1": ["According to US President Trump, a military facility and a naval shipyard in Havana's port were targeted.",
+           "The US says attack drones were being built there.",
+           "The strike used F-35 jets, and officials described it as limited."],
+    "s2": ["Cuba's communications ministry said: \"We demand respect for Cuban sovereignty.\"",
+           "The ministry called the strike a violation of international law.",
+           "Cuba's government has said it is not a threat to the US."],
+    "s3": ["What is still unclear?",
+           "According to AP, it is not clear whether Cuba has such a program.",
+           "According to NBC, the photos released could not be independently verified."],
+    "outro": ["Next video: the story of US-Cuba tensions, from 1959 to today.", "Follow VoteNama."],
+}
+
+
+def sentence_windows(clip, weights, dur):
+    """Split a voice clip into len(weights) sentence windows: expected cut points from sentence lengths,
+    snapped to the nearest real pause in the audio. Returns [(start, end)] in seconds."""
+    n = len(weights)
+    if n <= 1: return [(0.0, dur)]
+    win = int(SR * 0.02); k = len(clip) // win
+    rms = np.sqrt((clip[: k * win].reshape(k, win) ** 2).mean(1)); thr = max(rms.max() * 0.03, 1e-4)
+    sil = rms < thr; runs = []; i = 0
+    while i < k:
+        if sil[i]:
+            j = i
+            while j < k and sil[j]: j += 1
+            if i > 3 and j < k - 3 and (j - i) >= 4: runs.append(((i + j) / 2 * 0.02, (j - i) * 0.02))
+            i = j
+        else: i += 1
+    tot = float(sum(weights)); cum = 0.0; cuts = []
+    for q in range(n - 1):
+        cum += weights[q]; exp = dur * cum / tot
+        cand = [(abs(t - exp) - 0.6 * ln, t) for t, ln in runs if abs(t - exp) < 0.22 * dur and (not cuts or t > cuts[-1] + 0.3)]
+        cuts.append(min(cand)[1] if cand else exp)
+    b = [0.0] + cuts + [dur]
+    return [(b[q], b[q + 1]) for q in range(n)]
+
+
 # camera per scene: (centre lon, centre lat, width in degrees of longitude)
 CAMS = {"hook": (-86.0, 25.5, 34.0), "s0": (-82.0, 23.9, 5.2), "s1": (-82.3, 23.15, 1.5),
         "s2": (-79.4, 21.8, 13.0), "s3": (-79.4, 21.8, 13.0), "outro": (-86.0, 25.5, 34.0)}
@@ -84,8 +126,8 @@ def paste_viewport(frame, m):
 
 
 class Ep:
-    def __init__(self, durs=None):
-        durs = durs or {}
+    def __init__(self, durs=None, clips=None):
+        durs = durs or {}; self.clips = clips or {}
         self.len = {"hook": max(6.0, 0.4 + durs.get("hook", 0) + 0.6)}
         for k in ("s0", "s1", "s2", "s3"): self.len[k] = max(7.0, 0.5 + durs.get(k, 0) + 1.2)
         self.len["outro"] = max(5.5, 0.3 + durs.get("outro", 0) + 0.8)
@@ -96,6 +138,12 @@ class Ep:
         for k in KEYS[1:]: ev += [(self.t0[k] + 0.05, "whoosh"), (self.t0[k] + 0.9, "pop", 600)]
         ev += [(self.t0["s1"] + 1.4, "tick")]
         self.events = ev
+        self.sub_t = []  # (start, end, text) absolute seconds
+        for k in KEYS:
+            if k not in self.clips: continue
+            v0 = self.t0[k] + (0.4 if k == "hook" else 0.5); dur = len(self.clips[k]) / SR
+            for (a, b), txt in zip(sentence_windows(self.clips[k], [len(x) for x in re.split(r"(?<=[.?])\s+", VOICE[k])], dur), SUBS[k]):
+                self.sub_t.append((v0 + a, v0 + b + (0.25 if txt is SUBS[k][-1] else 0.0), txt))
 
     def idx(self, t):
         for k in reversed(KEYS):
@@ -121,6 +169,7 @@ class Ep:
         text(d, 540, 160, "ग्लोबल नामा: क्यूबा  •  भाग 1/5", fit_size(d, "ग्लोबल नामा: क्यूबा  •  भाग 1/5", 56, 980, 34), GOLD, "m", stroke=3)
         text(d, 540, 238, "28 दिसंबर 2026  |  प्रकाशित समाचार रिपोर्टों के अनुसार", 28, MUTED, "m", bold=False)
         self.map_labels(d, cam, k, s)
+        self.subtitle(im, t)
         getattr(self, "p_" + k)(d, s)
         return im
 
@@ -154,6 +203,20 @@ class Ep:
             hv = P(HAVANA); pul = (s * 1.3) % 1.0
             rr = 20 + 60 * pul
             d.ellipse([hv[0] - rr, hv[1] - rr, hv[0] + rr, hv[1] + rr], outline=mix((255, 90, 70), BG1, 1 - pul * 0.9), width=4)
+
+    def subtitle(self, im, t):
+        cur = [x for x in self.sub_t if x[0] <= t < x[1]]
+        if not cur: return
+        txt = cur[0][2]; d0 = ImageDraw.Draw(im)
+        lines = wrap(d0, txt, 34, 920, bold=True)[:3]
+        h = 24 + len(lines) * 46
+        y1 = VY + VH - 14; y0 = y1 - h
+        ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+        od.rounded_rectangle([60, y0, 1020, y1], 22, fill=(4, 6, 18, 205))
+        im.paste(Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"))
+        d1 = ImageDraw.Draw(im)
+        for i, ln in enumerate(lines):
+            text(d1, 540, y0 + 12 + i * 46, ln, 34, INK, "m")
 
     # ----- bottom panels -----
     def card(self, d, y0, h=560):
@@ -236,7 +299,8 @@ def main():
     durs = None; d = None
     if not a.no_voice:
         d = make_voice(out); durs = {k.stem: len(load_clip(k)) / SR for k in d.glob("*.wav")}
-    ep = Ep(durs)
+    clips = {k.stem: load_clip(k) for k in d.glob("*.wav")} if d else None
+    ep = Ep(durs, clips)
     if a.still is not None:
         ep.frame(a.still).save(out / f"cuba1_still_{a.still:.1f}.png"); print("saved", ep.total); return
     voice = ()
