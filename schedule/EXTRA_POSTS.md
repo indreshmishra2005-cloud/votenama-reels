@@ -14,3 +14,4 @@
 - Builder: `REEL_PART=N python3 src/flip_reel.py --out DIR` (N = 1..10). Part 1 = #50–#46, Part 2 = #45–#41, … Part 10 = #5–#1.
 - Part 1: approved by the user 29 Dec; planned FB 30 Dec 20:30 IST, IG 20:25 IST task. Parts 2–10: one per day, rendered on the day, 31 Dec → 8 Jan, 20:30 IST.
 - Part 1 FB scheduled 30 Dec 20:30 IST: post id 1539073354762233 (video pinned to commit 6d5ba5a). IG: one-off task trig_01RuVxj49Mwwh7cmaDcPmywt at 20:25 IST. Recurring tasks for Parts 2–10: trig_017weMyA37qewGnaTdGTvGNA (09:41 IST render + FB schedule) and trig_01KxCCmdKP9vmJLahVYmP9Gh (20:24 IST IG post); both stop on their own after Part 10 (delete them after 8 Jan 2027).
+- UPDATE 29 Dec (user): Part 1 moved to 31 Dec. FB post 1512293388632593_122107060767591938 now 31 Dec 20:30 IST; IG one-off task moved to 31 Dec 20:25 IST. Parts 2–10 now 1 Jan → 9 Jan 2027 (N = IST date − 2026-12-30); delete the two recurring tasks after 9 Jan 2027.
