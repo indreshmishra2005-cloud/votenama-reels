@@ -69,7 +69,8 @@ OUTRO_TEXT = ("आपके इलाके की सीट कौन सी �
               "आपके क्षेत्र की सीट कौन सी है? कृपया कमेंट में बताइए. रोज़ दो वीडियो, वोटनामा पर. ") + cta.CTA_VOICE
 if PART:
     OUTRO_TEXT = ("आपके क्षेत्र की सीट कौन सी है? कृपया कमेंट में बताइए. " +
-                  (f"अगले भाग में: नंबर {HI_NUM[RANK0]} से {HI_NUM[RANK0 - 4]}. " if PART < 3 else "यह टॉप पंद्रह का आख़िरी भाग था. ") + cta.CTA_VOICE)
+                  (f"अगले भाग में: नंबर {HI_NUM[RANK0]} से {HI_NUM[RANK0 - 4]}. " if PART == 1 else
+                   "भाग तीन, यानी नंबर पाँच से एक, हम पहले ही दिखा चुके हैं. उसे हमारे पेज पर ज़रूर देखिए. " if PART == 2 else "यह टॉप पंद्रह का आख़िरी भाग था. ") + cta.CTA_VOICE)
 
 
 class Reel:
@@ -221,8 +222,10 @@ class Reel:
         text(d, 540, PY + 36, ("आपके इलाके की सीट कौन सी है?" if not NEU else "आपके क्षेत्र की सीट कौन सी है?"), 52, INK, "m", alpha=a)
         text(d, 540, PY + 130, ("कमेंट में नाम लिखिए" if not NEU else "कृपया कमेंट में बताइए"), 46, GOLD, "m", alpha=out_cubic((x - 0.4) / 0.5))
         text(d, 540, PY + 215, "रोज़ 2 वीडियो • यूपी की सभी 403 सीटें", 32, MUTED, "m", bold=False, alpha=out_cubic((x - 0.8) / 0.5))
-        if PART and PART < 3:
+        if PART == 1:
             text(d, 540, PY + 268, f"अगला भाग: नंबर {RANK0} से {RANK0 - 4}", 38, GOLD, "m", alpha=out_cubic((x - 1.2) / 0.5))
+        elif PART == 2:
+            text(d, 540, PY + 262, "भाग 3 (नंबर 5 से 1): हमारे पेज पर देखें", 36, GOLD, "m", alpha=out_cubic((x - 1.2) / 0.5))
         cta.draw(d, PY + 375, x - self.cta_t)
 
 
