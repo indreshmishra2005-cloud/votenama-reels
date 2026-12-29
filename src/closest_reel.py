@@ -70,7 +70,7 @@ OUTRO_TEXT = ("आपके इलाके की सीट कौन सी �
 if PART:
     OUTRO_TEXT = ("आपके क्षेत्र की सीट कौन सी है? कृपया कमेंट में बताइए. " +
                   (f"अगले भाग में: नंबर {HI_NUM[RANK0]} से {HI_NUM[RANK0 - 4]}. " if PART == 1 else
-                   "भाग तीन, यानी नंबर पाँच से एक, हम पहले ही दिखा चुके हैं. उसे हमारे पेज पर ज़रूर देखिए. " if PART == 2 else "यह टॉप पंद्रह का आख़िरी भाग था. ") + cta.CTA_VOICE)
+                   "भाग तीन, यानी नंबर पाँच से एक, हम पहले ही दिखा चुके हैं. उसे हमारे पेज पर ज़रूर देखिए. नई सीरीज़ जल्द आ रही है. " if PART == 2 else "यह टॉप पंद्रह का आख़िरी भाग था. ") + cta.CTA_VOICE)
 
 
 class Reel:
@@ -225,8 +225,9 @@ class Reel:
         if PART == 1:
             text(d, 540, PY + 268, f"अगला भाग: नंबर {RANK0} से {RANK0 - 4}", 38, GOLD, "m", alpha=out_cubic((x - 1.2) / 0.5))
         elif PART == 2:
-            text(d, 540, PY + 262, "भाग 3 (नंबर 5 से 1): हमारे पेज पर देखें", 36, GOLD, "m", alpha=out_cubic((x - 1.2) / 0.5))
-        cta.draw(d, PY + 375, x - self.cta_t)
+            text(d, 540, PY + 252, "भाग 3 (नंबर 5 से 1): हमारे पेज पर देखें", 32, GOLD, "m", alpha=out_cubic((x - 1.2) / 0.5))
+            text(d, 540, PY + 296, "नई सीरीज़ जल्द आ रही है", 34, INK, "m", stroke=2, alpha=out_cubic((x - 2.2) / 0.5))
+        cta.draw(d, PY + (405 if PART == 2 else 375), x - self.cta_t)
 
 
 def make_voice(out):
