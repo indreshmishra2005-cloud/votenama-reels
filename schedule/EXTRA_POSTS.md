@@ -6,3 +6,4 @@
 - 2026-12-27: "UP's 5 closest contests" reel (videos/closest_contests.mp4) posted: FB 1203366082149351, IG https://www.instagram.com/reel/Dhch4PZoX75/ (media 18119760095590230).
 - 2026-12-28: "UP's 5 biggest margins" reel (videos/biggest_margins.mp4) posted: FB 2440679150036741, IG https://www.instagram.com/reel/DhfOTkGqKsQ/ (media 17965316820335033).
 - 2026-12-28: Cuba series "ग्लोबल नामा: क्यूबा" Ep 1/5 (videos/cuba_ep1.mp4, English subtitles) posted: FB 4691992717612881, IG https://www.instagram.com/reel/DhfWFyTzSCi/ (media 18230051092356679).
+- 2026-12-29: Cuba series Ep 2/5 (videos/cuba_ep2.mp4, 76 s, English subtitles, follow/share/update end-card) posted: FB 1830133604770166, IG https://www.instagram.com/reel/DhhktvfB-cK/ (media 18143154976647676).
