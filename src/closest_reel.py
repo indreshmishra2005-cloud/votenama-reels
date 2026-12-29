@@ -20,7 +20,12 @@ GEO = Geo()
 BASE = {n: party_col(R[(R.year == 2022) & (R.seat_no == n)].iloc[0].winner_party) for n in range(1, 404)}
 FULL = cam_for(GEO.bounds(range(1, 404)), fill=0.95, smax=500)
 KIND = os.environ.get("REEL_KIND", "closest")
-if KIND == "closest":
+PART = int(os.environ.get("REEL_PART", "0"))      # 1..3 = the 15-seat 'narrowest margins' series (each seat once), 5 seats per part
+RANK0 = (3 - PART) * 5 if PART else 0             # rank of the seat just above this part's narrowest
+HI_NUM = {1: "एक", 2: "दो", 3: "तीन", 4: "चार", 5: "पाँच", 6: "छह", 7: "सात", 8: "आठ", 9: "नौ", 10: "दस", 11: "ग्यारह", 12: "बारह", 13: "तेरह", 14: "चौदह", 15: "पंद्रह"}
+if PART:
+    TOP = R.sort_values(["margin_votes", "year"]).drop_duplicates("seat_no").head(15).iloc[RANK0:RANK0 + 5].to_dict("records")
+elif KIND == "closest":
     TOP = R.sort_values(["margin_votes", "year"]).head(5).to_dict("records")       # narrowest first
 else:  # biggest: each seat once (its largest win), widest first
     TOP = (R.sort_values("margin_votes", ascending=False).drop_duplicates("seat_no").head(5).to_dict("records"))
@@ -31,9 +36,9 @@ HOOK_T = 4.6
 
 
 def vtext(i, r):
-    rank = 5 - i
-    num = {5: "पाँच", 4: "चार", 3: "तीन", 2: "दो", 1: "एक"}[rank]
-    if KIND != "closest":
+    rank = RANK0 + 5 - i
+    num = HI_NUM[rank]
+    if NEU:
         lead = "नंबर एक. " if rank == 1 else f"नंबर {num}. "
         return (f"{lead}{TC(r['seat'])}, {r['year']}. {TC(r['winner'])}, {PHI.get(r['winner_party'], r['winner_party'])}, निर्वाचित. "
                 f"दूसरे स्थान पर {TC(r['runner_up'])}, {PHI.get(r['runner_up_party'], r['runner_up_party'])}. "
@@ -43,18 +48,28 @@ def vtext(i, r):
             f"{TC(r['runner_up'])}, {PHI.get(r['runner_up_party'], r['runner_up_party'])}, को सिर्फ़ {hi_num(int(r['margin_votes']))} वोट से हराया.")
 
 
+NEU = KIND != "closest" or bool(PART)
+LO, HI = RANK0 + 1, RANK0 + 5
+NEXT_PART = {1: "भाग दो, नंबर दस से छह", 2: "भाग तीन, नंबर पाँच से एक"}
 HOOK_TEXT = (f"सिर्फ़ {hi_num(int(TOP[0]['margin_votes']))} वोट! यूपी में तीन चुनावों के पाँच सबसे करीबी मुकाबले. "
              "देखिए, कहाँ किस्मत ने फ़ैसला किया.") if KIND == "closest" else \
     ("निर्वाचन आयोग के आँकड़ों के अनुसार, यूपी की पाँच सीटें, जहाँ मतों का अंतर सबसे अधिक रहा. शुरुआत करते हैं नंबर पाँच से.")
-NEU = KIND != "closest"
+if PART:
+    HOOK_TEXT = (f"निर्वाचन आयोग के आँकड़ों के अनुसार, यूपी के वे पंद्रह मुकाबले, जहाँ तीन चुनावों में मतों का अंतर सबसे कम रहा. "
+                 f"भाग {HI_NUM[PART]}: नंबर {HI_NUM[HI]} से नंबर {HI_NUM[LO]}.")
 TITLE = "यूपी के 5 सबसे करीबी मुकाबले" if not NEU else "यूपी की 5 सीटें: सबसे अधिक मत-अंतर"
+if PART: TITLE = f"सबसे कम मत-अंतर: टॉप 15 • भाग {PART}/3"
 SUB = "जीत का अंतर वोटों में" if not NEU else "मतों का अंतर • निर्वाचन आयोग के आँकड़े"
 BADGE = "सबसे करीबी मुकाबला" if not NEU else "सबसे अधिक मत-अंतर"
+if PART: BADGE = "सबसे कम मत-अंतर"
 L_W, L_R = ("विजेता", "उपविजेता") if not NEU else ("निर्वाचित", "दूसरे स्थान पर")
 L_M, UNIT = ("जीत का अंतर", "वोट") if not NEU else ("मतों का अंतर", "मत")
-OUTNAME = "closest" if KIND == "closest" else "biggest"
+OUTNAME = f"closest15_p{PART}" if PART else ("closest" if KIND == "closest" else "biggest")
 OUTRO_TEXT = ("आपके इलाके की सीट कौन सी है? कमेंट में बताइए. रोज़ दो वीडियो, सिर्फ़ वोटनामा पर. " if KIND == "closest" else
               "आपके क्षेत्र की सीट कौन सी है? कृपया कमेंट में बताइए. रोज़ दो वीडियो, वोटनामा पर. ") + cta.CTA_VOICE
+if PART:
+    OUTRO_TEXT = ("आपके क्षेत्र की सीट कौन सी है? कृपया कमेंट में बताइए. " +
+                  (f"अगले भाग में: नंबर {HI_NUM[RANK0]} से {HI_NUM[RANK0 - 4]}. " if PART < 3 else "यह टॉप पंद्रह का आख़िरी भाग था. ") + cta.CTA_VOICE)
 
 
 class Reel:
@@ -130,17 +145,17 @@ class Reel:
         a = out_cubic(t / 0.5)
         m = int(TOP[0]["margin_votes"])
         k = in_out((t - 0.4) / 1.2)
-        if KIND == "closest":
+        if KIND == "closest" and not PART:
             text(d, 540, 1130, "सिर्फ़", 64, INK, "m", alpha=a)
             text(d, 540, 1190, f"{int(m * k)}", 260, GOLD, "m", stroke=4, alpha=a)
             text(d, 540, 1500, "वोट से जीत!", 90, INK, "m", stroke=3, alpha=out_cubic((t - 1.2) / 0.5))
             text(d, 540, 1640, "ये हैं यूपी के 5 सबसे करीबी मुकाबले", 38, MUTED, "m", bold=False, alpha=out_cubic((t - 1.8) / 0.5))
         else:
-            text(d, 540, 1130, "मतों का अंतर", 64, INK, "m", alpha=a)
+            text(d, 540, 1130, ("मतों का अंतर" if not PART else "यूपी के सबसे कम मत-अंतर वाले मुकाबले"), 64 if not PART else 44, INK, "m", alpha=a)
             ms = f"{int(m * k):,}"
             text(d, 540, 1220, ms, fit_size(d, ms, 220, 980, 120), GOLD, "m", stroke=4, alpha=a)
             text(d, 540, 1500, "मतों का अंतर", 90, INK, "m", stroke=3, alpha=out_cubic((t - 1.2) / 0.5))
-            text(d, 540, 1640, "उत्तर प्रदेश की 5 सीटें • सबसे अधिक मत-अंतर", 38, MUTED, "m", bold=False, alpha=out_cubic((t - 1.8) / 0.5))
+            text(d, 540, 1640, ("उत्तर प्रदेश की 5 सीटें • सबसे अधिक मत-अंतर" if not PART else f"सबसे कम मत-अंतर वाली टॉप 15 सीटें • नंबर {HI} से {LO}"), 38, MUTED, "m", bold=False, alpha=out_cubic((t - 1.8) / 0.5))
         for j, r in enumerate(ORDER):
             u = out_back((t - 0.6 - j * 0.18) / 0.4)
             if u <= 0: continue
@@ -150,7 +165,7 @@ class Reel:
 
     def seat_panel(self, d, im, t, i, cam):
         r = ORDER[i]; s = t - self.t0[i]; n = r["seat_no"]
-        rank = 5 - i
+        rank = RANK0 + 5 - i
         PY = 1115
         slide = (1 - out_cubic((s - 0.2) / 0.5)) * 380
         P = PY + slide
@@ -189,14 +204,14 @@ class Reel:
         if a3 > 0.1:
             d.rounded_rectangle([75, P + 548, 955, P + 562], 7, fill=(46, 52, 96))
             d.rounded_rectangle([75, P + 548, 75 + max(6, 880 * min(1, share / (5 if KIND == "closest" else 70)) * k), P + 562], 7, fill=GOLD)
-            text(d, 955, P + 508, (f"कुल वोट का सिर्फ़ {share:.2f}%" if KIND == "closest" else f"कुल मतों का {share:.1f}%"), 26, MUTED, "r", bold=False, alpha=a3)
-        if rank == 1:
+            text(d, 955, P + 508, (f"कुल वोट का सिर्फ़ {share:.2f}%" if not NEU else f"कुल मतों का {share:.2f}%"), 26, MUTED, "r", bold=False, alpha=a3)
+        if rank == 1 or (PART and i == 4):
             u = out_back((s - 3.4) / 0.4)
             if u > 0:
                 w = tw(d, BADGE, 40) + 56
                 d.rounded_rectangle([540 - w / 2, VY + 20, 540 + w / 2, VY + 88], 34, fill=GOLD)
                 text(d, 540, VY + 28, BADGE, 40, (30, 20, 20), "m")
-            if s > 3.4: draw_confetti(d, s - 3.4, origin=(540, 900))
+            if s > 3.4 and rank == 1: draw_confetti(d, s - 3.4, origin=(540, 900))
 
     def outro_panel(self, d, t):
         x = t - self.tO
@@ -206,6 +221,8 @@ class Reel:
         text(d, 540, PY + 36, ("आपके इलाके की सीट कौन सी है?" if not NEU else "आपके क्षेत्र की सीट कौन सी है?"), 52, INK, "m", alpha=a)
         text(d, 540, PY + 130, ("कमेंट में नाम लिखिए" if not NEU else "कृपया कमेंट में बताइए"), 46, GOLD, "m", alpha=out_cubic((x - 0.4) / 0.5))
         text(d, 540, PY + 215, "रोज़ 2 वीडियो • यूपी की सभी 403 सीटें", 32, MUTED, "m", bold=False, alpha=out_cubic((x - 0.8) / 0.5))
+        if PART and PART < 3:
+            text(d, 540, PY + 268, f"अगला भाग: नंबर {RANK0} से {RANK0 - 4}", 38, GOLD, "m", alpha=out_cubic((x - 1.2) / 0.5))
         cta.draw(d, PY + 375, x - self.cta_t)
 
 
