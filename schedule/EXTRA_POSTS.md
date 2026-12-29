@@ -11,5 +11,6 @@
 
 ## Series "हर बार नया दल: टॉप 50" (10 parts × 5 seats, #50 → #1)
 - Seats where a different party family won in 2012, 2017 and 2022 (52 seats; Apna Dal factions counted as one), ranked by smallest average margin; top 50 used.
-- Builder: `REEL_PART=N python3 src/flip_reel.py --out DIR` (N = 1..10). Part N covers ranks 55-5N .. 51-5N+... (Part 1 = #50–#46, Part 10 = #5–#1).
+- Builder: `REEL_PART=N python3 src/flip_reel.py --out DIR` (N = 1..10). Part 1 = #50–#46, Part 2 = #45–#41, … Part 10 = #5–#1.
 - Part 1: approved by the user 29 Dec; planned FB 30 Dec 20:30 IST, IG 20:25 IST task. Parts 2–10: one per day, rendered on the day, 31 Dec → 8 Jan, 20:30 IST.
+- Part 1 FB scheduled 30 Dec 20:30 IST: post id 1539073354762233 (video pinned to commit 6d5ba5a). IG: one-off task trig_01RuVxj49Mwwh7cmaDcPmywt at 20:25 IST. Recurring tasks for Parts 2–10: trig_017weMyA37qewGnaTdGTvGNA (09:41 IST render + FB schedule) and trig_01KxCCmdKP9vmJLahVYmP9Gh (20:24 IST IG post); both stop on their own after Part 10 (delete them after 8 Jan 2027).
