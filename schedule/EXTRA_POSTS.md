@@ -8,3 +8,8 @@
 - 2026-12-28: Cuba series "ग्लोबल नामा: क्यूबा" Ep 1/5 (videos/cuba_ep1.mp4, English subtitles) posted: FB 4691992717612881, IG https://www.instagram.com/reel/DhfWFyTzSCi/ (media 18230051092356679).
 - 2026-12-29: Cuba series Ep 2/5 (videos/cuba_ep2.mp4, 76 s, English subtitles, follow/share/update end-card) posted: FB 1830133604770166, IG https://www.instagram.com/reel/DhhktvfB-cK/ (media 18143154976647676).
 - 2026-12-29: Top-15 narrowest margins, Part 1/3 (#15-#11; videos/closest15_p1.mp4) posted: FB 1478911927789999, IG https://www.instagram.com/reel/DhhpDe4BZVn/ (media 18083566754427715). PLAN: Part 2 (#10-#6, REEL_PART=2) on 30 Dec, its ending/caption points to the 27 Dec closest-contests reel (IG https://www.instagram.com/reel/Dhch4PZoX75/, FB 1203366082149351) as Part 3 (#5-#1) - do NOT re-post #5-#1.
+
+## Series "हर बार नया दल: टॉप 50" (10 parts × 5 seats, #50 → #1)
+- Seats where a different party family won in 2012, 2017 and 2022 (52 seats; Apna Dal factions counted as one), ranked by smallest average margin; top 50 used.
+- Builder: `REEL_PART=N python3 src/flip_reel.py --out DIR` (N = 1..10). Part N covers ranks 55-5N .. 51-5N+... (Part 1 = #50–#46, Part 10 = #5–#1).
+- Part 1: approved by the user 29 Dec; planned FB 30 Dec 20:30 IST, IG 20:25 IST task. Parts 2–10: one per day, rendered on the day, 31 Dec → 8 Jan, 20:30 IST.
