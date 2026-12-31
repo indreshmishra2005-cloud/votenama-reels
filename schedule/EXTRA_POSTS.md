@@ -17,3 +17,4 @@
 - UPDATE 29 Dec (user): Part 1 moved to 31 Dec. FB post 1512293388632593_122107060767591938 now 31 Dec 20:30 IST; IG one-off task moved to 31 Dec 20:25 IST. Parts 2–10 now 1 Jan → 9 Jan 2027 (N = IST date − 2026-12-30); delete the two recurring tasks after 9 Jan 2027.
 
 ## Coverage summary reel (63 seats, through VN-018) — approved and posted 29 Dec 2026 ~23:15 IST: FB 1499310934945866, IG https://www.instagram.com/reel/DhipIbcsd0e/ (media 18125084980978402); video pinned to commit f82884b
+- 2026-12-31: हर बार नया दल Part 1 posted. FB post 1512293388632593_122107060767591938 (video 1539073354762233, scheduled 20:30 IST); IG media 18087770129725412 https://www.instagram.com/reel/Dhngm5UtUph/ (posted 20:36 IST).
