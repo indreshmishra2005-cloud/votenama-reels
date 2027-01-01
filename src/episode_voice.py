@@ -5,6 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pandas as pd
 from narration import hi_num, title
 from cta import CTA_VOICE
+import comment_q
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EPS = json.loads((ROOT / "data" / "episodes.json").read_text())
@@ -41,10 +42,10 @@ def segments(e):
     n = e["answer_seat"]; name = title(RY[2022].loc[n].seat)
     if e["kind"] == "change":
         a, b = int(RY[2017].loc[n].margin_votes), int(RY[2022].loc[n].margin_votes)
-        segs["answer"] = f"जवाब: {name}. 2017 में जीत का अंतर {hi_num(a)} वोट था, 2022 में {hi_num(b)} वोट. आपकी सीट इनमें से कौन सी है? नंबर कमेंट करें."
+        segs["answer"] = f"जवाब: {name}. 2017 में जीत का अंतर {hi_num(a)} वोट था, 2022 में {hi_num(b)} वोट. {comment_q.VOICE if comment_q.enabled() else comment_q.OLD_VOICE}"
     else:
         v = int(RY[e["metric_year"]].loc[n].margin_votes)
-        segs["answer"] = f"जवाब: {name}. {e['metric_year']} में जीत का अंतर {hi_num(v)} वोट. आपकी सीट इनमें से कौन सी है? नंबर कमेंट करें."
+        segs["answer"] = f"जवाब: {name}. {e['metric_year']} में जीत का अंतर {hi_num(v)} वोट. {comment_q.VOICE if comment_q.enabled() else comment_q.OLD_VOICE}"
     if e["finale"] or not e["next"]:
         segs["outro"] = f"सभी 403 सीटें पूरी हुईं! {CTA_VOICE}"
     else:

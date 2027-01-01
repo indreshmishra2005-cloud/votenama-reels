@@ -14,6 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from reel_lib import *  # noqa
 import winner_photos as WP
 import cta
+import comment_q
 
 REGION_HI = {"Western UP": "पश्चिमी यूपी", "Braj and the upper Doab": "ब्रज और ऊपरी दोआब",
              "Rohilkhand and Moradabad": "रुहेलखंड और मुरादाबाद", "Kanpur and the central Doab": "कानपुर और मध्य दोआब",
@@ -283,9 +284,16 @@ class Episode:
         pulse = 0.7 + 0.3 * math.sin(t * 7)
         if x > 4.2:
             a = out_cubic((x - 4.2) / 0.5)
-            text(d, 540, PY + 338, "आपकी सीट इनमें से कौन सी है?", 38, INK, "m", alpha=a)
-            d.rounded_rectangle([110, PY + 398, 970, PY + 446], 24, fill=mix((70, 40, 160), (20, 26, 56), pulse))
-            text(d, 540, PY + 402, "कमेंट में सीट का नंबर लिखें • दोस्त को टैग करें", 28, INK, "m")
+            if comment_q.enabled():
+                q = "क्या यह अंतर आपकी उम्मीद के अनुसार था?"
+                text(d, 540, PY + 332, q, fit_size(d, q, 38, 900), INK, "m", alpha=a)
+                for (x0, x1), lab, col in (((110, 520), "कमेंट: हाँ", (30, 130, 90)), ((560, 970), "कमेंट: नहीं", (170, 60, 60))):
+                    d.rounded_rectangle([x0, PY + 392, x1, PY + 452], 30, fill=mix(col, (20, 26, 56), 0.15 + 0.2 * (1 - pulse)), outline=INK, width=2)
+                    text(d, (x0 + x1) / 2, PY + 400, lab, 34, INK, "m")
+            else:
+                text(d, 540, PY + 338, "आपकी सीट इनमें से कौन सी है?", 38, INK, "m", alpha=a)
+                d.rounded_rectangle([110, PY + 398, 970, PY + 446], 24, fill=mix((70, 40, 160), (20, 26, 56), pulse))
+                text(d, 540, PY + 402, "कमेंट में सीट का नंबर लिखें • दोस्त को टैग करें", 28, INK, "m")
 
     def outro_panel(self, d, t):
         x = t - self.out0; PY = 1115
