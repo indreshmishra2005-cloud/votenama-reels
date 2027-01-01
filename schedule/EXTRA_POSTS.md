@@ -20,3 +20,4 @@
 - 2026-12-31: हर बार नया दल Part 1 posted. FB post 1512293388632593_122107060767591938 (video 1539073354762233, scheduled 20:30 IST); IG media 18087770129725412 https://www.instagram.com/reel/Dhngm5UtUph/ (posted 20:36 IST).
 - 2027-01-01: हर बार नया दल Part 2 (#45-#41) rendered; FB scheduled 20:30 IST (id in next entry).
 - 2027-01-01: Naya Dal Part 2 FB scheduled 20:30 IST, video id 1039525072036631 (pinned ca6f6a4a); IG task posts ~20:25 IST.
+- 2027-01-01: New Year 2027 greeting reel posted. FB video 1805963594425923 (published); IG media 18045296180910409 https://www.instagram.com/reel/Dhp3NqBBLZk/ (18:33 IST). Hashtags only #HappyNewYear #HappyNewYear2027 #नववर्ष #नववर्ष2027 (user choice).
