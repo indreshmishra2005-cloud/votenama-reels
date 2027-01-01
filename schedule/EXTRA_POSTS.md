@@ -19,3 +19,4 @@
 ## Coverage summary reel (63 seats, through VN-018) — approved and posted 29 Dec 2026 ~23:15 IST: FB 1499310934945866, IG https://www.instagram.com/reel/DhipIbcsd0e/ (media 18125084980978402); video pinned to commit f82884b
 - 2026-12-31: हर बार नया दल Part 1 posted. FB post 1512293388632593_122107060767591938 (video 1539073354762233, scheduled 20:30 IST); IG media 18087770129725412 https://www.instagram.com/reel/Dhngm5UtUph/ (posted 20:36 IST).
 - 2027-01-01: हर बार नया दल Part 2 (#45-#41) rendered; FB scheduled 20:30 IST (id in next entry).
+- 2027-01-01: Naya Dal Part 2 FB scheduled 20:30 IST, video id 1039525072036631 (pinned ca6f6a4a); IG task posts ~20:25 IST.
