@@ -21,3 +21,4 @@
 - 2027-01-01: हर बार नया दल Part 2 (#45-#41) rendered; FB scheduled 20:30 IST (id in next entry).
 - 2027-01-01: Naya Dal Part 2 FB scheduled 20:30 IST, video id 1039525072036631 (pinned ca6f6a4a); IG task posts ~20:25 IST.
 - 2027-01-01: New Year 2027 greeting reel posted. FB video 1805963594425923 (published); IG media 18045296180910409 https://www.instagram.com/reel/Dhp3NqBBLZk/ (18:33 IST). Hashtags only #HappyNewYear #HappyNewYear2027 #नववर्ष #नववर्ष2027 (user choice).
+- 2027-01-01: Top-15 narrowest margins Part 2 (#10-#6) posted (user approved). FB video 4745162019095209 (published); IG media 18143132536705098 https://www.instagram.com/reel/Dhp58BTSOOQ/ (19:00 IST). Note: the ending says 'new series coming soon' although the Naya Dal series already started on 31 Dec.
