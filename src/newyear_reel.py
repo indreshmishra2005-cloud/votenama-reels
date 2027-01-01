@@ -10,7 +10,7 @@ import cta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUTNAME = "newyear2027"
-L1 = "VoteNama परिवार की ओर से, आप सभी को नववर्ष दो हज़ार सत्ताईस की हार्दिक शुभकामनाएँ."
+L1 = "वोटनामा परिवार की ओर से, आप सभी को नववर्ष दो हज़ार सत्ताईस की हार्दिक शुभकामनाएँ."
 L2 = "हमारे साथ जुड़े रहने और हर आँकड़े को देखने-परखने के लिए, दिल से धन्यवाद."
 L3 = "नया साल, नए आँकड़े, और आपकी हर सीट की कहानी, सिर्फ़ चुनाव आयोग के आधिकारिक नतीजों के साथ."
 VOICE = [("l1", L1), ("l2", L2), ("l3", L3), ("cta", cta.CTA_VOICE)]
@@ -23,7 +23,7 @@ class Reel:
         self.clips = clips or {}
         ln = {k: (len(v) / SR if k in self.clips else 3.0) for k, v in [(k, self.clips.get(k, [])) for k, _ in VOICE]}
         self.t = {}
-        t = 0.4
+        t = 1.0
         self.t["l1"] = t; t += ln["l1"] + MARGIN
         self.t["l2"] = t; t += ln["l2"] + MARGIN
         self.t["l3"] = t; t += ln["l3"] + MARGIN
