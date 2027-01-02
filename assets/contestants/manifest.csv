@@ -1,0 +1,31 @@
+seat_no,rank,candidate,party,myneta_candidate_id,myneta_name,status
+2,1,MUKESH CHOUDHARY,BJP,851,Mukesh Choudhary,ok
+2,2,DR. DHARAM SINGH SAINI,SP,922,Dr. Dharam Singh Saini,ok
+2,3,SAHIL KHAN,BSP,924,Sahil Khan,ok
+20,1,ASHOK KUMAR RANA,BJP,905,Ashok Kumar Rana,ok
+20,2,NAIM UL HASAN,SP,1119,Naim Ul Hasan,ok
+20,3,THAKUR MOOLCHAND CHAUHAN,BSP,1121,Thakur Moolchand Chauhan,ok
+21,1,OMKUMAR,BJP,818,Omkumar,ok
+21,2,MUNSHIRAM,RLD,893,Munshiram,ok
+21,3,PRIYA SINGH,BSP,,Pratap Singh,no_match
+23,1,SWAMI OMVESH,SP,1107,Swami Omvesh,ok
+23,2,KAMLESH SAINI,BJP,829,Kamlesh Saini,ok
+23,3,SHAKEEL AHMAD,BSP,1106,Shakeel Ahmad,ok
+36,1,Baldev Singh Aulakh,BJP,845,Baldev Singh Aulakh,ok
+36,2,Amarjeet Singh,SP,1193,Amarjeet Singh,ok
+36,3,Ramautar Kashyap,BSP,,Jagdish Saran Patel,no_match
+51,1,KRISHAN PAL MALIK,BJP,4,Krishan Pal Malik,ok
+51,2,JAIVEER,RLD,202,Jaiveer,ok
+51,3,ANKIT SHAMAR,BSP,1526,Ankit Sharma,ok
+131,1,Veer Vikram Singh,BJP,861,Veer Vikram Singh,ok
+131,2,Rajesh Yadav,SP,860,Rajesh Yadav,ok
+131,3,Munna Singh,INC,945,Munna Singh,ok
+187,1,MOHD TAHIR KHAN,SP,3526,Mohd Tahir Khan,ok
+187,2,OM PRAKASH PANDEY,BJP,3527,Om Prakash Pandey,ok
+187,3,YASH BHADRA SINGH,BSP,,Mohd Tahir Khan,no_match
+266,1,Sakendra Pratap,BJP,3125,Sakendra Pratap,ok
+266,2,Rakesh Kumar Verma,SP,3124,Rakesh Kumar Verma,ok
+266,3,KUMARI MEETA GAUTAM,BSP,3123,Kumari Meeta Gautam,ok
+267,1,FAREED MAHFOOZ KIDWAI,SP,3126,Fareed Mahfooz Kidwai,ok
+267,2,SHARAD KUMAR AWASTHI,BJP,3128,Sharad Kumar Awasthi,ok
+267,3,RAM KISHOR,BSP,3127,Ram Kishor,ok
