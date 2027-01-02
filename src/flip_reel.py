@@ -54,8 +54,20 @@ OUTNAME = f"flip_p{PART}"
 TITLE = f"हर बार नया दल: टॉप 50 • भाग {PART}/10"
 SUB = "औसत अंतर के क्रम में • निर्वाचन आयोग के आँकड़े"
 
+def _hook_v2():
+    """New opening (test from Part 4, owner asked 2 Jan): a personal question + the five seat names on screen in the first seconds.
+    Switch: env FLIP_HOOK=1/0, else config/flip_hook.txt ('1' = on). Default off until approved. Part 1 keeps its own opening."""
+    v = os.environ.get("FLIP_HOOK")
+    if v is None:
+        f = ROOT / "config" / "flip_hook.txt"; v = f.read_text().strip() if f.exists() else "0"
+    return v.strip() == "1" and PART >= 2
+
+
+HOOK2 = _hook_v2()
 HOOK_TEXT = (f"यूपी की {HW[N_ALL]} सीटें, जहाँ तीन चुनावों में, तीन अलग दल निर्वाचित हुए. टॉप पचास, भाग एक." if PART == 1 else
              f"तीन चुनाव, तीन अलग दल. टॉप पचास, भाग {HW[PART]}." if PART < 10 else "तीन चुनाव, तीन अलग दल. टॉप पचास, आख़िरी भाग.")
+if HOOK2:
+    HOOK_TEXT = "क्या आपकी सीट इनमें है? " + HOOK_TEXT
 
 
 def seat_clips(rank, r):
@@ -142,6 +154,7 @@ class Reel:
         return im
 
     def hook_panel(self, d, t, cam):
+        if HOOK2: return self.hook_panel_v2(d, t, cam)
         a = out_cubic(t / 0.5)
         text(d, 540, 1130, "तीन चुनाव • तीन अलग दल", 52, INK, "m", stroke=2, alpha=a)
         k = in_out((t - 0.4) / 1.2)
@@ -153,6 +166,23 @@ class Reel:
             if u <= 0: continue
             x, y = project_pt(*GEO.cent[r["seat_no"]], cam); rr = 20 * min(1, u)
             d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=GOLD, outline=(255, 255, 255), width=3)
+
+    def hook_panel_v2(self, d, t, cam):
+        a = out_cubic(t / 0.4)
+        text(d, 540, 1090, "क्या आपकी सीट इनमें है?", 70, INK, "m", stroke=3, alpha=a)
+        text(d, 540, 1180, "तीन चुनाव • तीन अलग दल", 36, GOLD, "m", alpha=out_cubic((t - 0.3) / 0.4))
+        for j, r in enumerate(ORDER):
+            al = out_cubic((t - 0.7 - j * 0.3) / 0.35)
+            if al <= 0.02: continue
+            y0 = 1245 + j * 78
+            d.rounded_rectangle([70, y0, 1010, y0 + 68], 24, fill=mix((28, 34, 70), BG1, al), outline=mix((60, 70, 130), BG1, al), width=3)
+            d.ellipse([84, y0 + 8, 136, y0 + 60], fill=mix(GOLD, BG1, al))
+            text(d, 110, y0 + 17, f"#{RANKS[j]}", 26, (30, 20, 20), "m", alpha=al)
+            nm = TC(r["seat"]); text(d, 160, y0 + 10, nm, fit_size(d, nm, 44, 780), INK, stroke=1, alpha=al)
+            u = out_back((t - 0.7 - j * 0.3) / 0.4)
+            x, y = project_pt(*GEO.cent[r["seat_no"]], cam); rr = 20 * min(1, max(u, 0))
+            if rr > 0: d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=GOLD, outline=(255, 255, 255), width=3)
+        text(d, 540, 1665, f"टॉप 50 की सीरीज़ • आज: नंबर {RANKS[0]} से {RANKS[-1]}", 34, MUTED, "m", bold=False, alpha=out_cubic((t - 2.4) / 0.5))
 
     def seat_panel(self, d, im, t, i):
         r = ORDER[i]; s = t - self.t0[i]; n = r["seat_no"]; st = self.seat_t[i][0]; rank = RANKS[i]
