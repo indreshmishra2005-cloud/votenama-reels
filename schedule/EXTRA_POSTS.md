@@ -24,3 +24,4 @@
 - 2027-01-01: Top-15 narrowest margins Part 2 (#10-#6) posted (user approved). FB video 4745162019095209 (published); IG media 18143132536705098 https://www.instagram.com/reel/Dhp58BTSOOQ/ (19:00 IST). Note: the ending says 'new series coming soon' although the Naya Dal series already started on 31 Dec.
 - 2027-01-01: Naya Dal Part 2/10 IG media 17935754223432383 https://www.instagram.com/reel/DhqEQItBqUE/ (20:31 IST); FB video 1039525072036631 (scheduled 20:30 IST).
 - 2027-01-02: Naya Dal Part 3/10 (#40-#36) rendered; FB scheduled 20:30 IST (id in next line); IG via 20:24 IST task.
+- 2027-01-02: Naya Dal Part 3/10 FB video 1566179402235400 scheduled 20:30 IST (commit 69f8b3f).
